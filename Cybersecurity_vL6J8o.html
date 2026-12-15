@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Учебная работа по кибербезопасности: разбор угроз, реальные случаи, антипримеры, привычки защиты и интерактивные проверки.">
+  <title>Кибербезопасность</title>
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #f1f5f9;
+      --grid: rgba(37, 99, 235, 0.045);
+      --hdr: rgba(241, 245, 249, 0.9);
+      --panel: #ffffff;
+      --alt: #e8eef5;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: rgba(37, 99, 235, 0.25);
+      --soft: rgba(15, 23, 42, 0.09);
+      --accent: #2563eb;
+      --accent2: #0284c7;
+      --accent-2: #0284c7;
+      --panel-solid: #ffffff;
+      --panel-alt: #e8eef5;
+      --line-soft: rgba(37, 99, 235, 0.15);
+      --accent-txt: #ffffff;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --grad: linear-gradient(95deg, #0f172a 15%, #2563eb 60%, #0284c7 100%);
+      --warn: #d97706;
+      --bad: #dc2626;
+      --bad-bg: rgba(220, 38, 38, 0.07);
+      --bad-txt: #b91c1c;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+      --flake: rgba(37, 99, 235, 0.45);
+    }
+
+    [data-theme="dark"] {
+      --bg: #070b14;
+      --grid: rgba(56, 189, 248, 0.05);
+      --hdr: rgba(7, 11, 20, 0.88);
+      --panel: #0f172a;
+      --alt: #18233c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: rgba(56, 189, 248, 0.28);
+      --soft: rgba(148, 163, 184, 0.15);
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --accent-2: #818cf8;
+      --panel-solid: #0f172a;
+      --panel-alt: #18233c;
+      --line-soft: rgba(56, 189, 248, 0.16);
+      --accent-txt: #04101d;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --grad: linear-gradient(95deg, #ffffff 30%, #7dd3fc 70%, #818cf8 100%);
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --bad-bg: rgba(248, 113, 113, 0.12);
+      --bad-txt: #fca5a5;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --flake: rgba(224, 242, 254, 0.75);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 34px 34px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+
+    /* Полоса прогресса чтения */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 60;
+      transition: width 0.1s linear;
+    }
+
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .btn-theme { border-color: var(--line); background: var(--accent-soft); color: var(--accent); }
+
+    /* Новогодняя гирлянда на проводах */
+    .garland {
+      position: relative;
+      height: 62px;
+      background: var(--panel-solid);
+      border-bottom: 1px solid var(--line-soft);
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .garland-cord {
+      position: absolute;
+      top: 0;
+      left: -3%;
+      width: 106%;
+      height: 22px;
+      border-bottom: 2px solid #263242;
+      border-radius: 0 0 50% 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .garland-cord--secondary {
+      top: -4px;
+      height: 18px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: 0 0 46% 46%;
+    }
+
+    .bulbs {
+      position: relative;
+      list-style: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      height: 100%;
+      padding: 14px 2% 0;
+    }
+
+    .bulbs li {
+      position: relative;
+      width: 12px;
+      height: 18px;
+      margin-top: 4px;
+      border-radius: 50% 50% 42% 42% / 58% 58% 36% 36%;
+      transform-origin: 50% -14px;
+      animation: swing 2.8s ease-in-out infinite alternate, blink 1.8s infinite alternate;
+    }
+
+    .bulbs li:nth-child(odd) {
+      margin-top: 9px;
+      animation-duration: 3.2s, 1.9s;
+    }
+
+    .bulbs li:nth-child(3n) {
+      margin-top: 2px;
+      animation-duration: 2.5s, 2.1s;
+    }
+
+    .bulbs li::after {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      width: 1.5px;
+      height: 10px;
+      background: #2b384a;
+      transform: translateX(-50%);
+    }
+
+    .bulbs li::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 7px;
+      height: 6px;
+      background: linear-gradient(180deg, #4b5b70, #1f2937);
+      border: 1px solid #111827;
+      border-radius: 2px 2px 1px 1px;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    .bulbs li span.glass-shine {
+      position: absolute;
+      top: 4px;
+      left: 2.5px;
+      width: 3px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .bulbs li:nth-child(4n+1) {
+      background: radial-gradient(circle at 35% 30%, #fda4af, #f43f5e 65%, #9f1239 100%);
+      box-shadow: 0 3px 12px rgba(244, 63, 94, 0.75);
+    }
+
+    .bulbs li:nth-child(4n+2) {
+      background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 65%, #b45309 100%);
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.75);
+      animation-delay: 0.35s, 0.4s;
+    }
+
+    .bulbs li:nth-child(4n+3) {
+      background: radial-gradient(circle at 35% 30%, #99f6e4, #14b8a6 65%, #0f766e 100%);
+      box-shadow: 0 3px 12px rgba(20, 184, 166, 0.8);
+      animation-delay: 0.7s, 0.8s;
+    }
+
+    .bulbs li:nth-child(4n) {
+      background: radial-gradient(circle at 35% 30%, #bae6fd, #0ea5e9 65%, #0369a1 100%);
+      box-shadow: 0 3px 12px rgba(14, 165, 233, 0.8);
+      animation-delay: 1.05s, 1.2s;
+    }
+
+    .garland.off .bulbs li {
+      opacity: 0.25;
+      box-shadow: none;
+      animation: swing 3s ease-in-out infinite alternate;
+      filter: grayscale(0.75) brightness(0.65);
+    }
+
+    @keyframes swing {
+      from { transform: rotate(-4deg); }
+      to   { transform: rotate(4deg); }
+    }
+
+    @keyframes blink {
+      from { opacity: 0.5; filter: brightness(0.85); }
+      to   { opacity: 1; filter: brightness(1.2); }
+    }
+
+    /* Снег */
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    .snow.off {
+      display: none;
+    }
+
+    .flake {
+      position: absolute;
+      top: -16px;
+      color: var(--flake);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) translateX(22px);
+      }
+    }
+
+    /* Шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--hdr);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.88rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 5px 9px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .switches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      background: var(--panel-solid);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+
+    .btn-small:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Первый экран */
+    .intro {
+      padding: 60px 0 46px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .terminal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.83rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .intro p {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-txt);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(45, 212, 191, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(45, 212, 191, 0.38);
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .meta-note {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      max-width: 720px;
+      font-size: 0.93rem;
+      color: var(--muted);
+      backdrop-filter: blur(8px);
+    }
+
+    .meta-note strong {
+      color: var(--accent);
+    }
+
+    /* Секции */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-tag {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .sec-desc {
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 740px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .box:hover {
+      transform: translateY(-3px);
+      border-color: var(--line);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+
+    .box-badge {
+      display: inline-block;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .box h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .box p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Встроенные SVG-схемы */
+    .media-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .media-card svg {
+      display: block;
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .media-caption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Карточки случаев и антипримеров */
+    .case-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .case-card {
+      background: var(--panel);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .case-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line);
+    }
+
+    .case-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .case-situation {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+
+    .dont-do {
+      padding: 11px 13px;
+      background: var(--bad-bg);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      border-left: 3px solid var(--bad);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .dont-do strong {
+      color: var(--bad-txt);
+    }
+
+    /* Тренажёр проверки ссылок */
+    .link-lab {
+      margin-top: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .link-lab h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .link-lab p.lab-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .link-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .link-sample-btn {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--panel-alt);
+      border: 1px solid var(--line-soft);
+      color: var(--text);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.82rem;
+      text-align: left;
+      cursor: pointer;
+      word-break: break-all;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .link-sample-btn:hover {
+      border-color: var(--accent-2);
+      background: var(--accent-soft);
+    }
+
+    .link-explain {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--panel-alt);
+      border: 1px solid var(--line-soft);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Сценарии */
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .scenario-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .scenario-options {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .scenario-result {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--panel-alt);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    /* Список правил */
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .rules-list li {
+      background: var(--panel);
+      border: 1px solid var(--line-soft);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .rules-list li:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .rules-list strong {
+      color: var(--text);
+    }
+
+    /* Чек-лист и проверка пароля */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      background: var(--panel-alt);
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      color: var(--muted);
+      transition: border-color 0.2s;
+    }
+
+    .check-item:hover {
+      border-color: var(--line);
+    }
+
+    .check-item input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    .check-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: var(--panel-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+      border: 1px solid var(--line-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .pass-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pass-row input {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 12px;
+      background: var(--panel-alt);
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .pass-row input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .pass-verdict {
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .pass-tips {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-left: 18px;
+    }
+
+    /* Вопросы (FAQ) */
+    .faq-item {
+      background: var(--panel);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .faq-item[open] {
+      border-color: var(--line);
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.97rem;
+    }
+
+    .faq-item p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Памятка / чек-план действий */
+    .sos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .sos-step {
+      background: var(--panel);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .sos-num {
+      font-family: Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sos-step p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Тест */
+    .quiz-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 720px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-step {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .quiz-q {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .quiz-choices {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      padding: 12px 15px;
+      background: var(--panel-alt);
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-btn.right {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-btn.wrong {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      font-size: 0.93rem;
+      min-height: 22px;
+    }
+
+    .next-btn {
+      margin-top: 14px;
+      padding: 10px 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-txt);
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .sos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .two-col,
+      .three-col,
+      .case-list,
+      .link-buttons,
+      .sos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bulbs li {
+        width: 9px;
+        height: 14px;
+      }
+    }
+
+    @media print {
+      .garland, .snow, header, .read-progress, .hero-links, .switches, .link-lab, #scenarios, #practice, #quiz, .btn-small {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      section, .intro {
+        border: none !important;
+        padding: 18px 0 !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <div class="garland" id="garland" aria-label="Новогодняя гирлянда">
+    <div class="garland-cord garland-cord--secondary"></div>
+    <div class="garland-cord"></div>
+    <ul class="bulbs" aria-hidden="true">
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+      <li><span class="glass-shine"></span></li>
+    </ul>
+  </div>
+
+  <header>
+    <div class="wrap nav-row">
+      <a class="brand" href="#top"><span class="brand-dot"></span>Кибербезопасность</a>
+
+      <nav>
+        <a href="#basics">Основы</a>
+        <a href="#threats">Угрозы</a>
+        <a href="#cases">Случаи</a>
+        <a href="#scenarios">Сценарии</a>
+        <a href="#rules">Привычки</a>
+        <a href="#practice">Проверка</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#sos">Памятка</a>
+        <a href="#quiz">Тест</a>
+      </nav>
+
+      <div class="switches">
+        <button class="btn-small btn-theme" id="toggle-theme" type="button">Тема: тёмная</button>
+        <button class="btn-small" id="toggle-garland" type="button">Гирлянда: вкл</button>
+        <button class="btn-small" id="toggle-snow" type="button">Снег: вкл</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="intro">
+      <div class="wrap">
+        <span class="terminal-pill">Цифровая защита · 2026</span>
+        <h1>Как защитить аккаунты и данные в сети</h1>
+        <p>
+          В этой работе собраны основные правила безопасности при работе с телефоном, компьютером
+          и аккаунтами — без сложных терминов, на примерах из обычной жизни и с интерактивными тренажёрами.
+        </p>
+        <div class="hero-links">
+          <a class="btn-primary" href="#cases">Разобрать реальные случаи</a>
+          <a class="btn-ghost" href="#practice">Проверить пароль и привычки</a>
+          <a class="btn-ghost" href="#sos">План при взломе</a>
+        </div>
+        <div class="meta-note">
+          <strong>Вывод работы:</strong> большинство взломов и потерь данных происходит не из-за сложных хакерских атак, а из-за одинаковых паролей, спешки по ссылкам и передачи кодов из СМС.
+        </div>
+      </div>
+    </div>
+
+    <section id="basics">
+      <div class="wrap">
+        <span class="section-tag">01 База</span>
+        <h2>На чём держится базовая защита</h2>
+        <p class="sec-desc">Обычно безопасность делят на три простых направления, которые работают вместе.</p>
+
+        <div class="media-card">
+          <svg viewBox="0 0 760 150" role="img" aria-label="Схема трёх опор цифровой защиты: личные данные, сохранность файлов и доступ к аккаунтам">
+            <rect x="10" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+            <text x="123" y="54" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">1. Личные данные</text>
+            <text x="123" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">Контакты, фото, переписки,</text>
+            <text x="123" y="98" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">настройки приватности</text>
+
+            <rect x="267" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+            <text x="380" y="54" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">2. Сохранность файлов</text>
+            <text x="380" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">Резервные копии в облаке</text>
+            <text x="380" y="98" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">и на внешнем носителе</text>
+
+            <rect x="524" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+            <text x="637" y="54" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">3. Доступ к аккаунтам</text>
+            <text x="637" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">Уникальные пароли и 2FA,</text>
+            <text x="637" y="98" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">защита почты и телефона</text>
+          </svg>
+          <div class="media-caption">Три базовых опоры личной цифровой безопасности</div>
+        </div>
+
+        <div class="three-col">
+          <div class="box">
+            <span class="box-badge">PRIVACY</span>
+            <h3>Личные данные</h3>
+            <p>Фотографии, документы, переписки и номер телефона не должны попадать к посторонним без причины.</p>
+          </div>
+          <div class="box">
+            <span class="box-badge">BACKUP</span>
+            <h3>Сохранность файлов</h3>
+            <p>Важные заметки, проекты и фото могут пропасть при поломке устройства или случайном удалении — спасают копии.</p>
+          </div>
+          <div class="box">
+            <span class="box-badge">ACCESS</span>
+            <h3>Доступ к аккаунтам</h3>
+            <p>Почта, соцсети и учебные сервисы должны открываться только владельцу, а не тому, кто подобрал пароль.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="threats">
+      <div class="wrap">
+        <span class="section-tag">02 Риски</span>
+        <h2>С чем чаще всего сталкиваются пользователи</h2>
+        <p class="sec-desc">Типовые ситуации, в которых легко ошибиться из-за спешки или привычки.</p>
+
+        <div class="three-col">
+          <div class="box">
+            <span class="box-badge">PHISHING</span>
+            <h3>Фальшивые страницы и письма</h3>
+            <p>Поддельные сообщения про «проблемы с аккаунтом» или «приз» ведут на сайты-копии, чтобы украсть логин и пароль.</p>
+          </div>
+          <div class="box">
+            <span class="box-badge">MALWARE</span>
+            <h3>Сомнительные файлы</h3>
+            <p>Программы и архивы из неизвестных источников могут установить нежелательный софт или заблокировать файлы.</p>
+          </div>
+          <div class="box">
+            <span class="box-badge">REUSE</span>
+            <h3>Повтор паролей</h3>
+            <p>Если один и тот же пароль стоит везде, утечка с одного небольшого сайта открывает доступ к остальным.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="wrap">
+        <span class="section-tag">03 Разбор ошибок</span>
+        <h2>Какие бывают случаи и как от них защищаться</h2>
+        <p class="sec-desc">Типичные истории из сети и ошибки, которые упрощают жизнь мошенникам.</p>
+
+        <div class="case-list">
+          <div class="case-card">
+            <div>
+              <h3>1. Поддельная ссылка на «бесплатный бонус» или «выигрыш»</h3>
+              <p class="case-situation">
+                В соцсетях или чатах присылают ссылку на сторонний адрес с обещанием бесплатной подписки, внутриигровой валюты или подарка, где просят войти через свой основной аккаунт.
+              </p>
+            </div>
+            <div class="dont-do">
+              <strong>Как не стоит делать:</strong> переходить по таким ссылкам и вводить на незнакомых страницах логин и пароль от основного аккаунта.
+            </div>
+          </div>
+
+          <div class="case-card">
+            <div>
+              <h3>2. Просьба прислать код из СМС или уведомления</h3>
+              <p class="case-situation">
+                В чате пишут от имени знакомого, курьера или «службы поддержки» и просят продиктовать цифры, которые только что пришли на телефон.
+              </p>
+            </div>
+            <div class="dont-do">
+              <strong>Как не стоит делать:</strong> передавать коды подтверждения кому бы то ни было — по ним злоумышленники часто входят в аккаунт или подтверждают смену доступа.
+            </div>
+          </div>
+
+          <div class="case-card">
+            <div>
+              <h3>3. Утечка старого пароля с другого сайта</h3>
+              <p class="case-situation">
+                Пользователь зарегистрировался на небольшом сайте с тем же паролем, что и от основной почты или аккаунта. Когда базу этого сайта слили, злоумышленники проверили пароль в других сервисах.
+              </p>
+            </div>
+            <div class="dont-do">
+              <strong>Как не стоит делать:</strong> использовать один и тот же пароль на разных сайтах и откладывать смену пароля после новостей об утечках.
+            </div>
+          </div>
+
+          <div class="case-card">
+            <div>
+              <h3>4. Запуск «бесплатных» программ или читов из непроверенных источников</h3>
+              <p class="case-situation">
+                Под видео или в чате предлагают скачать программу, игру или «активатор», но внутри скрыт вредоносный файл.
+              </p>
+            </div>
+            <div class="dont-do">
+              <strong>Как не стоит делать:</strong> скачивать и запускать исполняемые файлы из случайных ссылок и отключать защиту системы ради установки подозрительного софта.
+            </div>
+          </div>
+        </div>
+
+        <div class="link-lab">
+          <h3>Мини-проверка: нажми на пример ссылки</h3>
+          <p class="lab-sub">Посмотри, на что обращают внимание при проверке адреса.</p>
+          <div class="link-buttons">
+            <button type="button" class="link-sample-btn" data-check="typo">https://mail-vk-login.example.com/auth</button>
+            <button type="button" class="link-sample-btn" data-check="sub">https://bonus-gift.free-prize-xyz.example</button>
+            <button type="button" class="link-sample-btn" data-check="clean">https://myaccount.example.org/security</button>
+          </div>
+          <div class="link-explain" id="link-explain">Нажми на любой пример выше, чтобы увидеть разбор адреса.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenarios">
+      <div class="wrap">
+        <span class="section-tag">03.5 Сценарии</span>
+        <h2>Как бы ты поступил в жизненной ситуации?</h2>
+        <p class="sec-desc">Выбери ситуацию и проверь реакцию — без таймера и баллов.</p>
+
+        <div class="scenario-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-scene="0">Найденная флешка</button>
+          <button type="button" class="tab-btn" data-scene="1">Вход из другого города</button>
+          <button type="button" class="tab-btn" data-scene="2">Wi-Fi в кафе</button>
+        </div>
+
+        <div class="scenario-box">
+          <h3 id="scene-title"></h3>
+          <p id="scene-desc" style="color: var(--muted); margin-top: 6px;"></p>
+          <div class="scenario-options" id="scene-options"></div>
+          <div class="scenario-result" id="scene-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="wrap">
+        <span class="section-tag">04 Защита</span>
+        <h2>Что реально помогает на практике</h2>
+        <p class="sec-desc">Привычки, которые проще всего внедрить сразу.</p>
+
+        <ul class="rules-list">
+          <li><strong>Разные пароли для важных аккаунтов:</strong> хотя бы для почты, основного аккаунта и финансов пароль должен быть отдельным.</li>
+          <li><strong>Второй фактор входа (2FA):</strong> код из приложения или подтверждение на устройстве защищает, даже если пароль утек.</li>
+          <li><strong>Проверка адреса в строке браузера:</strong> перед вводом данных полезно посмотреть на домен и не переходить по подозрительным ссылкам из чатов.</li>
+          <li><strong>Коды из СМС никому не передавать:</strong> даже если пишут «из поддержки» или «по поводу доставки».</li>
+          <li><strong>Обновления и резервные копии:</strong> обновления закрывают дыры в защите, а копия в облаке или на диске выручает при сбоях.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="practice">
+      <div class="wrap">
+        <span class="section-tag">05 Интерактив</span>
+        <h2>Самопроверка и генератор фраз</h2>
+        <p class="sec-desc">Отметь привычки (они сохраняются в браузере) и проверь пароль или сгенерируй надёжный пример.</p>
+
+        <div class="two-col">
+          <div class="box">
+            <h3>Чек-лист привычек</h3>
+            <div id="checklist">
+              <label class="check-item"><input type="checkbox"> Почта защищена отдельным паролем</label>
+              <label class="check-item"><input type="checkbox"> Включён второй фактор входа где возможно</label>
+              <label class="check-item"><input type="checkbox"> На экране телефона стоит код или биометрия</label>
+              <label class="check-item"><input type="checkbox"> Важные файлы дублируются в копии</label>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="check-actions">
+              <span class="progress-text" id="progress-text">Отмечено: 0 из 4 (0%)</span>
+              <button class="btn-small" id="reset-checklist" type="button">Сбросить</button>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>Быстрая проверка пароля</h3>
+            <p style="margin-bottom: 10px;">Введите придуманный пример или сгенерируйте фразу:</p>
+            <div class="pass-row">
+              <input type="password" id="pass-input" placeholder="Например: Zimniy_Les_2026!">
+              <button class="btn-small" id="pass-eye" type="button">Показать</button>
+              <button class="btn-small" id="pass-gen" type="button">Фраза</button>
+              <button class="btn-small" id="pass-copy" type="button">Копировать</button>
+            </div>
+            <div class="pass-verdict" id="pass-verdict">Введите пароль для оценки</div>
+            <ul class="pass-tips">
+              <li>Хорошая длина — от 10–12 символов</li>
+              <li>Удобно делать пароли из нескольких слов или фразы</li>
+              <li>Не стоит использовать имя, дату рождения, «12345» или «qwerty»</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <span class="section-tag">06 Вопросы</span>
+        <h2>Частые вопросы</h2>
+
+        <details class="faq-item">
+          <summary>Зачем отдельный пароль для почты?</summary>
+          <p>К почте обычно привязаны остальные аккаунты. Если взломать почту, через кнопку «Забыли пароль» часто можно сбросить доступ к другим сервисам.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Помогает ли режим инкогнито от вирусов и взлома?</summary>
+          <p>Нет. Инкогнито лишь не сохраняет историю и часть данных локально на устройстве — от вирусов, фишинга и сетевых угроз он не защищает.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Что делать, если всё-таки перешёл по странной ссылке?</summary>
+          <p>Сразу закрыть вкладку, ничего там не вводить, сменить пароль от важного аккаунта с другого устройства и проверить устройство антивирусом.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Чем код из приложения 2FA лучше СМС?</summary>
+          <p>Коды из приложений-аутентификаторов не перехватываются через переадресацию СМС и работают даже без мобильной связи на самом устройстве.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="sos">
+      <div class="wrap">
+        <span class="section-tag">07 Памятка</span>
+        <h2>Что делать, если аккаунт всё же взломали</h2>
+        <p class="sec-desc">Короткий порядок действий, который можно распечатать или сохранить в PDF.</p>
+
+        <div class="sos-grid">
+          <div class="sos-step">
+            <div class="sos-num">ШАГ 01</div>
+            <p>Смените пароль на самом аккаунте и на привязанной почте с чистого устройства.</p>
+          </div>
+          <div class="sos-step">
+            <div class="sos-num">ШАГ 02</div>
+            <p>Завершите все активные сеансы в настройках безопасности, чтобы выкинуть посторонних.</p>
+          </div>
+          <div class="sos-step">
+            <div class="sos-num">ШАГ 03</div>
+            <p>Включите или проверьте двухфакторную аутентификацию и резервные коды.</p>
+          </div>
+          <div class="sos-step">
+            <div class="sos-num">ШАГ 04</div>
+            <p>Предупредите контакты, если от вашего имени рассылали ссылки или просьбы.</p>
+          </div>
+        </div>
+
+        <button class="btn-small" id="print-page" type="button">Распечатать / сохранить памятку</button>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="wrap">
+        <span class="section-tag">08 Финальный тест</span>
+        <h2>Короткий тест</h2>
+        <p class="sec-desc">Три вопроса на внимательность.</p>
+
+        <div class="quiz-card">
+          <div class="quiz-step" id="q-step">Вопрос 1 из 3</div>
+          <div class="quiz-q" id="q-text"></div>
+          <div class="quiz-choices" id="q-choices"></div>
+          <div class="quiz-feedback" id="q-feedback"></div>
+          <button class="next-btn" id="q-next" type="button">Дальше</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      кибербезопасность · 2026 ·
+      <a href="https://cybersecurity.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">cybersecurity</a>
+    </div>
+  </footer>
+
+  <script>
+    // Полоса прогресса чтения
+    const readProgress = document.getElementById("read-progress");
+    window.addEventListener("scroll", () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      readProgress.style.width = pct + "%";
+    }, { passive: true });
+
+    // Снежинки
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 32; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = Math.random() > 0.5 ? "❄" : "•";
+      flake.style.left = Math.random() * 100 + "%";
+      flake.style.fontSize = (10 + Math.random() * 10) + "px";
+      flake.style.animationDuration = (8 + Math.random() * 10) + "s";
+      flake.style.animationDelay = (-Math.random() * 12) + "s";
+      snow.appendChild(flake);
+    }
+
+    // Настройки с сохранением в localStorage
+    const garland = document.getElementById("garland");
+    const btnGarland = document.getElementById("toggle-garland");
+    const btnSnow = document.getElementById("toggle-snow");
+    const btnTheme = document.getElementById("toggle-theme");
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      btnTheme.textContent = theme === "dark" ? "Тема: тёмная" : "Тема: светлая";
+      localStorage.setItem("cyb_theme", theme);
+    }
+
+    function applyGarland(isOff) {
+      garland.classList.toggle("off", isOff);
+      btnGarland.textContent = isOff ? "Гирлянда: выкл" : "Гирлянда: вкл";
+      localStorage.setItem("cyb_garland_off", isOff ? "1" : "0");
+    }
+
+    function applySnow(isOff) {
+      snow.classList.toggle("off", isOff);
+      btnSnow.textContent = isOff ? "Снег: выкл" : "Снег: вкл";
+      localStorage.setItem("cyb_snow_off", isOff ? "1" : "0");
+    }
+
+    applyTheme(localStorage.getItem("cyb_theme") || "dark");
+    applyGarland(localStorage.getItem("cyb_garland_off") === "1");
+    applySnow(localStorage.getItem("cyb_snow_off") === "1");
+
+    btnTheme.addEventListener("click", () => {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+
+    btnGarland.addEventListener("click", () => {
+      applyGarland(!garland.classList.contains("off"));
+    });
+
+    btnSnow.addEventListener("click", () => {
+      applySnow(!snow.classList.contains("off"));
+    });
+
+    // Мини-проверка ссылок
+    const linkExplain = document.getElementById("link-explain");
+    const linkMessages = {
+      typo: "Подозрительно: знакомые слова стоят в начале адреса, а настоящий домен здесь другой (example.com).",
+      sub: "Подозрительно: акцент сделан на «бесплатном призе», а основной адрес — незнакомый домен.",
+      clean: "Спокойный пример: понятный адрес раздела безопасности без призывов к спешке."
+    };
+
+    document.querySelectorAll(".link-sample-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const type = btn.dataset.check;
+        linkExplain.textContent = linkMessages[type] || "";
+        linkExplain.style.color = type === "clean" ? "var(--accent)" : "var(--warn)";
+      });
+    });
+
+    // Сценарии
+    const scenarios = [
+      {
+        title: "На скамейке лежит неизвестная флешка с надписью «Отчёт / Игры»",
+        desc: "Захотелось посмотреть, что внутри.",
+        options: [
+          { text: "Сразу вставить в рабочий/личный компьютер и открыть файлы", ok: false, why: "Неизвестные накопители могут содержать вредоносные программы или автозапуск." },
+          { text: "Не подключать к личному компьютеру; при необходимости отнести в безопасную среду или передать ответственному лицу", ok: true, why: "Отказ от подключения чужой флешки к основному устройству исключает заражение." }
+        ]
+      },
+      {
+        title: "Пришло уведомление о входе в аккаунт из незнакомого города",
+        desc: "Вход совершён не вами.",
+        options: [
+          { text: "Проигнорировать — наверняка просто ошибка геолокации", ok: false, why: "Игнорирование предупреждений о входе даёт злоумышленнику время закрепиться в аккаунте." },
+          { text: "Сменить пароль, завершить чужие сеансы и проверить 2FA через официальное приложение/сайт", ok: true, why: "Быстрая смена пароля и сброс сеансов перекрывают доступ." }
+        ]
+      },
+      {
+        title: "Нужно зайти в важный аккаунт через бесплатный открытый Wi-Fi",
+        desc: "Сеть без пароля, название похоже на сеть заведения.",
+        options: [
+          { text: "Подождать мобильный интернет или использовать доверенный канал вместо открытой сети", ok: true, why: "В открытых сетях трафик перехватывать проще, поэтому мобильный интернет надёжнее." },
+          { text: "Ввести пароль от почты и сразу перейти в настройки оплаты", ok: false, why: "Для важных действий лучше не полагаться на случайную открытую сеть." }
+        ]
+      }
+    ];
+
+    const sceneTitle = document.getElementById("scene-title");
+    const sceneDesc = document.getElementById("scene-desc");
+    const sceneOptions = document.getElementById("scene-options");
+    const sceneResult = document.getElementById("scene-result");
+
+    function renderScenario(index) {
+      const s = scenarios[index];
+      sceneTitle.textContent = s.title;
+      sceneDesc.textContent = s.desc;
+      sceneOptions.innerHTML = "";
+      sceneResult.style.display = "none";
+
+      s.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => {
+          sceneResult.style.display = "block";
+          sceneResult.style.color = opt.ok ? "var(--accent)" : "var(--bad)";
+          sceneResult.textContent = (opt.ok ? "Надёжный выбор: " : "Риск: ") + opt.why;
+        });
+        sceneOptions.appendChild(btn);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderScenario(Number(tab.dataset.scene));
+      });
+    });
+
+    renderScenario(0);
+
+    // Чек-лист с сохранением
+    const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
+    const progressText = document.getElementById("progress-text");
+    const progressFill = document.getElementById("progress-fill");
+    const resetChecklist = document.getElementById("reset-checklist");
+
+    function updateChecklist(save = true) {
+      const done = boxes.filter((x) => x.checked).length;
+      const pct = Math.round((done / boxes.length) * 100);
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `Отмечено: ${done} из ${boxes.length} (${pct}%)`;
+      if (save) {
+        localStorage.setItem("cyb_checklist", JSON.stringify(boxes.map((x) => x.checked)));
+      }
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("cyb_checklist") || "[]");
+      boxes.forEach((b, i) => { b.checked = Boolean(saved[i]); });
+    } catch (_) {}
+    updateChecklist(false);
+
+    boxes.forEach((b) => b.addEventListener("change", () => updateChecklist(true)));
+    resetChecklist.addEventListener("click", () => {
+      boxes.forEach((b) => { b.checked = false; });
+      updateChecklist(true);
+    });
+
+    // Проверка и генерация фразы-пароля
+    const passInput = document.getElementById("pass-input");
+    const passEye = document.getElementById("pass-eye");
+    const passGen = document.getElementById("pass-gen");
+    const passCopy = document.getElementById("pass-copy");
+    const passVerdict = document.getElementById("pass-verdict");
+
+    const weakPatterns = ["12345", "123456", "qwerty", "password", "admin", "йцукен"];
+
+    function evaluatePassword() {
+      const v = passInput.value;
+      if (!v) {
+        passVerdict.textContent = "Введите пароль для оценки";
+        passVerdict.style.color = "var(--text)";
+        return;
+      }
+
+      const lower = v.toLowerCase();
+      const hasWeak = weakPatterns.some((w) => lower.includes(w));
+
+      let points = 0;
+      if (v.length >= 8) points++;
+      if (v.length >= 12) points++;
+      if (/[A-ZА-ЯЁ]/.test(v) && /[a-zа-яё]/.test(v)) points++;
+      if (/\d/.test(v)) points++;
+      if (/[^A-Za-zА-Яа-яЁё0-9]/.test(v)) points++;
+      if (hasWeak) points = Math.max(0, points - 2);
+
+      if (points <= 1) {
+        passVerdict.textContent = hasWeak
+          ? "Слабый вариант — найден частый шаблон вроде 12345 или qwerty"
+          : "Слабый вариант — легко подобрать";
+        passVerdict.style.color = "var(--bad)";
+      } else if (points <= 3) {
+        passVerdict.textContent = "Средний вариант — лучше сделать длиннее или добавить разнообразия";
+        passVerdict.style.color = "var(--warn)";
+      } else {
+        passVerdict.textContent = "Неплохой вариант — длина и символы усложняют подбор";
+        passVerdict.style.color = "var(--accent)";
+      }
+    }
+
+    passEye.addEventListener("click", () => {
+      const hidden = passInput.type === "password";
+      passInput.type = hidden ? "text" : "password";
+      passEye.textContent = hidden ? "Скрыть" : "Показать";
+    });
+
+    passGen.addEventListener("click", () => {
+      const words = ["Kompas", "Sever", "Signal", "Kamen", "Vetka", "Mayak", "Orbita", "Tropa"];
+      const w1 = words[Math.floor(Math.random() * words.length)];
+      const w2 = words[Math.floor(Math.random() * words.length)];
+      const num = Math.floor(10 + Math.random() * 89);
+      const signs = ["!", "#", "_", "?"];
+      const sign = signs[Math.floor(Math.random() * signs.length)];
+      passInput.type = "text";
+      passEye.textContent = "Скрыть";
+      passInput.value = `${w1}_${w2}_${num}${sign}`;
+      evaluatePassword();
+    });
+
+    passCopy.addEventListener("click", async () => {
+      if (!passInput.value) return;
+      try {
+        await navigator.clipboard.writeText(passInput.value);
+        passCopy.textContent = "Скопировано";
+        setTimeout(() => { passCopy.textContent = "Копировать"; }, 1400);
+      } catch (_) {}
+    });
+
+    passInput.addEventListener("input", evaluatePassword);
+
+    // Печать памятки
+    document.getElementById("print-page").addEventListener("click", () => window.print());
+
+    // Тест
+    const questions = [
+      {
+        q: "В мессенджере знакомый (или «поддержка») просит код из СМС. Что сделать?",
+        options: [
+          "Не отправлять код — код подтверждения нужен только для входа в аккаунт",
+          "Отправить, если просят вежливо",
+          "Скинуть половину кода для проверки"
+        ],
+        ok: 0,
+        why: "Код из СМС часто приходит при попытке войти в ваш аккаунт с другого устройства."
+      },
+      {
+        q: "Почему плохо ставить один пароль на все сайты?",
+        options: [
+          "Браузер не запоминает одинаковые пароли",
+          "Если утечёт база одного сайта, взломщик попробует тот же пароль на почте и в других сервисах",
+          "Это замедляет загрузку страниц"
+        ],
+        ok: 1,
+        why: "Злоумышленники часто проверяют утекшие пары логин/пароль на популярных сервисах."
+      },
+      {
+        q: "Пришло письмо о «срочной блокировке аккаунта» со ссылкой внутри. Как надёжнее поступить?",
+        options: [
+          "Перейти по ссылке и сразу ввести пароль, чтобы успеть",
+          "Открыть сайт сервиса вручную через закладки или поиск и проверить статус там",
+          "Переслать письмо всем друзьям"
+        ],
+        ok: 1,
+        why: "Вход через сохранённый адрес или официальный сайт помогает не попасть на поддельную страницу."
+      }
+    ];
+
+    let idx = 0;
+    let rightCount = 0;
+
+    const qStep = document.getElementById("q-step");
+    const qText = document.getElementById("q-text");
+    const qChoices = document.getElementById("q-choices");
+    const qFeedback = document.getElementById("q-feedback");
+    const qNext = document.getElementById("q-next");
+
+    function drawQuestion() {
+      const item = questions[idx];
+      qStep.textContent = `Вопрос ${idx + 1} из ${questions.length}`;
+      qText.textContent = item.q;
+      qChoices.innerHTML = "";
+      qFeedback.textContent = "";
+      qNext.style.display = "none";
+      qNext.textContent = idx === questions.length - 1 ? "Итог" : "Дальше";
+
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = opt;
+
+        btn.addEventListener("click", () => {
+          const btns = qChoices.querySelectorAll("button");
+          btns.forEach((b, j) => {
+            b.disabled = true;
+            if (j === item.ok) b.classList.add("right");
+          });
+
+          if (i === item.ok) {
+            rightCount++;
+            qFeedback.style.color = "var(--accent)";
+            qFeedback.textContent = "Верно. " + item.why;
+          } else {
+            btn.classList.add("wrong");
+            qFeedback.style.color = "var(--bad)";
+            qFeedback.textContent = "Не совсем. " + item.why;
+          }
+
+          qNext.style.display = "inline-block";
+        });
+
+        qChoices.appendChild(btn);
+      });
+    }
+
+    qNext.addEventListener("click", () => {
+      idx++;
+      if (idx < questions.length) {
+        drawQuestion();
+      } else {
+        qStep.textContent = "Готово";
+        qText.textContent = `Правильных ответов: ${rightCount} из ${questions.length}`;
+        qChoices.innerHTML = "";
+        qFeedback.style.color = "var(--text)";
+        qFeedback.textContent = rightCount === questions.length
+          ? "Все ответы верные."
+          : "Можно пройти ещё раз и свериться с разделом «Привычки».";
+        qNext.textContent = "Пройти снова";
+        qNext.style.display = "inline-block";
+        qNext.onclick = () => {
+          idx = 0;
+          rightCount = 0;
+          qNext.onclick = null;
+          drawQuestion();
+        };
+      }
+    });
+
+    drawQuestion();
+  </script>
+</body>
+</html>
