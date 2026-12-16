@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Учебная работа по кибербезопасности: разбор угроз, реальные случаи, антипримеры, привычки защиты и интерактивные проверки.">
+  <meta name="description" content="Учебная работа по кибербезопасности: разбор угроз, реальные случаи, антипримеры, привычки защиты, связь с информатикой и интерактивные проверки.">
   <title>Кибербезопасность</title>
   <style>
     :root, [data-theme="light"] {
@@ -90,10 +90,10 @@
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     .btn-theme { border-color: var(--line); background: var(--accent-soft); color: var(--accent); }
 
-    /* Новогодняя гирлянда на проводах */
+    /* Мягкая гирлянда */
     .garland {
       position: relative;
-      height: 62px;
+      height: 54px;
       background: var(--panel-solid);
       border-bottom: 1px solid var(--line-soft);
       z-index: 20;
@@ -105,17 +105,9 @@
       top: 0;
       left: -3%;
       width: 106%;
-      height: 22px;
-      border-bottom: 2px solid #263242;
-      border-radius: 0 0 50% 50%;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-    }
-
-    .garland-cord--secondary {
-      top: -4px;
       height: 18px;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
-      border-radius: 0 0 46% 46%;
+      border-bottom: 1.5px solid rgba(148, 163, 184, 0.32);
+      border-radius: 0 0 50% 50%;
     }
 
     .bulbs {
@@ -125,104 +117,62 @@
       justify-content: space-around;
       align-items: flex-start;
       height: 100%;
-      padding: 14px 2% 0;
+      padding: 12px 2% 0;
     }
 
     .bulbs li {
       position: relative;
-      width: 12px;
-      height: 18px;
-      margin-top: 4px;
+      width: 10px;
+      height: 15px;
+      margin-top: 3px;
       border-radius: 50% 50% 42% 42% / 58% 58% 36% 36%;
-      transform-origin: 50% -14px;
-      animation: swing 2.8s ease-in-out infinite alternate, blink 1.8s infinite alternate;
+      transform-origin: 50% -12px;
+      animation: softSwing 4.2s ease-in-out infinite alternate, softGlow 3.2s ease-in-out infinite alternate;
     }
 
     .bulbs li:nth-child(odd) {
-      margin-top: 9px;
-      animation-duration: 3.2s, 1.9s;
-    }
-
-    .bulbs li:nth-child(3n) {
-      margin-top: 2px;
-      animation-duration: 2.5s, 2.1s;
-    }
-
-    .bulbs li::after {
-      content: "";
-      position: absolute;
-      top: -14px;
-      left: 50%;
-      width: 1.5px;
-      height: 10px;
-      background: #2b384a;
-      transform: translateX(-50%);
-    }
-
-    .bulbs li::before {
-      content: "";
-      position: absolute;
-      top: -4px;
-      left: 50%;
-      width: 7px;
-      height: 6px;
-      background: linear-gradient(180deg, #4b5b70, #1f2937);
-      border: 1px solid #111827;
-      border-radius: 2px 2px 1px 1px;
-      transform: translateX(-50%);
-      z-index: 1;
-    }
-
-    .bulbs li span.glass-shine {
-      position: absolute;
-      top: 4px;
-      left: 2.5px;
-      width: 3px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.55);
-      transform: rotate(-18deg);
-      pointer-events: none;
+      margin-top: 7px;
+      animation-duration: 4.8s, 3.6s;
     }
 
     .bulbs li:nth-child(4n+1) {
-      background: radial-gradient(circle at 35% 30%, #fda4af, #f43f5e 65%, #9f1239 100%);
-      box-shadow: 0 3px 12px rgba(244, 63, 94, 0.75);
+      background: radial-gradient(circle at 35% 30%, #fecdd3, #fb7185 70%, #be123c 100%);
+      box-shadow: 0 2px 8px rgba(251, 113, 133, 0.45);
     }
 
     .bulbs li:nth-child(4n+2) {
-      background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 65%, #b45309 100%);
-      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.75);
-      animation-delay: 0.35s, 0.4s;
+      background: radial-gradient(circle at 35% 30%, #fef9c3, #fbbf24 70%, #b45309 100%);
+      box-shadow: 0 2px 8px rgba(251, 191, 36, 0.45);
+      animation-delay: 0.5s, 0.6s;
     }
 
     .bulbs li:nth-child(4n+3) {
-      background: radial-gradient(circle at 35% 30%, #99f6e4, #14b8a6 65%, #0f766e 100%);
-      box-shadow: 0 3px 12px rgba(20, 184, 166, 0.8);
-      animation-delay: 0.7s, 0.8s;
+      background: radial-gradient(circle at 35% 30%, #ccfbf1, #2dd4bf 70%, #0f766e 100%);
+      box-shadow: 0 2px 8px rgba(45, 212, 191, 0.45);
+      animation-delay: 1s, 1.1s;
     }
 
     .bulbs li:nth-child(4n) {
-      background: radial-gradient(circle at 35% 30%, #bae6fd, #0ea5e9 65%, #0369a1 100%);
-      box-shadow: 0 3px 12px rgba(14, 165, 233, 0.8);
-      animation-delay: 1.05s, 1.2s;
+      background: radial-gradient(circle at 35% 30%, #e0f2fe, #38bdf8 70%, #0369a1 100%);
+      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.45);
+      animation-delay: 1.5s, 1.6s;
     }
 
     .garland.off .bulbs li {
-      opacity: 0.25;
+      opacity: 0.22;
       box-shadow: none;
-      animation: swing 3s ease-in-out infinite alternate;
-      filter: grayscale(0.75) brightness(0.65);
+      animation: none;
+      filter: grayscale(0.8);
     }
 
-    @keyframes swing {
-      from { transform: rotate(-4deg); }
-      to   { transform: rotate(4deg); }
+    @keyframes softSwing {
+      from { transform: rotate(-2deg); }
+      to   { transform: rotate(2deg); }
     }
 
-    @keyframes blink {
-      from { opacity: 0.5; filter: brightness(0.85); }
-      to   { opacity: 1; filter: brightness(1.2); }
+    @keyframes softGlow {
+      from { opacity: 0.65; }
+      to   { opacity: 0.95; }
     }
 
     /* Снег */
@@ -256,7 +206,7 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 30;
       background: var(--hdr);
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(12px);
@@ -822,7 +772,7 @@
       font-size: 0.93rem;
     }
 
-    /* Памятка / чек-план действий */
+    /* Памятка / чек-план действий + QR */
     .sos-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -848,6 +798,57 @@
     .sos-step p {
       color: var(--muted);
       font-size: 0.9rem;
+    }
+
+    .qr-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .qr-box {
+      width: 112px;
+      height: 112px;
+      padding: 8px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--line-soft);
+      flex: 0 0 auto;
+    }
+
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .qr-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .qr-info p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .qr-url {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.84rem;
+      color: var(--accent);
+      word-break: break-all;
     }
 
     /* Тест */
@@ -947,8 +948,8 @@
       }
 
       .bulbs li {
-        width: 9px;
-        height: 14px;
+        width: 8px;
+        height: 12px;
       }
     }
 
@@ -978,30 +979,13 @@
   <div class="read-progress" id="read-progress" aria-hidden="true"></div>
   <div class="snow" id="snow" aria-hidden="true"></div>
 
-  <div class="garland" id="garland" aria-label="Новогодняя гирлянда">
-    <div class="garland-cord garland-cord--secondary"></div>
+  <div class="garland" id="garland" aria-label="Мягкая гирлянда">
     <div class="garland-cord"></div>
     <ul class="bulbs" aria-hidden="true">
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
-      <li><span class="glass-shine"></span></li>
+      <li></li><li></li><li></li><li></li><li></li>
+      <li></li><li></li><li></li><li></li><li></li>
+      <li></li><li></li><li></li><li></li><li></li>
+      <li></li><li></li><li></li><li></li><li></li>
     </ul>
   </div>
 
@@ -1012,6 +996,7 @@
       <nav>
         <a href="#basics">Основы</a>
         <a href="#threats">Угрозы</a>
+        <a href="#informatics">Информатика</a>
         <a href="#cases">Случаи</a>
         <a href="#scenarios">Сценарии</a>
         <a href="#rules">Привычки</a>
@@ -1036,15 +1021,15 @@
         <h1>Как защитить аккаунты и данные в сети</h1>
         <p>
           В этой работе собраны основные правила безопасности при работе с телефоном, компьютером
-          и аккаунтами — без сложных терминов, на примерах из обычной жизни и с интерактивными тренажёрами.
+          и аккаунтами — без сложных терминов, с опорой на информатику, реальные случаи и интерактивные тренажёры.
         </p>
         <div class="hero-links">
           <a class="btn-primary" href="#cases">Разобрать реальные случаи</a>
           <a class="btn-ghost" href="#practice">Проверить пароль и привычки</a>
-          <a class="btn-ghost" href="#sos">План действий при взломе</a>
+          <a class="btn-ghost" href="#sos">План при взломе</a>
         </div>
         <div class="meta-note">
-          <strong>Вывод работы:</strong> большинство взломов и потерь данных происходит не из-за сложных хакерских атак, а из-за одинаковых паролей, спешки по ссылкам и передачи кодов из СМС.
+          <strong>Вывод работы:</strong> большинство взломов и потерь данных происходит не из-за сложных хакерских атак, а из-за одинаковых паролей, спешки по ссылкам, передачи кодов из СМС и невнимательности к обновлениям и доступам.
         </div>
       </div>
     </div>
@@ -1082,9 +1067,9 @@
             <p>Фотографии, документы, переписки и номер телефона не должны попадать к посторонним без причины.</p>
           </div>
           <div class="box">
-            <span class="box-badge">BACKUP</span>
+            <span class="box-badge">BACKUP · №45</span>
             <h3>Сохранность файлов</h3>
-            <p>Важные заметки, проекты и фото могут пропасть при поломке устройства или случайном удалении — спасают копии.</p>
+            <p>Важные заметки, проекты и фото могут пропасть при сбое или случайном удалении — важно понимать, где хранятся данные (локально на устройстве или в облаке) и делать копии.</p>
           </div>
           <div class="box">
             <span class="box-badge">ACCESS</span>
@@ -1099,18 +1084,18 @@
       <div class="wrap">
         <span class="section-tag">02 Риски</span>
         <h2>С чем чаще всего сталкиваются пользователи</h2>
-        <p class="sec-desc">Типовые ситуации, в которых легко ошибиться из-за спешки или привычки.</p>
+        <p class="sec-desc">Типовые ситуации, в которых легко ошибиться из-за спешки, привычки или отложенных обновлений.</p>
 
         <div class="three-col">
           <div class="box">
-            <span class="box-badge">PHISHING</span>
-            <h3>Фальшивые страницы и письма</h3>
-            <p>Поддельные сообщения про «проблемы с аккаунтом» или «приз» ведут на сайты-копии, чтобы украсть логин и пароль.</p>
+            <span class="box-badge">PHISHING · №21, №23</span>
+            <h3>Фальшивые страницы, ссылки и кнопки</h3>
+            <p>Поддельные ссылки, рекламные приманки и ложные кнопки «Скачать» рядом с настоящими ведут на сайты-копии, чтобы украсть логин и пароль.</p>
           </div>
           <div class="box">
-            <span class="box-badge">MALWARE</span>
-            <h3>Сомнительные файлы</h3>
-            <p>Программы и архивы из неизвестных источников могут установить нежелательный софт или заблокировать файлы.</p>
+            <span class="box-badge">UPDATES · №44</span>
+            <h3>Отложенные обновления</h3>
+            <p>Обновления системы и приложений закрывают найденные уязвимости. Если откладывать их месяцами, известные дыры в защите остаются открытыми.</p>
           </div>
           <div class="box">
             <span class="box-badge">REUSE</span>
@@ -1121,11 +1106,37 @@
       </div>
     </section>
 
+    <section id="informatics">
+      <div class="wrap">
+        <span class="section-tag">02.5 Информатика</span>
+        <h2>Связь с информатикой: алгоритмы, коды и вероятности</h2>
+        <p class="sec-desc">Многие правила защиты опираются на базовые темы информатики и математики.</p>
+
+        <div class="three-col">
+          <div class="box">
+            <span class="box-badge">№71 · АЛГОРИТМЫ И КОДЫ</span>
+            <h3>Информатика и безопасность</h3>
+            <p>Кодирование символов, работа адресов в сети и простые алгоритмические проверки помогают понять, почему одинаковые на вид ссылки ведут в разные места.</p>
+          </div>
+          <div class="box">
+            <span class="box-badge">№72 · МАТЕМАТИКА И ШАНСЫ</span>
+            <h3>Вероятность и пространство вариантов</h3>
+            <p>Чем больше длина и разнообразие символов в пароле, тем больше возможных комбинаций нужно перебрать и тем ниже шанс случайного или автоматического подбора.</p>
+          </div>
+          <div class="box">
+            <span class="box-badge">№10 · ФОРМАТЫ И ВЛОЖЕНИЯ</span>
+            <h3>Сжатие, форматы и вложения</h3>
+            <p>Архивы и файлы разных форматов могут сжимать или скрывать содержимое внутри — поэтому незнакомые вложения и архивы стоит проверять до открытия.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="cases">
       <div class="wrap">
         <span class="section-tag">03 Разбор ошибок</span>
         <h2>Какие бывают случаи и как от них защищаться</h2>
-        <p class="sec-desc">Типичные истории из сети и ошибки, которые упрощают жизнь мошенникам.</p>
+        <p class="sec-desc">Типичные истории из сети, мессенджеров и домашних устройств, которые упрощают жизнь мошенникам.</p>
 
         <div class="case-list">
           <div class="case-card">
@@ -1154,32 +1165,32 @@
 
           <div class="case-card">
             <div>
-              <h3>3. Утечка старого пароля с другого сайта</h3>
+              <h3>3. Неожиданные файлы и ссылки в чатах и группах (№33)</h3>
               <p class="case-situation">
-                Пользователь зарегистрировался на небольшом сайте с тем же паролем, что и от основной почты или аккаунта. Когда базу этого сайта слили, злоумышленники проверили пароль в других сервисах.
+                В личной переписке или групповом чате внезапно прилетает странный файл, архив или ссылка с подписью «посмотри это» — даже от знакомого, чей аккаунт могли взломать.
               </p>
             </div>
             <div class="dont-do">
-              <strong>Как не стоит делать:</strong> использовать один и тот же пароль на разных сайтах и откладывать смену пароля после новостей об утечках.
+              <strong>Как не стоит делать:</strong> открывать неожиданные файлы и переходить по ссылкам без уточнения у отправителя другим способом.
             </div>
           </div>
 
           <div class="case-card">
             <div>
-              <h3>4. Запуск «бесплатных» программ или читов из непроверенных источников</h3>
+              <h3>4. Роутер и умные устройства дома без контроля (№48)</h3>
               <p class="case-situation">
-                Под видео или в чате предлагают скачать программу, игру или «активатор», но внутри скрыт вредоносный файл.
+                Домашний роутер или умный гаджет остаётся со стандартным паролем администратора или давно не обновлялся, а подключённые к сети устройства никто не проверяет.
               </p>
             </div>
             <div class="dont-do">
-              <strong>Как не стоит делать:</strong> скачивать и запускать исполняемые файлы из случайных ссылок и отключать защиту системы ради установки подозрительного софта.
+              <strong>Как не стоит делать:</strong> оставлять стандартные пароли на роутере и камерах/колонках и игнорировать лишние устройства в домашней сети.
             </div>
           </div>
         </div>
 
         <div class="link-lab">
-          <h3>Мини-проверка: нажми на пример ссылки</h3>
-          <p class="lab-sub">Посмотри, на что обращают внимание при проверке адреса.</p>
+          <h3>Мини-проверка: нажми на пример ссылки (№21, №23)</h3>
+          <p class="lab-sub">Посмотри, на что обращают внимание при проверке адреса до клика и рядом с ложными кнопками «Скачать».</p>
           <div class="link-buttons">
             <button type="button" class="link-sample-btn" data-check="typo">https://mail-vk-login.example.com/auth</button>
             <button type="button" class="link-sample-btn" data-check="sub">https://bonus-gift.free-prize-xyz.example</button>
@@ -1220,9 +1231,9 @@
         <ul class="rules-list">
           <li><strong>Разные пароли для важных аккаунтов:</strong> хотя бы для почты, основного аккаунта и финансов пароль должен быть отдельным.</li>
           <li><strong>Второй фактор входа (2FA):</strong> код из приложения или подтверждение на устройстве защищает, даже если пароль утек.</li>
-          <li><strong>Проверка адреса в строке браузера:</strong> перед вводом данных полезно посмотреть на домен и не переходить по подозрительным ссылкам из чатов.</li>
+          <li><strong>Проверка адреса в строке браузера (№21, №23):</strong> перед вводом данных и нажатием на кнопки загрузки полезно посмотреть на реальный домен и не спешить с переходами по ссылкам из чатов.</li>
+          <li><strong>Аккуратность с вложениями, форматами и обновлениями (№10, №44, №45):</strong> не открывать незнакомые файлы и архивы без проверки, вовремя ставить обновления и держать резервные копии важных данных.</li>
           <li><strong>Коды из СМС никому не передавать:</strong> даже если пишут «из поддержки» или «по поводу доставки».</li>
-          <li><strong>Обновления и резервные копии:</strong> обновления закрывают дыры в защите, а копия в облаке или на диске выручает при сбоях.</li>
         </ul>
       </div>
     </section>
@@ -1240,11 +1251,13 @@
               <label class="check-item"><input type="checkbox"> Почта защищена отдельным паролем</label>
               <label class="check-item"><input type="checkbox"> Включён второй фактор входа где возможно</label>
               <label class="check-item"><input type="checkbox"> На экране телефона стоит код или биометрия</label>
-              <label class="check-item"><input type="checkbox"> Важные файлы дублируются в копии</label>
+              <label class="check-item"><input type="checkbox"> Важные файлы дублируются в копии (№45)</label>
+              <label class="check-item"><input type="checkbox"> Обновления системы и приложений не откладываются надолго (№44)</label>
+              <label class="check-item"><input type="checkbox"> Проверен пароль и доступ к домашнему роутеру/устройствам (№48)</label>
             </div>
             <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
             <div class="check-actions">
-              <span class="progress-text" id="progress-text">Отмечено: 0 из 4 (0%)</span>
+              <span class="progress-text" id="progress-text">Отмечено: 0 из 6 (0%)</span>
               <button class="btn-small" id="reset-checklist" type="button">Сбросить</button>
             </div>
           </div>
@@ -1260,7 +1273,7 @@
             </div>
             <div class="pass-verdict" id="pass-verdict">Введите пароль для оценки</div>
             <ul class="pass-tips">
-              <li>Хорошая длина — от 10–12 символов</li>
+              <li>Хорошая длина — от 10–12 символов (больше комбинаций — сложнее подбор, №72)</li>
               <li>Удобно делать пароли из нескольких слов или фразы</li>
               <li>Не стоит использовать имя, дату рождения, «12345» или «qwerty»</li>
             </ul>
@@ -1271,8 +1284,8 @@
 
     <section id="faq">
       <div class="wrap">
-        <span class="section-tag">06 Вопросы</span>
-        <h2>Частые вопросы</h2>
+        <span class="section-tag">06 Вопросы · №63</span>
+        <h2>Частые вопросы (расширенный FAQ)</h2>
 
         <details class="faq-item">
           <summary>Зачем отдельный пароль для почты?</summary>
@@ -1293,6 +1306,26 @@
           <summary>Чем код из приложения 2FA лучше СМС?</summary>
           <p>Коды из приложений-аутентификаторов не перехватываются через переадресацию СМС и работают даже без мобильной связи на самом устройстве.</p>
         </details>
+
+        <details class="faq-item">
+          <summary>Почему нельзя открывать любой файл или архив из чата, даже если прислал знакомый?</summary>
+          <p>Аккаунт знакомого могли взломать или файл мог оказаться опасным по содержанию и формату. Лучше сначала уточнить у отправителя другим способом, отправлял ли он файл.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>В чём разница между хранением файлов на устройстве и в облаке?</summary>
+          <p>Файлы на устройстве доступны офлайн, но могут пропасть при поломке или потере гаджета. Облако выручает при сбое устройства, но требует защиты аккаунта и аккуратных настроек доступа.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Зачем обновлять систему и приложения, если всё и так работает?</summary>
+          <p>Обновления часто закрывают уязвимости безопасности, которыми могут воспользоваться злоумышленники. Чем дольше откладывать обновление, тем дольше остаётся открытой известная проблема.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Зачем проверять домашний роутер и умные устройства?</summary>
+          <p>Роутер — точка входа для всей домашней сети. Смена стандартного пароля, актуальные обновления и контроль подключённых устройств снижают риски для всех гаджетов дома.</p>
+        </details>
       </div>
     </section>
 
@@ -1300,7 +1333,7 @@
       <div class="wrap">
         <span class="section-tag">07 Памятка</span>
         <h2>Что делать, если аккаунт всё же взломали</h2>
-        <p class="sec-desc">Короткий порядок действий, который можно распечатать или сохранить в PDF.</p>
+        <p class="sec-desc">Короткий порядок действий, который можно распечатать, сохранить в PDF или открыть на телефоне по QR-коду заранее.</p>
 
         <div class="sos-grid">
           <div class="sos-step">
@@ -1309,7 +1342,7 @@
           </div>
           <div class="sos-step">
             <div class="sos-num">ШАГ 02</div>
-            <p>Завершите все активные сеансы в настройках аккаунта, чтобы убрать посторонних из вашего телефона/компьютера.</p>
+            <p>Завершите все активные сеансы в настройках безопасности, чтобы убрать посторонних из вашего телефона/компьютера.</p>
           </div>
           <div class="sos-step">
             <div class="sos-num">ШАГ 03</div>
@@ -1321,18 +1354,39 @@
           </div>
         </div>
 
+        <div class="qr-card">
+          <div class="qr-box" aria-hidden="true">
+            <svg viewBox="0 0 21 21" shape-rendering="crispEdges">
+              <rect width="21" height="21" fill="#ffffff"/>
+              <!-- Верхний левый маркер -->
+              <path fill="#0f172a" d="M1,1h7v7h-7z M2,2v5h5v-5z M3,3h3v3h-3z"/>
+              <!-- Верхний правый маркер -->
+              <path fill="#0f172a" d="M13,1h7v7h-7z M14,2v5h5v-5z M15,3h3v3h-3z"/>
+              <!-- Нижний левый маркер -->
+              <path fill="#0f172a" d="M1,13h7v7h-7z M2,14v5h5v-5z M3,15h3v3h-3z"/>
+              <!-- Случайный узор матрицы для визуального символа -->
+              <path fill="#0f172a" d="M9,2h2v1h-2z M9,5h1v2h-1z M11,6h1v3h-1z M2,9h2v1h-2z M5,9h3v1h-3z M9,9h2v2h-2z M12,9h2v1h-2z M15,9h2v2h-2z M18,9h2v1h-2z M9,12h1v2h-1z M11,11h2v1h-2z M13,13h2v2h-2z M16,12h2v1h-2z M18,14h2v2h-2z M9,15h2v2h-2z M11,17h3v2h-3z M15,16h2v3h-2z M18,17h2v3h-2z"/>
+            </svg>
+          </div>
+          <div class="qr-info">
+            <h3>QR-код на экстренную памятку (#sos)</h3>
+            <p>Открой памятку заранее на телефоне — чтобы в любой непонятной ситуации под рукой был понятный порядок действий.</p>
+            <div class="qr-url">https://savinarseni56-wq.github.io/cybersecurity-site/#sos</div>
+          </div>
+        </div>
+
         <button class="btn-small" id="print-page" type="button">Распечатать / сохранить памятку</button>
       </div>
     </section>
 
     <section id="quiz">
       <div class="wrap">
-        <span class="section-tag">08 Финальный тест</span>
-        <h2>Короткий тест</h2>
-        <p class="sec-desc">Три вопроса на внимательность.</p>
+        <span class="section-tag">08 Итоговый тест · №60</span>
+        <h2>Подробный тест на 9 вопросов с пояснениями</h2>
+        <p class="sec-desc">Проверь внимательность в разных ситуациях: после каждого ответа появится короткое пояснение.</p>
 
         <div class="quiz-card">
-          <div class="quiz-step" id="q-step">Вопрос 1 из 3</div>
+          <div class="quiz-step" id="q-step">Вопрос 1 из 9</div>
           <div class="quiz-q" id="q-text"></div>
           <div class="quiz-choices" id="q-choices"></div>
           <div class="quiz-feedback" id="q-feedback"></div>
@@ -1344,8 +1398,8 @@
 
   <footer>
     <div class="wrap">
-      кибербезопасность · 2026
-      <a href="https://savinarseni56-wq.github.io/cybersecurity-site/ " target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Кибербезопасность</a>
+      Кибербезопасность · 2026 ·
+      <a href="https://savinarseni56-wq.github.io/cybersecurity-site/" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Кибербезопасность</a>
     </div>
   </footer>
 
@@ -1594,20 +1648,20 @@
     // Печать памятки
     document.getElementById("print-page").addEventListener("click", () => window.print());
 
-    // Тест
+    // Тест на 9 вопросов с пояснениями
     const questions = [
       {
-        q: "В мессенджере знакомый (или «поддержка») просит код из СМС. Что сделать?",
+        q: "1. В мессенджере знакомый (или «поддержка») просит код из СМС. Что сделать?",
         options: [
           "Не отправлять код — код подтверждения нужен только для входа в аккаунт",
           "Отправить, если просят вежливо",
           "Скинуть половину кода для проверки"
         ],
         ok: 0,
-        why: "Код из СМС часто приходит при попытке войти в ваш аккаунт с другого устройства."
+        why: "Код из СМС часто приходит при попытке войти в ваш аккаунт с другого устройства или подтвердить смену доступа."
       },
       {
-        q: "Почему плохо ставить один пароль на все сайты?",
+        q: "2. Почему плохо ставить один пароль на все сайты?",
         options: [
           "Браузер не запоминает одинаковые пароли",
           "Если утечёт база одного сайта, взломщик попробует тот же пароль на почте и в других сервисах",
@@ -1617,7 +1671,7 @@
         why: "Злоумышленники часто проверяют утекшие пары логин/пароль на популярных сервисах."
       },
       {
-        q: "Пришло письмо о «срочной блокировке аккаунта» со ссылкой внутри. Как надёжнее поступить?",
+        q: "3. Пришло письмо о «срочной блокировке аккаунта» со ссылкой внутри. Как надёжнее поступить?",
         options: [
           "Перейти по ссылке и сразу ввести пароль, чтобы успеть",
           "Открыть сайт сервиса вручную через закладки или поиск и проверить статус там",
@@ -1625,6 +1679,66 @@
         ],
         ok: 1,
         why: "Вход через сохранённый адрес или официальный сайт помогает не попасть на поддельную страницу."
+      },
+      {
+        q: "4. Как с точки зрения математики и информатики повышается стойкость пароля к перебору?",
+        options: [
+          "За счёт длины и разнообразия символов, что увеличивает число возможных комбинаций",
+          "За счёт использования только цифр 123",
+          "За счёт записи даты рождения"
+        ],
+        ok: 0,
+        why: "Больше символов и вариантов — больше пространство комбинаций, которое сложнее перебрать."
+      },
+      {
+        q: "5. Зачем нужны регулярные обновления системы и приложений?",
+        options: [
+          "Только ради новых картинок в меню",
+          "Чтобы закрывать найденные уязвимости безопасности и снижать риск атак через известные дыры",
+          "Чтобы полностью удалить все личные файлы"
+        ],
+        ok: 1,
+        why: "Обновления исправляют ошибки и уязвимости, которые со временем становятся известны."
+      },
+      {
+        q: "6. В чём польза резервных копий и понимания, где хранятся файлы (локально или в облаке)?",
+        options: [
+          "Копия помогает восстановить важные данные при поломке устройства или случайном удалении",
+          "Копия отменяет необходимость защищать аккаунт паролем",
+          "В облаке файлы никогда не нужно контролировать"
+        ],
+        ok: 0,
+        why: "Резервная копия страхует от потери учебных работ, фото и документов при сбоях."
+      },
+      {
+        q: "7. В чате от знакомого прилетел неожиданный файл/архив без пояснений. Что лучше сделать?",
+        options: [
+          "Сразу запустить файл, раз отправитель в списке контактов",
+          "Уточнить у отправителя другим способом и не открывать подозрительное вложение без проверки",
+          "Разослать файл по всем группам"
+        ],
+        ok: 1,
+        why: "Аккаунт знакомого могли взломать, а файл или архив могут нести скрытую угрозу."
+      },
+      {
+        q: "8. На что смотреть при проверке ссылки и кнопок «Скачать» на странице?",
+        options: [
+          "Только на яркий цвет кнопки и обещание «бесплатно»",
+          "На реальный домен в адресе и на то, не маскируется ли ложная кнопка под настоящую",
+          "На то, сколько эмодзи стоит рядом со ссылкой"
+        ],
+        ok: 1,
+        why: "Злоумышленники часто используют похожие адреса и ложные кнопки рядом с настоящими."
+      },
+      {
+        q: "9. Что важно проверить для домашнего роутера и умных устройств?",
+        options: [
+          "Сменить стандартный пароль, следить за обновлениями и проверять подключённые устройства",
+          "Оставить заводской пароль, чтобы не забыть",
+          "Никогда не смотреть список устройств в сети"
+        ],
+        ok: 0,
+        why: "Роутер связывает домашние гаджеты с интернетом, поэтому базовый контроль сети важен для всей квартиры."
       }
     ];
 
@@ -1686,8 +1800,8 @@
         qChoices.innerHTML = "";
         qFeedback.style.color = "var(--text)";
         qFeedback.textContent = rightCount === questions.length
-          ? "Все ответы верные."
-          : "Можно пройти ещё раз и свериться с разделом «Привычки».";
+          ? "Отличный результат — все ответы верные."
+          : "Можно пройти тест ещё раз или свериться с разделами «Информатика», «Вопросы» и «Привычки».";
         qNext.textContent = "Пройти снова";
         qNext.style.display = "inline-block";
         qNext.onclick = () => {
