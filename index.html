@@ -307,7 +307,7 @@
       flex-shrink: 0;
     }
 
-    .garland-toggle {
+    .effect-toggle {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -324,12 +324,12 @@
       transition: border-color 0.2s, background 0.2s, transform 0.15s;
     }
 
-    .garland-toggle:hover {
+    .effect-toggle:hover {
       border-color: var(--accent);
       transform: translateY(-1px);
     }
 
-    .garland-track {
+    .effect-track {
       position: relative;
       display: inline-flex;
       align-items: center;
@@ -346,7 +346,7 @@
       flex-shrink: 0;
     }
 
-    .garland-thumb {
+    .effect-thumb {
       position: absolute;
       top: 2px;
       left: 2px;
@@ -357,12 +357,12 @@
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .garland-toggle[aria-pressed="false"] .garland-thumb {
+    .effect-toggle[aria-pressed="false"] .effect-thumb {
       transform: translateX(32px);
       background: var(--muted);
     }
 
-    .garland-state {
+    .effect-state {
       position: relative;
       z-index: 1;
       width: 100%;
@@ -373,12 +373,12 @@
       color: var(--muted);
     }
 
-    .garland-toggle[aria-pressed="true"] .garland-state-on {
+    .effect-toggle[aria-pressed="true"] .effect-state-on {
       color: var(--accent-txt);
       font-weight: 700;
     }
 
-    .garland-toggle[aria-pressed="false"] .garland-state-off {
+    .effect-toggle[aria-pressed="false"] .effect-state-off {
       color: var(--panel-solid);
       font-weight: 700;
     }
@@ -1245,18 +1245,38 @@
       </nav>
 
       <div class="switches">
-        <button class="btn-small btn-theme" id="toggle-theme" type="button">Тема: тёмная</button>
-        <button class="garland-toggle" id="toggle-garland" type="button" aria-pressed="true" aria-label="Переключатель гирлянды: сейчас ON">
-          <span>Гирлянда</span>
-          <span class="garland-track" aria-hidden="true">
-            <span class="garland-thumb"></span>
-            <span class="garland-state">
-              <span class="garland-state-on">ON</span>
-              <span class="garland-state-off">OFF</span>
+        <button class="effect-toggle btn-theme" id="toggle-theme" type="button" aria-pressed="true" aria-label="Тёмная тема: сейчас ON">
+          <span>Тёмная тема</span>
+          <span class="effect-track" aria-hidden="true">
+            <span class="effect-thumb"></span>
+            <span class="effect-state">
+              <span class="effect-state-on">ON</span>
+              <span class="effect-state-off">OFF</span>
             </span>
           </span>
         </button>
-        <button class="btn-small" id="toggle-snow" type="button">Снег: вкл</button>
+
+        <button class="effect-toggle garland-toggle" id="toggle-garland" type="button" aria-pressed="true" aria-label="Переключатель гирлянды: сейчас ON">
+          <span>Гирлянда</span>
+          <span class="effect-track" aria-hidden="true">
+            <span class="effect-thumb"></span>
+            <span class="effect-state">
+              <span class="effect-state-on">ON</span>
+              <span class="effect-state-off">OFF</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="effect-toggle" id="toggle-snow" type="button" aria-pressed="true" aria-label="Переключатель снега: сейчас ON">
+          <span>Снег</span>
+          <span class="effect-track" aria-hidden="true">
+            <span class="effect-thumb"></span>
+            <span class="effect-state">
+              <span class="effect-state-on">ON</span>
+              <span class="effect-state-off">OFF</span>
+            </span>
+          </span>
+        </button>
       </div>
     </div>
   </header>
@@ -1682,9 +1702,11 @@
     const btnTheme = document.getElementById("toggle-theme");
 
     function applyTheme(theme) {
-      document.documentElement.dataset.theme = theme;
-      btnTheme.textContent = theme === "dark" ? "Тема: тёмная" : "Тема: светлая";
-      localStorage.setItem("cyb_theme", theme);
+      const isDark = theme === "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      btnTheme.setAttribute("aria-pressed", String(isDark));
+      btnTheme.setAttribute("aria-label", `Тёмная тема: сейчас ${isDark ? "ON" : "OFF"}`);
+      localStorage.setItem("cyb_theme", isDark ? "dark" : "light");
     }
 
     function applyGarland(isOff) {
@@ -1696,8 +1718,10 @@
     }
 
     function applySnow(isOff) {
+      const isOn = !isOff;
       snow.classList.toggle("off", isOff);
-      btnSnow.textContent = isOff ? "Снег: выкл" : "Снег: вкл";
+      btnSnow.setAttribute("aria-pressed", String(isOn));
+      btnSnow.setAttribute("aria-label", `Переключатель снега: сейчас ${isOn ? "ON" : "OFF"}`);
       localStorage.setItem("cyb_snow_off", isOff ? "1" : "0");
     }
 
