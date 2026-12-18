@@ -9,7 +9,7 @@
     :root, [data-theme="light"] {
       --bg: #f1f5f9;
       --grid: rgba(37, 99, 235, 0.045);
-      --hdr: rgba(241, 245, 249, 0.94);
+      --hdr: rgba(241, 245, 249, 0.96);
       --panel: #ffffff;
       --alt: #e8eef5;
       --text: #0f172a;
@@ -36,7 +36,7 @@
     [data-theme="dark"] {
       --bg: #070b14;
       --grid: rgba(56, 189, 248, 0.05);
-      --hdr: rgba(7, 11, 20, 0.92);
+      --hdr: rgba(7, 11, 20, 0.96);
       --panel: #0f172a;
       --alt: #18233c;
       --text: #f1f5f9;
@@ -62,6 +62,8 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
+    section[id], .intro[id] { scroll-margin-top: 86px; }
+
     body {
       position: relative;
       min-height: 100vh;
@@ -78,7 +80,6 @@
 
     .wrap { position: relative; z-index: 2; max-width: 1020px; margin: 0 auto; padding: 0 22px; }
 
-    /* Нейтральная полоса прогресса чтения */
     .read-progress {
       position: fixed;
       top: 0;
@@ -93,7 +94,6 @@
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); flex-shrink: 0; }
     .btn-theme { border-color: var(--line); background: var(--accent-soft); color: var(--accent); }
 
-    /* Гирлянда со спокойным свечением */
     .garland {
       position: relative;
       z-index: 20;
@@ -193,7 +193,6 @@
       to   { opacity: 0.98; filter: brightness(1.08); }
     }
 
-    /* Снег на заднем фоне */
     .snow {
       position: fixed;
       inset: 0;
@@ -211,16 +210,16 @@
       top: -16px;
       color: var(--flake);
       user-select: none;
+      will-change: transform;
       animation: fall linear infinite;
     }
 
     @keyframes fall {
       to {
-        transform: translateY(105vh) translateX(18px);
+        transform: translate3d(18px, 105vh, 0);
       }
     }
 
-    /* Шапка */
     header {
       position: sticky;
       top: 0;
@@ -244,6 +243,13 @@
       padding: 12px 0;
     }
 
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
     .brand {
       display: inline-flex;
       align-items: center;
@@ -253,6 +259,19 @@
       letter-spacing: 0.3px;
       color: var(--text);
       text-decoration: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--panel-solid);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     nav {
@@ -282,7 +301,6 @@
       align-items: center;
     }
 
-    /* Переключатель гирлянды ON / OFF */
     .garland-toggle {
       display: inline-flex;
       align-items: center;
@@ -377,7 +395,6 @@
       transform: translateY(-1px);
     }
 
-    /* Первый экран */
     .intro {
       padding: 58px 0 46px;
       border-bottom: 1px solid var(--line-soft);
@@ -473,7 +490,6 @@
       color: var(--accent);
     }
 
-    /* Секции */
     section {
       padding: 50px 0;
       border-bottom: 1px solid var(--line-soft);
@@ -562,7 +578,6 @@
       color: var(--accent);
     }
 
-    /* Адаптивная карточка трёх опор */
     .media-card {
       background: var(--panel-solid);
       border: 1px solid var(--line);
@@ -608,7 +623,6 @@
       line-height: 1.4;
     }
 
-    /* Карточки случаев и антипримеров */
     .case-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -656,7 +670,6 @@
       color: var(--bad-txt);
     }
 
-    /* Тренажёр проверки ссылок */
     .link-lab {
       margin-top: 22px;
       background: var(--panel-solid);
@@ -722,7 +735,6 @@
       color: var(--text);
     }
 
-    /* Сценарии */
     .scenario-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -776,7 +788,6 @@
       color: var(--muted);
     }
 
-    /* Список правил */
     .rules-list {
       list-style: none;
       display: grid;
@@ -803,7 +814,6 @@
       color: var(--text);
     }
 
-    /* Чек-лист и проверка пароля */
     .check-item {
       display: flex;
       align-items: flex-start;
@@ -887,8 +897,14 @@
 
     .pass-verdict {
       font-size: 0.96rem;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-weight: 600;
+    }
+
+    .pass-missing {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
 
     .pass-tips {
@@ -897,7 +913,6 @@
       padding-left: 18px;
     }
 
-    /* Вопросы (FAQ) */
     .faq-item {
       background: var(--panel-solid);
       border: 1px solid var(--line-soft);
@@ -923,7 +938,6 @@
       font-size: 0.97rem;
     }
 
-    /* Памятка */
     .sos-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -958,7 +972,66 @@
       align-items: center;
     }
 
-    /* Тест */
+    .blitz-card {
+      background: var(--panel-solid);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 720px;
+      box-shadow: var(--shadow);
+    }
+
+    .blitz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .blitz-q {
+      font-size: 1.14rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .blitz-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .blitz-btn {
+      flex: 1 1 140px;
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel-alt);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .blitz-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .blitz-feedback {
+      margin-top: 14px;
+      font-size: 0.97rem;
+      min-height: 22px;
+      color: var(--muted);
+    }
+
     .quiz-card {
       background: var(--panel-solid);
       border: 1px solid var(--line);
@@ -1062,24 +1135,55 @@
     @media (max-width: 780px) {
       html {
         font-size: 17px;
+        scroll-behavior: auto;
+      }
+
+      .bulbs li {
+        box-shadow: none;
+        width: 8px;
+        height: 14px;
       }
 
       .wrap {
         padding: 0 18px;
       }
 
+      header {
+        backdrop-filter: none;
+      }
+
       .nav-row {
-        gap: 10px;
-        padding: 12px 0;
+        display: block;
+        padding: 10px 0;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
       }
 
       nav {
-        gap: 6px;
-        font-size: 0.94rem;
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line-soft);
+        font-size: 0.98rem;
+      }
+
+      nav.open {
+        display: flex;
       }
 
       nav a {
-        padding: 6px 10px;
+        padding: 8px 10px;
+      }
+
+      .switches {
+        margin-top: 10px;
+        gap: 8px;
       }
 
       .intro {
@@ -1119,11 +1223,6 @@
         font-size: 0.94rem;
       }
 
-      .bulbs li {
-        width: 8px;
-        height: 14px;
-      }
-
       .btn-primary,
       .btn-ghost {
         width: 100%;
@@ -1141,7 +1240,7 @@
     }
 
     @media print {
-      .garland, .snow, header, .read-progress, .hero-links, .switches, .link-lab, #scenarios, #practice, #quiz, .sos-actions, .btn-small, .footer-top-link {
+      .garland, .snow, header, .read-progress, .hero-links, .switches, .link-lab, #scenarios, #practice, #blitz, #quiz, .sos-actions, .btn-small, .footer-top-link {
         display: none !important;
       }
       body {
@@ -1177,9 +1276,12 @@
 
   <header>
     <div class="wrap nav-row">
-      <a class="brand" href="#top"><span class="brand-dot"></span>Кибербезопасность</a>
+      <div class="brand-bar">
+        <a class="brand" href="#top"><span class="brand-dot"></span>Кибербезопасность</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button>
+      </div>
 
-      <nav>
+      <nav id="main-nav">
         <a href="#basics">Основы</a>
         <a href="#threats">Угрозы</a>
         <a href="#informatics">Информатика</a>
@@ -1189,6 +1291,7 @@
         <a href="#practice">Проверка</a>
         <a href="#faq">Вопросы</a>
         <a href="#sos">Памятка</a>
+        <a href="#blitz">Блиц</a>
         <a href="#quiz">Тест</a>
       </nav>
 
@@ -1210,7 +1313,7 @@
   </header>
 
   <main id="top">
-    <div class="intro">
+    <div class="intro" id="intro">
       <div class="wrap">
         <span class="terminal-pill">Цифровая защита · 2026</span>
         <h1>Как защитить аккаунты и данные в сети</h1>
@@ -1221,7 +1324,7 @@
         <div class="hero-links">
           <a class="btn-primary" href="#cases">Разобрать реальные случаи</a>
           <a class="btn-ghost" href="#practice">Проверить пароль и привычки</a>
-          <a class="btn-ghost" href="#sos">План при взломе</a>
+          <a class="btn-ghost" href="#blitz">Блиц «Да / Нет»</a>
         </div>
         <div class="meta-note">
           <strong>Вывод работы:</strong> большинство взломов и потерь данных происходит не из-за сложных хакерских атак, а из-за одинаковых паролей, спешки по ссылкам, передачи кодов из СМС и невнимательности к обновлениям и доступам.
@@ -1476,6 +1579,7 @@
               <button class="btn-small" id="pass-copy" type="button">Копировать</button>
             </div>
             <div class="pass-verdict" id="pass-verdict">Введите пароль для оценки</div>
+            <div class="pass-missing" id="pass-missing"></div>
             <ul class="pass-tips">
               <li>Чередуйте заглавные и строчные буквы, цифры и спецсимволы (например, !, @, #)</li>
               <li>Используйте отдельный пароль для каждого важного сайта — при утечке одного остальные останутся в безопасности</li>
@@ -1564,9 +1668,31 @@
       </div>
     </section>
 
+    <section id="blitz">
+      <div class="wrap">
+        <span class="section-tag">10 Блиц для защиты</span>
+        <h2>Быстрый опрос «Да / Нет» про телефон, ПК и аккаунты</h2>
+        <p class="sec-desc">Отлично подходит для интерактива с классом на защите проекта — про экранное время, блокировку и то, что стоит на устройстве.</p>
+
+        <div class="blitz-card">
+          <div class="blitz-meta">
+            <span id="blitz-step">Вопрос 1 из 6</span>
+            <span id="blitz-score">Защитных ответов: 0</span>
+          </div>
+          <div class="blitz-q" id="blitz-text"></div>
+          <div class="blitz-actions">
+            <button type="button" class="blitz-btn" id="blitz-yes">Да</button>
+            <button type="button" class="blitz-btn" id="blitz-no">Нет</button>
+          </div>
+          <div class="blitz-feedback" id="blitz-feedback"></div>
+          <button type="button" class="next-btn" id="blitz-next">Следующий вопрос</button>
+        </div>
+      </div>
+    </section>
+
     <section id="quiz">
       <div class="wrap">
-        <span class="section-tag">10 Итоговый тест</span>
+        <span class="section-tag">11 Итоговый тест</span>
         <h2>Подробный тест на 9 вопросов с пояснениями</h2>
         <p class="sec-desc">Проверь внимательность в разных ситуациях: после каждого ответа появится спокойное пояснение.</p>
 
@@ -1589,7 +1715,6 @@
   </footer>
 
   <script>
-    // Полоса прогресса чтения
     const readProgress = document.getElementById("read-progress");
     window.addEventListener("scroll", () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1597,20 +1722,33 @@
       readProgress.style.width = pct + "%";
     }, { passive: true });
 
-    // Снежинки
+    const menuToggle = document.getElementById("menu-toggle");
+    const mainNav = document.getElementById("main-nav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
     const snow = document.getElementById("snow");
-    for (let i = 0; i < 28; i++) {
+    const isMobileViewport = window.matchMedia("(max-width: 780px)").matches;
+    const flakeCount = isMobileViewport ? 10 : 28;
+    for (let i = 0; i < flakeCount; i++) {
       const flake = document.createElement("span");
       flake.className = "flake";
       flake.textContent = Math.random() > 0.5 ? "❄" : "•";
       flake.style.left = Math.random() * 100 + "%";
-      flake.style.fontSize = (10 + Math.random() * 10) + "px";
-      flake.style.animationDuration = (9 + Math.random() * 10) + "s";
+      flake.style.fontSize = (10 + Math.random() * 9) + "px";
+      flake.style.animationDuration = (10 + Math.random() * 10) + "s";
       flake.style.animationDelay = (-Math.random() * 12) + "s";
       snow.appendChild(flake);
     }
 
-    // Настройки с сохранением в localStorage
     const garland = document.getElementById("garland");
     const btnGarland = document.getElementById("toggle-garland");
     const btnSnow = document.getElementById("toggle-snow");
@@ -1652,7 +1790,6 @@
       applySnow(!snow.classList.contains("off"));
     });
 
-    // Мини-проверка ссылок
     const linkVerdict = document.getElementById("link-verdict");
     const linkNorm = document.getElementById("link-norm");
     const linkDetails = {
@@ -1700,7 +1837,6 @@
       });
     });
 
-    // Сценарии
     const scenarios = [
       {
         title: "Пришло сообщение о «неудачной попытке входа» из другого города",
@@ -1764,7 +1900,6 @@
 
     renderScenario(0);
 
-    // Чек-лист с сохранением и сбросом
     const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
     const progressText = document.getElementById("progress-text");
     const progressFill = document.getElementById("progress-fill");
@@ -1792,12 +1927,12 @@
       updateChecklist(true);
     });
 
-    // Проверка и генерация фразы-пароля
     const passInput = document.getElementById("pass-input");
     const passEye = document.getElementById("pass-eye");
     const passGen = document.getElementById("pass-gen");
     const passCopy = document.getElementById("pass-copy");
     const passVerdict = document.getElementById("pass-verdict");
+    const passMissing = document.getElementById("pass-missing");
 
     const weakPatterns = ["12345", "123456", "qwerty", "password", "admin", "йцукен"];
 
@@ -1806,18 +1941,31 @@
       if (!v) {
         passVerdict.textContent = "Введите пароль для оценки";
         passVerdict.style.color = "var(--text)";
+        passMissing.textContent = "";
         return;
       }
 
       const lower = v.toLowerCase();
       const hasWeak = weakPatterns.some((w) => lower.includes(w));
+      const hasMinLen = v.length >= 8;
+      const hasGoodLen = v.length >= 12;
+      const hasMixedCase = /[A-ZА-ЯЁ]/.test(v) && /[a-zа-яё]/.test(v);
+      const hasDigit = /\d/.test(v);
+      const hasSpecial = /[^A-Za-zА-Яа-яЁё0-9]/.test(v);
+
+      const missing = [];
+      if (!hasGoodLen) missing.push(hasMinLen ? "длина от 12 символов" : "длина от 8–12 символов");
+      if (!hasMixedCase) missing.push("строчные и заглавные буквы");
+      if (!hasDigit) missing.push("цифры");
+      if (!hasSpecial) missing.push("спецсимволы");
+      passMissing.textContent = missing.length ? `Можно усилить: ${missing.join(", ")}.` : "Все базовые критерии длины и разнообразия выполнены.";
 
       let points = 0;
-      if (v.length >= 8) points++;
-      if (v.length >= 12) points++;
-      if (/[A-ZА-ЯЁ]/.test(v) && /[a-zа-яё]/.test(v)) points++;
-      if (/\d/.test(v)) points++;
-      if (/[^A-Za-zА-Яа-яЁё0-9]/.test(v)) points++;
+      if (hasMinLen) points++;
+      if (hasGoodLen) points++;
+      if (hasMixedCase) points++;
+      if (hasDigit) points++;
+      if (hasSpecial) points++;
       if (hasWeak) points = Math.max(0, points - 2);
 
       if (points <= 1) {
@@ -1864,10 +2012,111 @@
 
     passInput.addEventListener("input", evaluatePassword);
 
-    // Печать памятки
     document.getElementById("print-page").addEventListener("click", () => window.print());
 
-    // Тест на 9 вопросов с пояснениями
+    const blitzItems = [
+      {
+        q: "На экране твоего телефона стоит пароль, графический ключ, отпечаток или вход по лицу?",
+        safeAnswer: "yes",
+        why: "Блокировка экрана — базовая защита личных переписок и аккаунтов, если телефон потеряется или окажется в чужих руках."
+      },
+      {
+        q: "Ты оставляешь телефон или компьютер разблокированным, когда отходишь от места?",
+        safeAnswer: "no",
+        why: "Оставленный без блокировки гаджет легко открыть за пару секунд — лучше ставить автоблокировку и блокировать экран вручную."
+      },
+      {
+        q: "На твоём главном аккаунте (почта, соцсеть или игра) включена двухфакторная аутентификация (2FA)?",
+        safeAnswer: "yes",
+        why: "Второй фактор не даёт войти в аккаунт, даже если кто-то узнал или подобрал твой пароль."
+      },
+      {
+        q: "Ты устанавливаешь программы или игры по ссылкам из чатов и комментариев, а не из официального магазина?",
+        safeAnswer: "no",
+        why: "В случайных файлах и установщиках со стороны чаще всего прячутся нежелательные программы и кража данных."
+      },
+      {
+        q: "Ты проверяешь, какие расширения стоят в браузере и не появились ли лишние?",
+        safeAnswer: "yes",
+        why: "Лишние или забытые расширения могут читать страницы и мешать работе аккаунтов — ненужные лучше удалять."
+      },
+      {
+        q: "Ты проводишь за экраном телефона или ПК много часов подряд без перерывов и контроля за аккаунтами?",
+        safeAnswer: "no",
+        why: "Перерывы важны для глаз и внимания, а когда не спешишь, реже попадаешься на уловки и фейковые ссылки."
+      }
+    ];
+
+    let bIdx = 0;
+    let bSafeCount = 0;
+    let bFinished = false;
+
+    const blitzStep = document.getElementById("blitz-step");
+    const blitzScore = document.getElementById("blitz-score");
+    const blitzText = document.getElementById("blitz-text");
+    const blitzYes = document.getElementById("blitz-yes");
+    const blitzNo = document.getElementById("blitz-no");
+    const blitzFeedback = document.getElementById("blitz-feedback");
+    const blitzNext = document.getElementById("blitz-next");
+
+    function renderBlitz() {
+      bFinished = false;
+      const item = blitzItems[bIdx];
+      blitzStep.textContent = `Вопрос ${bIdx + 1} из ${blitzItems.length}`;
+      blitzScore.textContent = `Защитных ответов: ${bSafeCount}`;
+      blitzText.textContent = item.q;
+      blitzFeedback.textContent = "";
+      blitzYes.disabled = false;
+      blitzNo.disabled = false;
+      blitzNext.style.display = "none";
+      blitzNext.textContent = bIdx === blitzItems.length - 1 ? "Итог блица" : "Следующий вопрос";
+    }
+
+    function handleBlitzAnswer(choice) {
+      const item = blitzItems[bIdx];
+      blitzYes.disabled = true;
+      blitzNo.disabled = true;
+      const isSafe = choice === item.safeAnswer;
+      if (isSafe) {
+        bSafeCount++;
+        blitzScore.textContent = `Защитных ответов: ${bSafeCount}`;
+        blitzFeedback.style.color = "var(--accent)";
+        blitzFeedback.textContent = "Хорошая привычка — " + item.why;
+      } else {
+        blitzFeedback.style.color = "var(--warn)";
+        blitzFeedback.textContent = "Есть над чем подумать — " + item.why;
+      }
+      blitzNext.style.display = "inline-block";
+    }
+
+    blitzYes.addEventListener("click", () => handleBlitzAnswer("yes"));
+    blitzNo.addEventListener("click", () => handleBlitzAnswer("no"));
+
+    blitzNext.addEventListener("click", () => {
+      if (bFinished) {
+        bIdx = 0;
+        bSafeCount = 0;
+        renderBlitz();
+        return;
+      }
+      bIdx++;
+      if (bIdx < blitzItems.length) {
+        renderBlitz();
+      } else {
+        bFinished = true;
+        blitzStep.textContent = "Блиц завершён";
+        blitzText.textContent = `Набрано защитных ответов: ${bSafeCount} из ${blitzItems.length}`;
+        blitzYes.disabled = true;
+        blitzNo.disabled = true;
+        blitzFeedback.style.color = "var(--text)";
+        blitzFeedback.textContent = "Можно пройти блиц заново с другими ребятами или перейти к основному тесту ниже.";
+        blitzNext.textContent = "Пройти блиц снова";
+        blitzNext.style.display = "inline-block";
+      }
+    });
+
+    renderBlitz();
+
     const questions = [
       {
         q: "1. В мессенджере знакомый (или «поддержка») просит код из СМС. Что сделать?",
