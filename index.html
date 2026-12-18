@@ -9,7 +9,7 @@
     :root, [data-theme="light"] {
       --bg: #f1f5f9;
       --grid: rgba(37, 99, 235, 0.045);
-      --hdr: rgba(241, 245, 249, 0.92);
+      --hdr: rgba(241, 245, 249, 0.94);
       --panel: #ffffff;
       --alt: #e8eef5;
       --text: #0f172a;
@@ -36,7 +36,7 @@
     [data-theme="dark"] {
       --bg: #070b14;
       --grid: rgba(56, 189, 248, 0.05);
-      --hdr: rgba(7, 11, 20, 0.9);
+      --hdr: rgba(7, 11, 20, 0.92);
       --panel: #0f172a;
       --alt: #18233c;
       --text: #f1f5f9;
@@ -61,7 +61,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; font-size: 16px; }
     body {
       position: relative;
       min-height: 100vh;
@@ -69,14 +69,16 @@
       color: var(--text);
       background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
       background-size: 34px 34px;
-      font-family: "Segoe UI", system-ui, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1rem;
       line-height: 1.65;
       overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
     }
 
     .wrap { position: relative; z-index: 2; max-width: 1020px; margin: 0 auto; padding: 0 22px; }
 
-    /* Нейтральная полоса прогресса чтения без давления */
+    /* Нейтральная полоса прогресса чтения */
     .read-progress {
       position: fixed;
       top: 0;
@@ -88,7 +90,7 @@
       transition: width 0.12s linear;
     }
 
-    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); flex-shrink: 0; }
     .btn-theme { border-color: var(--line); background: var(--accent-soft); color: var(--accent); }
 
     /* Гирлянда со спокойным свечением */
@@ -228,13 +230,7 @@
       backdrop-filter: blur(12px);
     }
 
-    main {
-      position: relative;
-      z-index: 2;
-      padding-bottom: 24px;
-    }
-
-    footer {
+    main, footer {
       position: relative;
       z-index: 2;
     }
@@ -244,8 +240,8 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
-      padding: 14px 0;
+      gap: 12px;
+      padding: 12px 0;
     }
 
     .brand {
@@ -253,7 +249,7 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       letter-spacing: 0.3px;
       color: var(--text);
       text-decoration: none;
@@ -263,7 +259,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
     }
 
     nav a {
@@ -286,18 +282,18 @@
       align-items: center;
     }
 
-    /* Аккуратный переключатель гирлянды ON / OFF с чёткой геометрией */
+    /* Переключатель гирлянды ON / OFF */
     .garland-toggle {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      min-height: 34px;
+      min-height: 36px;
       padding: 4px 10px;
       border-radius: 8px;
       background: var(--panel-solid);
       border: 1px solid var(--line);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s, transform 0.15s;
@@ -361,13 +357,13 @@
     }
 
     .btn-small {
-      min-height: 34px;
+      min-height: 36px;
       background: var(--panel-solid);
       color: var(--text);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.82rem;
+      padding: 7px 12px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
@@ -381,7 +377,7 @@
 
     /* Первый экран */
     .intro {
-      padding: 60px 0 46px;
+      padding: 58px 0 46px;
       border-bottom: 1px solid var(--line-soft);
     }
 
@@ -394,13 +390,13 @@
       background: var(--accent-soft);
       border: 1px solid var(--line);
       font-family: Consolas, "Courier New", monospace;
-      font-size: 0.83rem;
+      font-size: 0.88rem;
       color: var(--accent);
       margin-bottom: 16px;
     }
 
     h1 {
-      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-size: clamp(2rem, 4.8vw, 3.1rem);
       line-height: 1.15;
       margin-bottom: 16px;
       font-weight: 800;
@@ -413,7 +409,7 @@
     .intro p {
       max-width: 720px;
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
     }
 
     .hero-links {
@@ -425,12 +421,12 @@
 
     .btn-primary {
       display: inline-block;
-      padding: 10px 18px;
+      padding: 11px 18px;
       border-radius: 8px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: var(--accent-txt);
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       text-decoration: none;
       box-shadow: 0 6px 20px rgba(45, 212, 191, 0.25);
       transition: transform 0.2s, box-shadow 0.2s;
@@ -443,13 +439,13 @@
 
     .btn-ghost {
       display: inline-block;
-      padding: 10px 18px;
+      padding: 11px 18px;
       border-radius: 8px;
       background: var(--panel);
       border: 1px solid var(--line);
       color: var(--text);
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       text-decoration: none;
       transition: border-color 0.2s, transform 0.2s;
     }
@@ -461,13 +457,13 @@
 
     .meta-note {
       margin-top: 24px;
-      padding: 14px 18px;
+      padding: 15px 18px;
       background: var(--panel-solid);
       border: 1px solid var(--line);
       border-left: 4px solid var(--accent);
       border-radius: 10px;
       max-width: 720px;
-      font-size: 0.93rem;
+      font-size: 0.98rem;
       color: var(--muted);
     }
 
@@ -477,7 +473,7 @@
 
     /* Секции */
     section {
-      padding: 52px 0;
+      padding: 50px 0;
       border-bottom: 1px solid var(--line-soft);
     }
 
@@ -487,7 +483,7 @@
 
     .section-tag {
       font-family: Consolas, "Courier New", monospace;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       color: var(--accent-2);
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -496,7 +492,8 @@
     }
 
     h2 {
-      font-size: 1.65rem;
+      font-size: clamp(1.45rem, 3vw, 1.75rem);
+      line-height: 1.25;
       margin-bottom: 10px;
       font-weight: 700;
     }
@@ -505,6 +502,7 @@
       color: var(--muted);
       margin-bottom: 24px;
       max-width: 740px;
+      font-size: 1rem;
     }
 
     .two-col {
@@ -536,7 +534,7 @@
     .box-badge {
       display: inline-block;
       font-family: Consolas, "Courier New", monospace;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       color: var(--accent);
       background: var(--accent-soft);
       padding: 3px 8px;
@@ -545,20 +543,20 @@
     }
 
     .box h3 {
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       margin-bottom: 8px;
     }
 
     .box p {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.98rem;
     }
 
     .why-note {
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px solid var(--line-soft);
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       color: var(--accent);
     }
 
@@ -582,7 +580,7 @@
 
     .media-caption {
       margin-top: 10px;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: var(--muted);
       text-align: center;
     }
@@ -611,23 +609,23 @@
     }
 
     .case-card h3 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       margin-bottom: 8px;
     }
 
     .case-situation {
       color: var(--muted);
-      font-size: 0.93rem;
+      font-size: 0.97rem;
       margin-bottom: 14px;
     }
 
     .dont-do {
-      padding: 11px 13px;
+      padding: 12px 14px;
       background: var(--bad-bg);
       border: 1px solid rgba(248, 113, 113, 0.28);
       border-left: 3px solid var(--bad);
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       color: var(--text);
     }
 
@@ -635,7 +633,7 @@
       color: var(--bad-txt);
     }
 
-    /* Тренажёр проверки ссылок с жизненными сценариями */
+    /* Тренажёр проверки ссылок */
     .link-lab {
       margin-top: 22px;
       background: var(--panel-solid);
@@ -645,13 +643,13 @@
     }
 
     .link-lab h3 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       margin-bottom: 6px;
     }
 
     .link-lab p.lab-sub {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       margin-bottom: 14px;
     }
 
@@ -662,13 +660,13 @@
     }
 
     .link-sample-btn {
-      padding: 10px 12px;
+      padding: 12px 13px;
       border-radius: 8px;
       background: var(--panel-alt);
       border: 1px solid var(--line-soft);
       color: var(--text);
       font-family: Consolas, "Courier New", monospace;
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       text-align: left;
       cursor: pointer;
       word-break: break-all;
@@ -683,11 +681,11 @@
 
     .link-explain {
       margin-top: 12px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       border-radius: 8px;
       background: var(--panel-alt);
       border: 1px solid var(--line-soft);
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       color: var(--muted);
     }
 
@@ -697,7 +695,7 @@
 
     .link-norm {
       margin-top: 8px;
-      font-size: 0.87rem;
+      font-size: 0.93rem;
       color: var(--text);
     }
 
@@ -710,12 +708,12 @@
     }
 
     .tab-btn {
-      padding: 8px 14px;
+      padding: 10px 14px;
       border-radius: 8px;
       background: var(--panel-solid);
       border: 1px solid var(--line-soft);
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
@@ -742,16 +740,16 @@
 
     .scenario-result {
       margin-top: 14px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       border-radius: 8px;
       background: var(--panel-alt);
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       display: none;
     }
 
     .next-step-hint {
       margin-top: 14px;
-      font-size: 0.88rem;
+      font-size: 0.93rem;
       color: var(--muted);
     }
 
@@ -767,8 +765,8 @@
       border: 1px solid var(--line-soft);
       border-left: 3px solid var(--accent-2);
       border-radius: 10px;
-      padding: 15px 18px;
-      font-size: 0.95rem;
+      padding: 16px 18px;
+      font-size: 0.98rem;
       color: var(--muted);
       transition: border-color 0.2s, transform 0.2s;
     }
@@ -786,14 +784,14 @@
     .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 11px 13px;
+      gap: 11px;
+      padding: 12px 13px;
       background: var(--panel-alt);
       border: 1px solid var(--line-soft);
       border-radius: 8px;
       margin-bottom: 9px;
       cursor: pointer;
-      font-size: 0.93rem;
+      font-size: 0.97rem;
       color: var(--muted);
       transition: border-color 0.2s;
     }
@@ -803,7 +801,10 @@
     }
 
     .check-item input {
+      width: 18px;
+      height: 18px;
       margin-top: 3px;
+      flex-shrink: 0;
       accent-color: var(--accent);
     }
 
@@ -812,12 +813,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 10px;
       flex-wrap: wrap;
     }
 
     .progress-bar {
-      height: 7px;
+      height: 8px;
       background: var(--panel-alt);
       border-radius: 999px;
       overflow: hidden;
@@ -833,7 +834,7 @@
     }
 
     .progress-text {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--accent);
     }
@@ -848,12 +849,12 @@
     .pass-row input {
       flex: 1;
       min-width: 180px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       background: var(--panel-alt);
       border: 1px solid var(--line-soft);
       border-radius: 8px;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
     .pass-row input:focus {
@@ -862,13 +863,13 @@
     }
 
     .pass-verdict {
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       margin-bottom: 10px;
       font-weight: 600;
     }
 
     .pass-tips {
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       color: var(--muted);
       padding-left: 18px;
     }
@@ -878,7 +879,7 @@
       background: var(--panel-solid);
       border: 1px solid var(--line-soft);
       border-radius: 10px;
-      padding: 15px 18px;
+      padding: 16px 18px;
       margin-bottom: 10px;
       transition: border-color 0.2s;
     }
@@ -890,16 +891,16 @@
     .faq-item summary {
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.97rem;
+      font-size: 1.02rem;
     }
 
     .faq-item p {
       margin-top: 10px;
       color: var(--muted);
-      font-size: 0.93rem;
+      font-size: 0.97rem;
     }
 
-    /* Памятка / чек-план действий */
+    /* Памятка */
     .sos-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -916,7 +917,7 @@
 
     .sos-num {
       font-family: Consolas, monospace;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 6px;
@@ -924,7 +925,7 @@
 
     .sos-step p {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
 
     .sos-actions {
@@ -946,13 +947,13 @@
 
     .quiz-step {
       font-family: Consolas, "Courier New", monospace;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: var(--accent);
       margin-bottom: 8px;
     }
 
     .quiz-q {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 600;
       margin-bottom: 16px;
     }
@@ -964,12 +965,13 @@
 
     .choice-btn {
       text-align: left;
-      padding: 12px 15px;
+      padding: 13px 16px;
       background: var(--panel-alt);
       border: 1px solid var(--line-soft);
       border-radius: 8px;
       color: var(--text);
-      font-size: 0.94rem;
+      font-size: 0.98rem;
+      line-height: 1.45;
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
     }
@@ -991,76 +993,41 @@
 
     .quiz-feedback {
       margin-top: 14px;
-      font-size: 0.93rem;
+      font-size: 0.97rem;
       min-height: 22px;
     }
 
     .next-btn {
       margin-top: 14px;
-      padding: 10px 18px;
+      padding: 11px 20px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: var(--accent-txt);
       border: none;
       border-radius: 8px;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
       display: none;
     }
 
-    /* Кнопки прокрутки вверх/вниз и универсальная кнопка «Наверх» для всех устройств */
-    .scroll-dock {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 45;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .scroll-btn {
-      min-width: 46px;
-      min-height: 46px;
-      padding: 0 12px;
-      border-radius: 12px;
-      background: var(--panel-solid);
-      color: var(--text);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: transform 0.18s, border-color 0.18s, background 0.18s, color 0.18s;
-    }
-
-    .scroll-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .scroll-top-btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: var(--accent-txt);
-      border-color: transparent;
-      padding: 0 14px;
-    }
-
-    .scroll-top-btn:hover {
-      color: var(--accent-txt);
-      transform: translateY(-2px);
-    }
-
     footer {
-      padding: 28px 0 84px;
+      padding: 28px 0 36px;
       border-top: 1px solid var(--line-soft);
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.95rem;
       text-align: center;
+    }
+
+    .footer-top-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-top-link:hover {
+      text-decoration: underline;
     }
 
     @media (max-width: 860px) {
@@ -1070,6 +1037,36 @@
     }
 
     @media (max-width: 780px) {
+      html {
+        font-size: 17px;
+      }
+
+      .wrap {
+        padding: 0 18px;
+      }
+
+      .nav-row {
+        gap: 10px;
+        padding: 12px 0;
+      }
+
+      nav {
+        gap: 6px;
+        font-size: 0.94rem;
+      }
+
+      nav a {
+        padding: 6px 10px;
+      }
+
+      .intro {
+        padding: 40px 0 34px;
+      }
+
+      section {
+        padding: 38px 0;
+      }
+
       .two-col,
       .three-col,
       .case-list,
@@ -1080,37 +1077,27 @@
 
       .bulbs li {
         width: 8px;
-        height: 12px;
+        height: 14px;
       }
 
-      main {
-        padding-right: 68px;
-        padding-bottom: 92px;
+      .btn-primary,
+      .btn-ghost {
+        width: 100%;
+        text-align: center;
       }
 
-      .scroll-dock {
-        right: 12px;
-        bottom: 12px;
-        gap: 6px;
-      }
-
-      .scroll-btn {
-        min-width: 48px;
-        min-height: 48px;
+      .pass-row .btn-small {
+        flex: 1;
       }
     }
 
     @media print {
-      .garland, .snow, header, .read-progress, .hero-links, .switches, .link-lab, #scenarios, #practice, #quiz, .btn-small, .scroll-dock {
+      .garland, .snow, header, .read-progress, .hero-links, .switches, .link-lab, #scenarios, #practice, #quiz, .btn-small, .footer-top-link {
         display: none !important;
       }
       body {
         background: #ffffff !important;
         color: #000000 !important;
-      }
-      main {
-        padding-right: 0 !important;
-        padding-bottom: 0 !important;
       }
       section, .intro {
         border: none !important;
@@ -1201,20 +1188,20 @@
 
         <div class="media-card">
           <svg viewBox="0 0 760 150" role="img" aria-label="Схема трёх опор цифровой защиты: личные данные, сохранность файлов и доступ к аккаунтам">
-            <rect x="10" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
-            <text x="123" y="54" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">1. Личные данные</text>
-            <text x="123" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">Контакты, фото, переписки,</text>
-            <text x="123" y="98" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">настройки приватности</text>
+            <rect x="10" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+            <text x="123" y="54" text-anchor="middle" fill="currentColor" font-size="16" font-weight="700">1. Личные данные</text>
+            <text x="123" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">Контакты, фото, переписки,</text>
+            <text x="123" y="100" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">настройки приватности</text>
 
-            <rect x="267" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
-            <text x="380" y="54" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">2. Сохранность файлов</text>
-            <text x="380" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">Резервные копии в облаке</text>
-            <text x="380" y="98" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">и на внешнем носителе</text>
+            <rect x="267" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+            <text x="380" y="54" text-anchor="middle" fill="currentColor" font-size="16" font-weight="700">2. Сохранность файлов</text>
+            <text x="380" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">Резервные копии в облаке</text>
+            <text x="380" y="100" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">и на внешнем носителе</text>
 
-            <rect x="524" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
-            <text x="637" y="54" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">3. Доступ к аккаунтам</text>
-            <text x="637" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">Уникальные пароли и 2FA,</text>
-            <text x="637" y="98" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="12">защита почты и телефона</text>
+            <rect x="524" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+            <text x="637" y="54" text-anchor="middle" fill="currentColor" font-size="16" font-weight="700">3. Доступ к аккаунтам</text>
+            <text x="637" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">Уникальные пароли и 2FA,</text>
+            <text x="637" y="100" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">защита почты и телефона</text>
           </svg>
           <div class="media-caption">Три базовых опоры личной цифровой безопасности</div>
         </div>
@@ -1416,7 +1403,7 @@
         <div class="two-col">
           <div class="box">
             <h3>Чек-лист привычек</h3>
-            <p class="sec-desc" style="margin-bottom: 12px; font-size: 0.9rem;">Зачем это нужно: короткая сверка помогает заметить слабые места за пару минут без давления.</p>
+            <p class="sec-desc" style="margin-bottom: 12px; font-size: 0.95rem;">Зачем это нужно: короткая сверка помогает заметить слабые места за пару минут без давления.</p>
             <div id="checklist">
               <label class="check-item"><input type="checkbox"> Отдельный пароль для входа в почту</label>
               <label class="check-item"><input type="checkbox"> Включён аутентификатор (2FA)</label>
@@ -1434,7 +1421,7 @@
 
           <div class="box">
             <h3>Быстрая проверка пароля</h3>
-            <p class="sec-desc" style="margin-bottom: 10px; font-size: 0.9rem;">Зачем это нужно: увидеть, насколько легко угадать шаблон, и подобрать понятную, но крепкую фразу.</p>
+            <p class="sec-desc" style="margin-bottom: 10px; font-size: 0.95rem;">Зачем это нужно: увидеть, насколько легко угадать шаблон, и подобрать понятную, но крепкую фразу.</p>
             <div class="pass-row">
               <input type="password" id="pass-input" placeholder="Например: Zimniy_Les_2026!">
               <button class="btn-small" id="pass-eye" type="button">Показать</button>
@@ -1547,15 +1534,10 @@
     </section>
   </main>
 
-  <div class="scroll-dock" aria-label="Навигация по странице">
-    <button type="button" class="scroll-btn scroll-top-btn" id="btn-scroll-top" title="На самый верх страницы" aria-label="На самый верх страницы">↑ Наверх</button>
-    <button type="button" class="scroll-btn" id="btn-scroll-up" title="Прокрутить вверх" aria-label="Прокрутить вверх">↑</button>
-    <button type="button" class="scroll-btn" id="btn-scroll-down" title="Прокрутить вниз" aria-label="Прокрутить вниз">↓</button>
-  </div>
-
   <footer id="bottom">
     <div class="wrap">
-      Кибербезопасность · 2026
+      <div>Кибербезопасность · 2026</div>
+      <a class="footer-top-link" href="#top">↑ Вернуться к началу страницы</a>
     </div>
   </footer>
 
@@ -1623,49 +1605,7 @@
       applySnow(!snow.classList.contains("off"));
     });
 
-    // Кнопки прокрутки вверх/вниз, универсальная кнопка «Наверх» и стрелки клавиатуры
-    const btnScrollTop = document.getElementById("btn-scroll-top");
-    const btnScrollUp = document.getElementById("btn-scroll-up");
-    const btnScrollDown = document.getElementById("btn-scroll-down");
-
-    function scrollBySmoothStep(direction) {
-      const step = Math.max(240, Math.round(window.innerHeight * 0.72));
-      window.scrollBy({ top: direction * step, behavior: "smooth" });
-    }
-
-    btnScrollTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    btnScrollUp.addEventListener("click", () => {
-      scrollBySmoothStep(-1);
-    });
-
-    btnScrollDown.addEventListener("click", () => {
-      scrollBySmoothStep(1);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
-      const target = event.target;
-      const isFormField = target instanceof HTMLElement && (
-        target.tagName === "INPUT" ||
-        target.tagName === "TEXTAREA" ||
-        target.tagName === "SELECT" ||
-        target.isContentEditable
-      );
-      if (isFormField) return;
-
-      if (event.key === "ArrowUp") {
-        event.preventDefault();
-        scrollBySmoothStep(-1);
-      } else if (event.key === "ArrowDown") {
-        event.preventDefault();
-        scrollBySmoothStep(1);
-      }
-    });
-
-    // Мини-проверка ссылок: жизненные примеры + как выглядит норма
+    // Мини-проверка ссылок
     const linkVerdict = document.getElementById("link-verdict");
     const linkNorm = document.getElementById("link-norm");
     const linkDetails = {
