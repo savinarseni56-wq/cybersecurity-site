@@ -308,31 +308,32 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      width: 58px;
-      height: 22px;
+      width: 64px;
+      height: 24px;
       border-radius: 6px;
       background: var(--panel-alt);
       border: 1px solid var(--line-soft);
       padding: 2px;
       font-family: Consolas, "Courier New", monospace;
       font-size: 0.72rem;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       user-select: none;
+      flex-shrink: 0;
     }
 
     .garland-thumb {
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 26px;
-      height: 16px;
+      width: 28px;
+      height: 18px;
       border-radius: 4px;
       background: var(--accent);
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .garland-toggle[aria-pressed="false"] .garland-thumb {
-      transform: translateX(26px);
+      transform: translateX(32px);
       background: var(--muted);
     }
 
@@ -342,6 +343,7 @@
       width: 100%;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       padding: 0 5px;
       color: var(--muted);
     }
@@ -560,29 +562,50 @@
       color: var(--accent);
     }
 
-    /* Встроенные SVG-схемы */
+    /* Адаптивная карточка трёх опор */
     .media-card {
       background: var(--panel-solid);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 22px;
       margin-bottom: 22px;
       box-shadow: var(--shadow);
     }
 
-    .media-card svg {
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .pillar-item {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .pillar-item strong {
       display: block;
-      width: 100%;
-      max-width: 760px;
-      height: auto;
-      margin: 0 auto;
+      font-size: 1.04rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .pillar-item span {
+      display: block;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--muted);
     }
 
     .media-caption {
-      margin-top: 10px;
-      font-size: 0.9rem;
+      margin-top: 16px;
+      font-size: 0.96rem;
       color: var(--muted);
       text-align: center;
+      line-height: 1.4;
     }
 
     /* Карточки случаев и антипримеров */
@@ -847,8 +870,8 @@
     }
 
     .pass-row input {
-      flex: 1;
-      min-width: 180px;
+      flex: 1 1 200px;
+      min-width: 0;
       padding: 11px 12px;
       background: var(--panel-alt);
       border: 1px solid var(--line-soft);
@@ -1069,10 +1092,31 @@
 
       .two-col,
       .three-col,
+      .pillars-grid,
       .case-list,
       .link-buttons,
       .sos-grid {
         grid-template-columns: 1fr;
+      }
+
+      .media-card {
+        padding: 16px;
+      }
+
+      .pillar-item {
+        padding: 16px 14px;
+      }
+
+      .pillar-item strong {
+        font-size: 1.06rem;
+      }
+
+      .pillar-item span {
+        font-size: 0.95rem;
+      }
+
+      .media-caption {
+        font-size: 0.94rem;
       }
 
       .bulbs li {
@@ -1086,13 +1130,18 @@
         text-align: center;
       }
 
+      .pass-row input {
+        flex-basis: 100%;
+        width: 100%;
+      }
+
       .pass-row .btn-small {
-        flex: 1;
+        flex: 1 1 auto;
       }
     }
 
     @media print {
-      .garland, .snow, header, .read-progress, .hero-links, .switches, .link-lab, #scenarios, #practice, #quiz, .btn-small, .footer-top-link {
+      .garland, .snow, header, .read-progress, .hero-links, .switches, .link-lab, #scenarios, #practice, #quiz, .sos-actions, .btn-small, .footer-top-link {
         display: none !important;
       }
       body {
@@ -1186,23 +1235,21 @@
         <h2>На чём держится базовая защита</h2>
         <p class="sec-desc">Обычно безопасность делят на три простых направления, которые работают вместе.</p>
 
-        <div class="media-card">
-          <svg viewBox="0 0 760 150" role="img" aria-label="Схема трёх опор цифровой защиты: личные данные, сохранность файлов и доступ к аккаунтам">
-            <rect x="10" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
-            <text x="123" y="54" text-anchor="middle" fill="currentColor" font-size="16" font-weight="700">1. Личные данные</text>
-            <text x="123" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">Контакты, фото, переписки,</text>
-            <text x="123" y="100" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">настройки приватности</text>
-
-            <rect x="267" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
-            <text x="380" y="54" text-anchor="middle" fill="currentColor" font-size="16" font-weight="700">2. Сохранность файлов</text>
-            <text x="380" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">Резервные копии в облаке</text>
-            <text x="380" y="100" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">и на внешнем носителе</text>
-
-            <rect x="524" y="18" width="226" height="114" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
-            <text x="637" y="54" text-anchor="middle" fill="currentColor" font-size="16" font-weight="700">3. Доступ к аккаунтам</text>
-            <text x="637" y="80" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">Уникальные пароли и 2FA,</text>
-            <text x="637" y="100" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="13">защита почты и телефона</text>
-          </svg>
+        <div class="media-card" role="group" aria-label="Три базовых опоры личной цифровой безопасности">
+          <div class="pillars-grid">
+            <div class="pillar-item">
+              <strong>1. Личные данные</strong>
+              <span>Контакты, фото, переписки, настройки приватности</span>
+            </div>
+            <div class="pillar-item">
+              <strong>2. Сохранность файлов</strong>
+              <span>Резервные копии в облаке и на внешнем носителе</span>
+            </div>
+            <div class="pillar-item">
+              <strong>3. Доступ к аккаунтам</strong>
+              <span>Уникальные пароли и 2FA, защита почты и телефона</span>
+            </div>
+          </div>
           <div class="media-caption">Три базовых опоры личной цифровой безопасности</div>
         </div>
 
@@ -1215,7 +1262,7 @@
           </div>
           <div class="box">
             <span class="box-badge">Бэкап</span>
-            <h3>Сохранение файлов</h3>
+            <h3>Сохранность файлов</h3>
             <p>Важные заметки, проекты и фото могут пропасть при сбое или случайном удалении — важно понимать, где хранятся данные (локально на устройстве или в облаке) и делать копии.</p>
             <div class="why-note">Зачем: резервная копия спасает работу, даже если гаджет потерялся или сломался.</div>
           </div>
@@ -1856,7 +1903,7 @@
         q: "4. Как с точки зрения математики и информатики повышается стойкость пароля к перебору?",
         options: [
           "За счёт длины и разнообразия символов, что увеличивает число возможных комбинаций",
-          "За счёт использования только цифр 123",
+          "За счёт коротких цифр вроде 1234",
           "За счёт записи даты рождения"
         ],
         ok: 0,
