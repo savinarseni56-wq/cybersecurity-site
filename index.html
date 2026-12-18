@@ -239,8 +239,8 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 12px 0;
+      gap: 10px 16px;
+      padding: 10px 0;
     }
 
     .brand-bar {
@@ -248,6 +248,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-shrink: 0;
     }
 
     .brand {
@@ -255,10 +256,11 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       letter-spacing: 0.3px;
       color: var(--text);
       text-decoration: none;
+      white-space: nowrap;
     }
 
     .menu-toggle {
@@ -277,15 +279,18 @@
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
-      font-size: 0.92rem;
+      justify-content: center;
+      flex: 1 1 auto;
+      gap: 2px;
+      font-size: 0.88rem;
     }
 
     nav a {
       color: var(--muted);
       text-decoration: none;
-      padding: 5px 9px;
+      padding: 4px 7px;
       border-radius: 6px;
+      white-space: nowrap;
       transition: color 0.2s, background 0.2s;
     }
 
@@ -299,6 +304,7 @@
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .garland-toggle {
@@ -313,6 +319,7 @@
       color: var(--text);
       font-size: 0.88rem;
       font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s, transform 0.15s;
     }
@@ -385,6 +392,7 @@
       padding: 7px 12px;
       font-size: 0.88rem;
       font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
       transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
     }
@@ -972,66 +980,6 @@
       align-items: center;
     }
 
-    .blitz-card {
-      background: var(--panel-solid);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 24px;
-      max-width: 720px;
-      box-shadow: var(--shadow);
-    }
-
-    .blitz-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.88rem;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .blitz-q {
-      font-size: 1.14rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .blitz-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .blitz-btn {
-      flex: 1 1 140px;
-      min-height: 44px;
-      padding: 11px 18px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--panel-alt);
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
-    }
-
-    .blitz-btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      transform: translateY(-1px);
-    }
-
-    .blitz-feedback {
-      margin-top: 14px;
-      font-size: 0.97rem;
-      min-height: 22px;
-      color: var(--muted);
-    }
-
     .quiz-card {
       background: var(--panel-solid);
       border: 1px solid var(--line);
@@ -1166,6 +1114,8 @@
       nav {
         display: none;
         flex-direction: column;
+        justify-content: flex-start;
+        flex: none;
         gap: 4px;
         margin-top: 10px;
         padding-top: 10px;
@@ -1240,7 +1190,7 @@
     }
 
     @media print {
-      .garland, .snow, header, .read-progress, .hero-links, .switches, .link-lab, #scenarios, #practice, #blitz, #quiz, .sos-actions, .btn-small, .footer-top-link {
+      .garland, .snow, header, .read-progress, .hero-links, .switches, .link-lab, #scenarios, #practice, #quiz, .sos-actions, .btn-small, .footer-top-link {
         display: none !important;
       }
       body {
@@ -1291,7 +1241,6 @@
         <a href="#practice">Проверка</a>
         <a href="#faq">Вопросы</a>
         <a href="#sos">Памятка</a>
-        <a href="#blitz">Блиц</a>
         <a href="#quiz">Тест</a>
       </nav>
 
@@ -1324,7 +1273,7 @@
         <div class="hero-links">
           <a class="btn-primary" href="#cases">Разобрать реальные случаи</a>
           <a class="btn-ghost" href="#practice">Проверить пароль и привычки</a>
-          <a class="btn-ghost" href="#blitz">Блиц «Да / Нет»</a>
+          <a class="btn-ghost" href="#quiz">Пройти тест</a>
         </div>
         <div class="meta-note">
           <strong>Вывод работы:</strong> большинство взломов и потерь данных происходит не из-за сложных хакерских атак, а из-за одинаковых паролей, спешки по ссылкам, передачи кодов из СМС и невнимательности к обновлениям и доступам.
@@ -1668,31 +1617,9 @@
       </div>
     </section>
 
-    <section id="blitz">
-      <div class="wrap">
-        <span class="section-tag">10 Блиц для защиты</span>
-        <h2>Быстрый опрос «Да / Нет» про телефон, ПК и аккаунты</h2>
-        <p class="sec-desc">Отлично подходит для интерактива с классом на защите проекта — про экранное время, блокировку и то, что стоит на устройстве.</p>
-
-        <div class="blitz-card">
-          <div class="blitz-meta">
-            <span id="blitz-step">Вопрос 1 из 6</span>
-            <span id="blitz-score">Защитных ответов: 0</span>
-          </div>
-          <div class="blitz-q" id="blitz-text"></div>
-          <div class="blitz-actions">
-            <button type="button" class="blitz-btn" id="blitz-yes">Да</button>
-            <button type="button" class="blitz-btn" id="blitz-no">Нет</button>
-          </div>
-          <div class="blitz-feedback" id="blitz-feedback"></div>
-          <button type="button" class="next-btn" id="blitz-next">Следующий вопрос</button>
-        </div>
-      </div>
-    </section>
-
     <section id="quiz">
       <div class="wrap">
-        <span class="section-tag">11 Итоговый тест</span>
+        <span class="section-tag">10 Итоговый тест</span>
         <h2>Подробный тест на 9 вопросов с пояснениями</h2>
         <p class="sec-desc">Проверь внимательность в разных ситуациях: после каждого ответа появится спокойное пояснение.</p>
 
@@ -2013,109 +1940,6 @@
     passInput.addEventListener("input", evaluatePassword);
 
     document.getElementById("print-page").addEventListener("click", () => window.print());
-
-    const blitzItems = [
-      {
-        q: "На экране твоего телефона стоит пароль, графический ключ, отпечаток или вход по лицу?",
-        safeAnswer: "yes",
-        why: "Блокировка экрана — базовая защита личных переписок и аккаунтов, если телефон потеряется или окажется в чужих руках."
-      },
-      {
-        q: "Ты оставляешь телефон или компьютер разблокированным, когда отходишь от места?",
-        safeAnswer: "no",
-        why: "Оставленный без блокировки гаджет легко открыть за пару секунд — лучше ставить автоблокировку и блокировать экран вручную."
-      },
-      {
-        q: "На твоём главном аккаунте (почта, соцсеть или игра) включена двухфакторная аутентификация (2FA)?",
-        safeAnswer: "yes",
-        why: "Второй фактор не даёт войти в аккаунт, даже если кто-то узнал или подобрал твой пароль."
-      },
-      {
-        q: "Ты устанавливаешь программы или игры по ссылкам из чатов и комментариев, а не из официального магазина?",
-        safeAnswer: "no",
-        why: "В случайных файлах и установщиках со стороны чаще всего прячутся нежелательные программы и кража данных."
-      },
-      {
-        q: "Ты проверяешь, какие расширения стоят в браузере и не появились ли лишние?",
-        safeAnswer: "yes",
-        why: "Лишние или забытые расширения могут читать страницы и мешать работе аккаунтов — ненужные лучше удалять."
-      },
-      {
-        q: "Ты проводишь за экраном телефона или ПК много часов подряд без перерывов и контроля за аккаунтами?",
-        safeAnswer: "no",
-        why: "Перерывы важны для глаз и внимания, а когда не спешишь, реже попадаешься на уловки и фейковые ссылки."
-      }
-    ];
-
-    let bIdx = 0;
-    let bSafeCount = 0;
-    let bFinished = false;
-
-    const blitzStep = document.getElementById("blitz-step");
-    const blitzScore = document.getElementById("blitz-score");
-    const blitzText = document.getElementById("blitz-text");
-    const blitzYes = document.getElementById("blitz-yes");
-    const blitzNo = document.getElementById("blitz-no");
-    const blitzFeedback = document.getElementById("blitz-feedback");
-    const blitzNext = document.getElementById("blitz-next");
-
-    function renderBlitz() {
-      bFinished = false;
-      const item = blitzItems[bIdx];
-      blitzStep.textContent = `Вопрос ${bIdx + 1} из ${blitzItems.length}`;
-      blitzScore.textContent = `Защитных ответов: ${bSafeCount}`;
-      blitzText.textContent = item.q;
-      blitzFeedback.textContent = "";
-      blitzYes.disabled = false;
-      blitzNo.disabled = false;
-      blitzNext.style.display = "none";
-      blitzNext.textContent = bIdx === blitzItems.length - 1 ? "Итог блица" : "Следующий вопрос";
-    }
-
-    function handleBlitzAnswer(choice) {
-      const item = blitzItems[bIdx];
-      blitzYes.disabled = true;
-      blitzNo.disabled = true;
-      const isSafe = choice === item.safeAnswer;
-      if (isSafe) {
-        bSafeCount++;
-        blitzScore.textContent = `Защитных ответов: ${bSafeCount}`;
-        blitzFeedback.style.color = "var(--accent)";
-        blitzFeedback.textContent = "Хорошая привычка — " + item.why;
-      } else {
-        blitzFeedback.style.color = "var(--warn)";
-        blitzFeedback.textContent = "Есть над чем подумать — " + item.why;
-      }
-      blitzNext.style.display = "inline-block";
-    }
-
-    blitzYes.addEventListener("click", () => handleBlitzAnswer("yes"));
-    blitzNo.addEventListener("click", () => handleBlitzAnswer("no"));
-
-    blitzNext.addEventListener("click", () => {
-      if (bFinished) {
-        bIdx = 0;
-        bSafeCount = 0;
-        renderBlitz();
-        return;
-      }
-      bIdx++;
-      if (bIdx < blitzItems.length) {
-        renderBlitz();
-      } else {
-        bFinished = true;
-        blitzStep.textContent = "Блиц завершён";
-        blitzText.textContent = `Набрано защитных ответов: ${bSafeCount} из ${blitzItems.length}`;
-        blitzYes.disabled = true;
-        blitzNo.disabled = true;
-        blitzFeedback.style.color = "var(--text)";
-        blitzFeedback.textContent = "Можно пройти блиц заново с другими ребятами или перейти к основному тесту ниже.";
-        blitzNext.textContent = "Пройти блиц снова";
-        blitzNext.style.display = "inline-block";
-      }
-    });
-
-    renderBlitz();
 
     const questions = [
       {
