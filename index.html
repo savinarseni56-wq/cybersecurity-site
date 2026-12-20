@@ -590,45 +590,17 @@
       background: var(--panel-solid);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 22px;
+      padding: 18px;
       margin-bottom: 22px;
       box-shadow: var(--shadow);
     }
 
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .pillar-item {
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 12px;
-      padding: 18px 14px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .pillar-item strong {
+    .base-visual {
       display: block;
-      font-size: 1.04rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .pillar-item span {
-      display: block;
-      font-size: 0.92rem;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-
-    .media-caption {
-      margin-top: 16px;
-      font-size: 0.96rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.4;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 10px;
     }
 
     .case-list {
@@ -1146,7 +1118,6 @@
 
       .two-col,
       .three-col,
-      .pillars-grid,
       .case-list,
       .link-buttons,
       .sos-grid {
@@ -1154,23 +1125,11 @@
       }
 
       .media-card {
-        padding: 16px;
+        padding: 14px;
       }
 
-      .pillar-item {
-        padding: 16px 14px;
-      }
-
-      .pillar-item strong {
-        font-size: 1.06rem;
-      }
-
-      .pillar-item span {
-        font-size: 0.95rem;
-      }
-
-      .media-caption {
-        font-size: 0.94rem;
+      .base-visual {
+        max-height: 240px;
       }
 
       .btn-primary,
@@ -1307,22 +1266,8 @@
         <h2>На чём держится базовая защита</h2>
         <p class="sec-desc">Обычно безопасность делят на три простых направления, которые работают вместе.</p>
 
-        <div class="media-card" role="group" aria-label="Три базовых опоры личной цифровой безопасности">
-          <div class="pillars-grid">
-            <div class="pillar-item">
-              <strong>1. Личные данные</strong>
-              <span>Контакты, фото, переписки, настройки приватности</span>
-            </div>
-            <div class="pillar-item">
-              <strong>2. Сохранность файлов</strong>
-              <span>Резервные копии в облаке и на внешнем носителе</span>
-            </div>
-            <div class="pillar-item">
-              <strong>3. Доступ к аккаунтам</strong>
-              <span>Уникальные пароли и 2FA, защита почты и телефона</span>
-            </div>
-          </div>
-          <div class="media-caption">Три базовых опоры личной цифровой безопасности</div>
+        <div class="media-card">
+          <img class="base-visual" src="https://media.istockphoto.com/id/2151954310/photo/shield-security-network-technology-wire-frame-concept.jpg?s=612x612&w=0&k=20&c=Mf9u8mTpNgS2pJVfTD3oNeJCMLeF5-gndUa8aVhpvxI=" alt="Каркасный цифровой щит с замочной скважиной на фоне сетевых связей">
         </div>
 
         <div class="three-col">
