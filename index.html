@@ -586,6 +586,16 @@
       color: var(--accent);
     }
 
+    .code-inline {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88em;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--panel-alt);
+      border: 1px solid var(--line-soft);
+      color: var(--text);
+    }
+
     .media-card {
       background: var(--panel-solid);
       border: 1px solid var(--line);
@@ -885,6 +895,34 @@
       font-size: 0.92rem;
       color: var(--muted);
       margin-bottom: 10px;
+    }
+
+    .math-box {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--panel-alt);
+      border: 1px solid var(--line-soft);
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .math-title {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .math-formula {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 6px;
+      word-break: break-word;
     }
 
     .pass-tips {
@@ -1196,6 +1234,8 @@
         <a href="#informatics">Информатика</a>
         <a href="#cases">Случаи</a>
         <a href="#scenarios">Сценарии</a>
+        <a href="#mobile">Телефон</a>
+        <a href="#desktop">ПК</a>
         <a href="#rules">Привычки</a>
         <a href="#practice">Проверка</a>
         <a href="#faq">Вопросы</a>
@@ -1267,7 +1307,7 @@
         <p class="sec-desc">Обычно безопасность делят на три простых направления, которые работают вместе.</p>
 
         <div class="media-card">
-          <img class="base-visual" src="https://media.istockphoto.com/id/2151954310/photo/shield-security-network-technology-wire-frame-concept.jpg?s=612x612&w=0&k=20&c=Mf9u8mTpNgS2pJVfTD3oNeJCMLeF5-gndUa8aVhpvxI=" alt="Каркасный цифровой щит с замочной скважиной на фоне сетевых связей">
+          <img class="base-visual" src="shield.jpg" alt="Базовая защита">
         </div>
 
         <div class="three-col">
@@ -1403,14 +1443,14 @@
 
         <div class="link-lab">
           <h3>Мини-проверка: нажми на пример ссылки</h3>
-          <p class="lab-sub">Жизненные примеры подозрительных ссылок и спокойных ориентиров — чтобы привыкать замечать подвох без паники.</p>
+          <p class="lab-sub">Потренируйся смотреть не на яркое обещание в тексте, а на сам адрес ссылки и то, как обычно устроены нормальные уведомления.</p>
           <div class="link-buttons">
-            <button type="button" class="link-sample-btn" data-check="login">https://auth-check-city.example.com/confirm</button>
-            <button type="button" class="link-sample-btn" data-check="delivery">https://parcel-delay-pickup.example.net/track</button>
-            <button type="button" class="link-sample-btn" data-check="bonus">https://free-bonus-gift.example.org/claim</button>
-            <button type="button" class="link-sample-btn" data-check="profile">https://profile-update-limit.example.com/verify</button>
-            <button type="button" class="link-sample-btn" data-check="typo">https://secuirty-mail.example.com/login</button>
-            <button type="button" class="link-sample-btn" data-check="clean">https://myaccount.example.org/security</button>
+            <button type="button" class="link-sample-btn" data-check="login">https://sso-alert-check.example.com/reset</button>
+            <button type="button" class="link-sample-btn" data-check="delivery">https://courier-fee-pay.example.net/slot</button>
+            <button type="button" class="link-sample-btn" data-check="bonus">https://gift-drop-pass.example.org/win</button>
+            <button type="button" class="link-sample-btn" data-check="profile">https://account-lock-fix.example.com/step2</button>
+            <button type="button" class="link-sample-btn" data-check="typo">https://suppport-id.example.com/auth</button>
+            <button type="button" class="link-sample-btn" data-check="clean">https://id.example.org/settings/security</button>
           </div>
           <div class="link-explain" id="link-explain">
             <div class="link-verdict" id="link-verdict">Нажми на любой пример выше, чтобы увидеть разбор адреса и сравнение с обычным уведомлением.</div>
@@ -1438,6 +1478,64 @@
           <div class="scenario-options" id="scene-options"></div>
           <div class="scenario-result" id="scene-result"></div>
           <p class="next-step-hint">Что дальше: загляни в чек-лист ниже или открой памятку при взломе, если нужно быстро сверить шаги.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mobile">
+      <div class="wrap">
+        <span class="section-tag">05А Телефон</span>
+        <h2>Телефон: экран блокировки, разрешения и QR-коды</h2>
+        <p class="sec-desc">Смартфон всегда под рукой и часто хранит коды входа, почту и мессенджеры — базовые настройки на нём защищают от случайных уловок.</p>
+
+        <div class="three-col">
+          <div class="box">
+            <span class="box-badge">ЭКРАН БЛОКИРОВКИ</span>
+            <h3>Уведомления и коды</h3>
+            <p>Если текст СМС и уведомлений виден на заблокированном экране, посторонний может прочитать код входа или переписку, даже не зная пароль от телефона.</p>
+            <div class="why-note">Настройка: скройте содержимое уведомлений на экране блокировки и поставьте быстрый автозамок.</div>
+          </div>
+          <div class="box">
+            <span class="box-badge">РАЗРЕШЕНИЯ</span>
+            <h3>Доступы приложений</h3>
+            <p>Проверяйте, зачем программе доступ к камере, микрофону, геолокации, контактам или файлам. Камера или фонарик редко требуют лишних прав.</p>
+            <div class="why-note">Настройка: оставляйте доступ только на время использования или только для нужных функций.</div>
+          </div>
+          <div class="box">
+            <span class="box-badge">QR И ЗАРЯДКА</span>
+            <h3>Подменные QR-коды и USB-порты</h3>
+            <p>Наклейка поверх QR-кода в общественном месте может вести на фейковую страницу, а случайный USB-порт в толпе — нести риск не только для батареи, но и для передачи данных.</p>
+            <div class="why-note">Настройка: смотрите на адрес перед переходом по QR и пользуйтесь розеткой с вашим блоком питания или пауэрбанком.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="desktop">
+      <div class="wrap">
+        <span class="section-tag">05Б Компьютер</span>
+        <h2>Компьютер: имена файлов, архивы и браузер</h2>
+        <p class="sec-desc">На компьютере чаще всего срабатывают хитро замаскированные файлы, лишние расширения браузера и работа под правами администратора.</p>
+
+        <div class="three-col">
+          <div class="box">
+            <span class="box-badge">ИМЕНА ФАЙЛОВ</span>
+            <h3>Маскировка и двойные расширения</h3>
+            <p>Вредоносный файл могут назвать <span class="code-inline">документ.pdf.exe</span> или <span class="code-inline">фото.jpg.scr</span> — если скрыты расширения, он выглядит как обычный документ или картинка.</p>
+            <div class="why-note">Привычка: включите отображение расширений файлов в системе и не запускайте подозрительные файлы и архивы из сомнительных источников.</div>
+          </div>
+          <div class="box">
+            <span class="box-badge">БРАУЗЕР</span>
+            <h3>Расширения и сохранённые входы</h3>
+            <p>Лишние или давно забытые расширения браузера способны читать содержимое страниц, менять ссылки или показывать лишнюю рекламу.</p>
+            <div class="why-note">Привычка: раз в пару месяцев удаляйте ненужные расширения и проверяйте активные сеансы в важных аккаунтах.</div>
+          </div>
+          <div class="box">
+            <span class="box-badge">УЧЁТНЫЕ ЗАПИСИ</span>
+            <h3>Отдельная запись для работы</h3>
+            <p>Когда повседневная работа идёт под учётной записью с правами администратора, любая ошибка при запуске программы получает больше прав в системе.</p>
+            <div class="why-note">Привычка: используйте обычную учётную запись для повседневных задач, а права администратора — только для установки проверенных программ и обновлений.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1494,6 +1592,13 @@
             </div>
             <div class="pass-verdict" id="pass-verdict">Введите пароль для оценки</div>
             <div class="pass-missing" id="pass-missing"></div>
+
+            <div class="math-box" id="pass-math">
+              <div class="math-title">Информатика в действии: число комбинаций</div>
+              <div class="math-formula" id="math-formula">Комбинаций: N^L — введите пароль, чтобы увидеть расчёт</div>
+              <div id="math-note">Длинная фраза из нескольких слов и разных символов резко увеличивает пространство вариантов по сравнению с короткими шаблонами.</div>
+            </div>
+
             <ul class="pass-tips">
               <li>Чередуйте заглавные и строчные буквы, цифры и спецсимволы (например, !, @, #)</li>
               <li>Используйте отдельный пароль для каждого важного сайта — при утечке одного остальные останутся в безопасности</li>
@@ -1691,33 +1796,33 @@
     const linkDetails = {
       login: {
         color: "var(--warn)",
-        text: "Подозрительно («неудачная попытка входа»): пугают срочной отменой входа из другого города и ведут на посторонний адрес.",
-        norm: "Как выглядит нормально: спокойное уведомление в самом приложении или на известном основном домене без призыва срочно вводить пароль по ссылке из письма."
+        text: "Сигнал тревоги: адрес похож на служебный «сброс входа» (sso-alert-check), но не совпадает с основным доменом аккаунта и торопит с вводом данных.",
+        norm: "Как безопаснее: зайти в настройки аккаунта вручную через знакомый сайт или приложение и проверить активные сеансы там."
       },
       delivery: {
         color: "var(--warn)",
-        text: "Подозрительно («просроченная посылка или доставка»): давят на тему задержки доставки и смены пункта выдачи.",
-        norm: "Как выглядит нормально: статус заказа проверяется в личном кабинете сервиса или официального приложения без сторонних коротких и незнакомых адресов."
+        text: "Сигнал тревоги: приманка про «оплату или выбор доставки» по внешней ссылке — частый повод выманить данные карты или код подтверждения.",
+        norm: "Как безопаснее: открыть официальное приложение или сайт службы доставки самостоятельно и проверить статус заказа без переходов по чужой ссылке."
       },
       bonus: {
         color: "var(--warn)",
-        text: "Подозрительно («бесплатный бонус или подарок»): обещают быстрый подарок или подписку за переход и вход.",
-        norm: "Как выглядит нормально: акции и бонусы указаны на официальном сайте сервиса без требования срочно авторизоваться через чужую страницу."
+        text: "Сигнал тревоги: обещание «подарка или бесплатного доступа» за переход и вход через аккаунт часто ведёт на страницу сбора логинов и паролей.",
+        norm: "Как безопаснее: не вводить основной логин и пароль ради сомнительных «бесплатных» раздач из чатов и постов."
       },
       profile: {
         color: "var(--warn)",
-        text: "Подозрительно («обновление профиля или подтверждение данных»): пугают ограничением аккаунта, если не «подтвердить данные» прямо сейчас.",
-        norm: "Как выглядит нормально: настройки профиля открываются вручную через меню самого сервиса, а не по срочной ссылке из случайного сообщения."
+        text: "Сигнал тревоги: запугивание «блокировкой или ограничением профиля», если срочно не пройти шаг по присланной ссылке.",
+        norm: "Как безопаснее: настоящие ограничения или запросы обычно видны внутри самого сервиса при обычном входе."
       },
       typo: {
         color: "var(--warn)",
-        text: "Подозрительно («подмена букв в названии»): в знакомом слове допущена опечатка вроде «secuirty», рассчитанная на быстрый взгляд.",
-        norm: "Как выглядит нормально: точное написание адреса без лишних букв, перестановок и посторонних доменов."
+        text: "Сигнал тревоги: лишняя буква в слове («suppport») — расчёт на то, что в спешке человек не заметит опечатку в адресе.",
+        norm: "Как безопаснее: всегда сверять написание адреса по буквам перед тем, как вводить пароль или код."
       },
       clean: {
         color: "var(--accent)",
-        text: "Спокойный ориентир: понятный адрес раздела безопасности без спешки, угроз блокировки и обещаний халявы.",
-        norm: "Ориентир нормы: предсказуемый путь к настройкам аккаунта без давления по времени."
+        text: "Спокойный пример: понятный путь к разделу безопасности (id.../settings/security) без спешки, угроз блокировки и обещаний «халявы».",
+        norm: "Ориентир нормы: ровный, предсказуемый адрес настроек без давления и лишних уловок."
       }
     };
 
@@ -1743,7 +1848,7 @@
         ]
       },
       {
-        title: "Пришло СМС: «Посылка не прошла таможню» или «Профиль будет заблокирован",
+        title: "Пришло СМС: «Посылка не прошла таможню» или «Профиль будет заблокирован»",
         desc: "В сообщении есть ссылка, по которой просят срочно уточнить адрес или обновить данные.",
         options: [
           { text: "Открыть официальное приложение доставки или зайти в аккаунт вручную без ссылки из СМС", ok: true, why: "Проверка статуса напрямую через официальное приложение полностью убережёт от фишинговых сайтов." },
@@ -1829,11 +1934,46 @@
     const passCopy = document.getElementById("pass-copy");
     const passVerdict = document.getElementById("pass-verdict");
     const passMissing = document.getElementById("pass-missing");
+    const mathFormula = document.getElementById("math-formula");
+    const mathNote = document.getElementById("math-note");
 
     const weakPatterns = ["12345", "123456", "qwerty", "password", "admin", "йцукен"];
 
+    function formatLargeCount(num) {
+      if (!Number.isFinite(num)) return "очень много (свыше 10^308)";
+      if (num < 10000) return Math.round(num).toLocaleString("ru-RU");
+      const exp = Math.floor(Math.log10(num));
+      const mantissa = (num / Math.pow(10, exp)).toFixed(2);
+      return `≈ ${mantissa} × 10^${exp}`;
+    }
+
+    function updatePasswordMath(v) {
+      if (!v) {
+        mathFormula.textContent = "Комбинаций: N^L — введите пароль, чтобы увидеть расчёт";
+        mathNote.textContent = "Длина L и размер алфавита N умножают друг друга в степени: прибавка даже 3–4 символов заметно расширяет пространство перебора.";
+        return;
+      }
+
+      let alphabetSize = 0;
+      const parts = [];
+      if (/[a-z]/.test(v)) { alphabetSize += 26; parts.push("латиница строчн. (26)"); }
+      if (/[A-Z]/.test(v)) { alphabetSize += 26; parts.push("латиница заглавн. (26)"); }
+      if (/[а-яё]/.test(v)) { alphabetSize += 33; parts.push("кириллица строчн. (33)"); }
+      if (/[А-ЯЁ]/.test(v)) { alphabetSize += 33; parts.push("кириллица заглавн. (33)"); }
+      if (/\d/.test(v)) { alphabetSize += 10; parts.push("цифры (10)"); }
+      if (/[^A-Za-zА-Яа-яЁё0-9]/.test(v)) { alphabetSize += 24; parts.push("спецсимволы (~24)"); }
+      if (alphabetSize === 0) alphabetSize = 10;
+
+      const len = [...v].length;
+      const combos = Math.pow(alphabetSize, len);
+      mathFormula.textContent = `N = ${alphabetSize}, L = ${len} → ${alphabetSize}^${len} = ${formatLargeCount(combos)} комбинаций`;
+      mathNote.textContent = `Учтённые группы: ${parts.join(", ")}. При одинаковом наборе символов длинная фраза всегда даёт больше вариантов, чем короткий пароль.`;
+    }
+
     function evaluatePassword() {
       const v = passInput.value;
+      updatePasswordMath(v);
+
       if (!v) {
         passVerdict.textContent = "Введите пароль для оценки";
         passVerdict.style.color = "var(--text)";
