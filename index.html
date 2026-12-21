@@ -1,39 +1,12 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Учебная работа по кибербезопасности: разбор угроз, реальные случаи, антипримеры, привычки защиты, связь с информатикой и интерактивные проверки.">
   <title>Кибербезопасность</title>
   <style>
-    :root, [data-theme="light"] {
-      --bg: #f1f5f9;
-      --grid: rgba(37, 99, 235, 0.045);
-      --hdr: rgba(241, 245, 249, 0.96);
-      --panel: #ffffff;
-      --alt: #e8eef5;
-      --text: #0f172a;
-      --muted: #475569;
-      --line: rgba(37, 99, 235, 0.25);
-      --soft: rgba(15, 23, 42, 0.09);
-      --accent: #2563eb;
-      --accent2: #0284c7;
-      --accent-2: #0284c7;
-      --panel-solid: #ffffff;
-      --panel-alt: #e8eef5;
-      --line-soft: rgba(37, 99, 235, 0.15);
-      --accent-txt: #ffffff;
-      --accent-soft: rgba(37, 99, 235, 0.1);
-      --grad: linear-gradient(95deg, #0f172a 15%, #2563eb 60%, #0284c7 100%);
-      --warn: #d97706;
-      --bad: #dc2626;
-      --bad-bg: rgba(220, 38, 38, 0.07);
-      --bad-txt: #b91c1c;
-      --shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
-      --flake: rgba(37, 99, 235, 0.28);
-    }
-
-    [data-theme="dark"] {
+    :root {
       --bg: #070b14;
       --grid: rgba(56, 189, 248, 0.05);
       --hdr: rgba(7, 11, 20, 0.96);
@@ -78,7 +51,7 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    .wrap { position: relative; z-index: 2; max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+    .wrap { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 
     .read-progress {
       position: fixed;
@@ -92,7 +65,6 @@
     }
 
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); flex-shrink: 0; }
-    .btn-theme { border-color: var(--line); background: var(--accent-soft); color: var(--accent); }
 
     .garland {
       position: relative;
@@ -239,7 +211,7 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 8px 14px;
       padding: 10px 0;
     }
 
@@ -256,7 +228,7 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       letter-spacing: 0.3px;
       color: var(--text);
       text-decoration: none;
@@ -282,7 +254,7 @@
       justify-content: center;
       flex: 1 1 auto;
       gap: 2px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     nav a {
@@ -301,7 +273,7 @@
 
     .switches {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       align-items: center;
       flex-shrink: 0;
@@ -310,2102 +282,14 @@
     .effect-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      min-height: 36px;
-      padding: 4px 10px;
+      gap: 7px;
+      min-height: 34px;
+      padding: 4px 9px;
       border-radius: 8px;
       background: var(--panel-solid);
       border: 1px solid var(--line);
       color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
-    }
-
-    .effect-toggle:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .effect-track {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      width: 64px;
-      height: 24px;
-      border-radius: 6px;
-      background: var(--panel-alt);
-      border: 1px solid var(--line-soft);
-      padding: 2px;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.3px;
-      user-select: none;
-      flex-shrink: 0;
-    }
-
-    .effect-thumb {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 28px;
-      height: 18px;
-      border-radius: 4px;
-      background: var(--accent);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .effect-toggle[aria-pressed="false"] .effect-thumb {
-      transform: translateX(32px);
-      background: var(--muted);
-    }
-
-    .effect-state {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 5px;
-      color: var(--muted);
-    }
-
-    .effect-toggle[aria-pressed="true"] .effect-state-on {
-      color: var(--accent-txt);
-      font-weight: 700;
-    }
-
-    .effect-toggle[aria-pressed="false"] .effect-state-off {
-      color: var(--panel-solid);
-      font-weight: 700;
-    }
-
-    .btn-small {
-      min-height: 36px;
-      background: var(--panel-solid);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
-    }
-
-    .btn-small:hover {
-      border-color: var(--accent);
-      box-shadow: 0 0 12px rgba(45, 212, 191, 0.2);
-      transform: translateY(-1px);
-    }
-
-    .intro {
-      padding: 58px 0 46px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .terminal-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--line);
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.88rem;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4.8vw, 3.1rem);
-      line-height: 1.15;
-      margin-bottom: 16px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .intro p {
-      max-width: 720px;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: var(--accent-txt);
-      font-weight: 700;
-      font-size: 0.96rem;
-      text-decoration: none;
-      box-shadow: 0 6px 20px rgba(45, 212, 191, 0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 26px rgba(45, 212, 191, 0.38);
-    }
-
-    .btn-ghost {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 8px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.96rem;
-      text-decoration: none;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .meta-note {
-      margin-top: 24px;
-      padding: 15px 18px;
-      background: var(--panel-solid);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      max-width: 720px;
-      font-size: 0.98rem;
-      color: var(--muted);
-    }
-
-    .meta-note strong {
-      color: var(--accent);
-    }
-
-    section {
-      padding: 50px 0;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    .section-tag {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.85rem;
-      color: var(--accent-2);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    h2 {
-      font-size: clamp(1.45rem, 3vw, 1.75rem);
-      line-height: 1.25;
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-
-    .sec-desc {
-      color: var(--muted);
-      margin-bottom: 24px;
-      max-width: 740px;
-      font-size: 1rem;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .three-col {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .box {
-      background: var(--panel-solid);
-      border: 1px solid var(--line-soft);
-      border-radius: 12px;
-      padding: 20px;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .box:hover {
-      transform: translateY(-3px);
-      border-color: var(--line);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
-    }
-
-    .box-badge {
-      display: inline-block;
-      font-family: Consolas, "Courier New", monospace;
       font-size: 0.82rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 8px;
-      border-radius: 5px;
-      margin-bottom: 10px;
-    }
-
-    .box h3 {
-      font-size: 1.12rem;
-      margin-bottom: 8px;
-    }
-
-    .box p {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .why-note {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--line-soft);
-      font-size: 0.92rem;
-      color: var(--accent);
-    }
-
-    .media-card {
-      background: var(--panel-solid);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .base-visual {
-      display: block;
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-
-    .case-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .case-card {
-      background: var(--panel-solid);
-      border: 1px solid var(--line-soft);
-      border-radius: 12px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .case-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--line);
-    }
-
-    .case-card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-    }
-
-    .case-situation {
-      color: var(--muted);
-      font-size: 0.97rem;
-      margin-bottom: 14px;
-    }
-
-    .dont-do {
-      padding: 12px 14px;
-      background: var(--bad-bg);
-      border: 1px solid rgba(248, 113, 113, 0.28);
-      border-left: 3px solid var(--bad);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    .dont-do strong {
-      color: var(--bad-txt);
-    }
-
-    .link-lab {
-      margin-top: 22px;
-      background: var(--panel-solid);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .link-lab h3 {
-      font-size: 1.12rem;
-      margin-bottom: 6px;
-    }
-
-    .link-lab p.lab-sub {
-      color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 14px;
-    }
-
-    .link-buttons {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .link-sample-btn {
-      padding: 12px 13px;
-      border-radius: 8px;
-      background: var(--panel-alt);
-      border: 1px solid var(--line-soft);
-      color: var(--text);
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.88rem;
-      text-align: left;
-      cursor: pointer;
-      word-break: break-all;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .link-sample-btn:hover,
-    .link-sample-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .link-explain {
-      margin-top: 12px;
-      padding: 13px 15px;
-      border-radius: 8px;
-      background: var(--panel-alt);
-      border: 1px solid var(--line-soft);
-      font-size: 0.96rem;
-      color: var(--muted);
-    }
-
-    .link-verdict {
-      font-weight: 600;
-    }
-
-    .link-norm {
-      margin-top: 8px;
-      font-size: 0.93rem;
-      color: var(--text);
-    }
-
-    .scenario-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: var(--panel-solid);
-      border: 1px solid var(--line-soft);
-      color: var(--muted);
-      font-size: 0.94rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tab-btn.active, .tab-btn:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .scenario-box {
-      background: var(--panel-solid);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 22px;
-    }
-
-    .scenario-options {
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .scenario-result {
-      margin-top: 14px;
-      padding: 13px 15px;
-      border-radius: 8px;
-      background: var(--panel-alt);
-      font-size: 0.96rem;
-      display: none;
-    }
-
-    .next-step-hint {
-      margin-top: 14px;
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    .rules-list {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
-
-    .rules-list li {
-      background: var(--panel-solid);
-      border: 1px solid var(--line-soft);
-      border-left: 3px solid var(--accent-2);
-      border-radius: 10px;
-      padding: 16px 18px;
-      font-size: 0.98rem;
-      color: var(--muted);
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .rules-list li:hover {
-      border-color: var(--accent);
-      transform: translateX(4px);
-    }
-
-    .rules-list strong {
-      color: var(--text);
-    }
-
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 12px 13px;
-      background: var(--panel-alt);
-      border: 1px solid var(--line-soft);
-      border-radius: 8px;
-      margin-bottom: 9px;
-      cursor: pointer;
-      font-size: 0.97rem;
-      color: var(--muted);
-      transition: border-color 0.2s;
-    }
-
-    .check-item:hover {
-      border-color: var(--line);
-    }
-
-    .check-item input {
-      width: 18px;
-      height: 18px;
-      margin-top: 3px;
-      flex-shrink: 0;
-      accent-color: var(--accent);
-    }
-
-    .check-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .progress-bar {
-      height: 8px;
-      background: var(--panel-alt);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 12px;
-      border: 1px solid var(--line-soft);
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.25s ease;
-    }
-
-    .progress-text {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .pass-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pass-row input {
-      flex: 1 1 200px;
-      min-width: 0;
-      padding: 11px 12px;
-      background: var(--panel-alt);
-      border: 1px solid var(--line-soft);
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 1rem;
-    }
-
-    .pass-row input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .pass-verdict {
-      font-size: 0.96rem;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .pass-missing {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .pass-tips {
-      font-size: 0.94rem;
-      color: var(--muted);
-      padding-left: 18px;
-    }
-
-    .faq-item {
-      background: var(--panel-solid);
-      border: 1px solid var(--line-soft);
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 10px;
-      transition: border-color 0.2s;
-    }
-
-    .faq-item[open] {
-      border-color: var(--line);
-    }
-
-    .faq-item summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 1.02rem;
-    }
-
-    .faq-item p {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 0.97rem;
-    }
-
-    .sos-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .sos-step {
-      background: var(--panel-solid);
-      border: 1px solid var(--line-soft);
-      border-radius: 10px;
-      padding: 16px;
-    }
-
-    .sos-num {
-      font-family: Consolas, monospace;
-      font-size: 0.9rem;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .sos-step p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .sos-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .quiz-card {
-      background: var(--panel-solid);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 24px;
-      max-width: 720px;
-      box-shadow: var(--shadow);
-    }
-
-    .quiz-step {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.9rem;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .quiz-q {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .quiz-choices {
-      display: grid;
-      gap: 10px;
-    }
-
-    .choice-btn {
-      text-align: left;
-      padding: 13px 16px;
-      background: var(--panel-alt);
-      border: 1px solid var(--line-soft);
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 0.98rem;
-      line-height: 1.45;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .choice-btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .choice-btn.right {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .choice-btn.wrong {
-      border-color: var(--bad);
-      background: var(--bad-bg);
-    }
-
-    .quiz-feedback {
-      margin-top: 14px;
-      font-size: 0.97rem;
-      min-height: 22px;
-    }
-
-    .next-btn {
-      margin-top: 14px;
-      padding: 11px 20px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: var(--accent-txt);
-      border: none;
-      border-radius: 8px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
-    }
-
-    footer {
-      padding: 28px 0 36px;
-      border-top: 1px solid var(--line-soft);
-      color: var(--muted);
-      font-size: 0.95rem;
-      text-align: center;
-    }
-
-    .footer-top-link {
-      display: inline-block;
-      margin-top: 8px;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .footer-top-link:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 860px) {
-      .sos-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 780px) {
-      html {
-        font-size: 17px;
-        scroll-behavior: auto;
-      }
-
-      .bulbs li {
-        box-shadow: none;
-        width: 8px;
-        height: 14px;
-      }
-
-      .wrap {
-        padding: 0 18px;
-      }
-
-      header {
-        backdrop-filter: none;
-      }
-
-      .nav-row {
-        display: block;
-        padding: 10px 0;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      nav {
-        display: none;
-        flex-direction: column;
-        justify-content: flex-start;
-        flex: none;
-        gap: 4px;
-        margin-top: 10px;
-        padding-top: 10px;
-        border-top: 1px solid var(--line-soft);
-        font-size: 0.98rem;
-      }
-
-      nav.open {
-        display: flex;
-      }
-
-      nav a {
-        padding: 8px 10px;
-      }
-
-      .switches {
-        margin-top: 10px;
-        gap: 8px;
-      }
-
-      .intro {
-        padding: 40px 0 34px;
-      }
-
-      section {
-        padding: 38px 0;
-      }
-
-      .two-col,
-      .three-col,
-      .case-list,
-      .link-buttons,
-      .sos-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .media-card {
-        padding: 14px;
-      }
-
-      .base-visual {
-        max-height: 240px;
-      }
-
-      .btn-primary,
-      .btn-ghost {
-        width: 100%;
-        text-align: center;
-      }
-
-      .pass-row input {
-        flex-basis: 100%;
-        width: 100%;
-      }
-
-      .pass-row .btn-small {
-        flex: 1 1 auto;
-      }
-    }
-
-    @media print {
-      .garland, .snow, header, .read-progress, .hero-links, .switches, .link-lab, #scenarios, #practice, #quiz, .sos-actions, .btn-small, .footer-top-link {
-        display: none !important;
-      }
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-      section, .intro {
-        border: none !important;
-        padding: 18px 0 !important;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
-  <div class="snow" id="snow" aria-hidden="true"></div>
-
-  <div class="garland" id="garland" aria-label="Гирлянда">
-    <div class="garland-cord"></div>
-    <ul class="bulbs" aria-hidden="true">
-      <li></li><li></li><li></li><li></li><li></li><li></li>
-      <li></li><li></li><li></li><li></li><li></li><li></li>
-      <li></li><li></li><li></li><li></li><li></li><li></li>
-    </ul>
-  </div>
-
-  <header>
-    <div class="wrap nav-row">
-      <div class="brand-bar">
-        <a class="brand" href="#top"><span class="brand-dot"></span>Кибербезопасность</a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button>
-      </div>
-
-      <nav id="main-nav">
-        <a href="#basics">Основы</a>
-        <a href="#threats">Угрозы</a>
-        <a href="#informatics">Информатика</a>
-        <a href="#cases">Случаи</a>
-        <a href="#scenarios">Сценарии</a>
-        <a href="#rules">Привычки</a>
-        <a href="#practice">Проверка</a>
-        <a href="#faq">Вопросы</a>
-        <a href="#sos">Памятка</a>
-        <a href="#quiz">Тест</a>
-      </nav>
-
-      <div class="switches">
-        <button class="effect-toggle btn-theme" id="toggle-theme" type="button" aria-pressed="true" aria-label="Тёмная тема: сейчас ON">
-          <span>Тёмная тема</span>
-          <span class="effect-track" aria-hidden="true">
-            <span class="effect-thumb"></span>
-            <span class="effect-state">
-              <span class="effect-state-on">ON</span>
-              <span class="effect-state-off">OFF</span>
-            </span>
-          </span>
-        </button>
-
-        <button class="effect-toggle garland-toggle" id="toggle-garland" type="button" aria-pressed="true" aria-label="Переключатель гирлянды: сейчас ON">
-          <span>Гирлянда</span>
-          <span class="effect-track" aria-hidden="true">
-            <span class="effect-thumb"></span>
-            <span class="effect-state">
-              <span class="effect-state-on">ON</span>
-              <span class="effect-state-off">OFF</span>
-            </span>
-          </span>
-        </button>
-
-        <button class="effect-toggle" id="toggle-snow" type="button" aria-pressed="true" aria-label="Переключатель снега: сейчас ON">
-          <span>Снег</span>
-          <span class="effect-track" aria-hidden="true">
-            <span class="effect-thumb"></span>
-            <span class="effect-state">
-              <span class="effect-state-on">ON</span>
-              <span class="effect-state-off">OFF</span>
-            </span>
-          </span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <div class="intro" id="intro">
-      <div class="wrap">
-        <span class="terminal-pill">Цифровая защита · 2026</span>
-        <h1>Как защитить аккаунты и данные в сети</h1>
-        <p>
-          В этой работе собраны основные правила безопасности при работе с телефоном, компьютером
-          и аккаунтами — без сложных терминов, с опорой на информатику, реальные случаи и интерактивные тренажёры.
-        </p>
-        <div class="hero-links">
-          <a class="btn-primary" href="#cases">Разобрать реальные случаи</a>
-          <a class="btn-ghost" href="#practice">Проверить пароль и привычки</a>
-          <a class="btn-ghost" href="#quiz">Пройти тест</a>
-        </div>
-        <div class="meta-note">
-          <strong>Вывод работы:</strong> большинство взломов и потерь данных происходит не из-за сложных хакерских атак, а из-за одинаковых паролей, спешки по ссылкам, передачи кодов из СМС и невнимательности к обновлениям и доступам.
-        </div>
-      </div>
-    </div>
-
-    <section id="basics">
-      <div class="wrap">
-        <span class="section-tag">01 База</span>
-        <h2>На чём держится базовая защита</h2>
-        <p class="sec-desc">Обычно безопасность делят на три простых направления, которые работают вместе.</p>
-
-        <div class="media-card">
-      <img src="shield.jpg" alt="Базовая защита">
-    </div>
-  </div>
-</div>
-        <div class="three-col">
-          <div class="box">
-            <span class="box-badge">Приватность</span>
-            <h3>Личные данные</h3>
-            <p>Фотографии, документы, переписки и номер телефона не должны попадать к посторонним без причины.</p>
-            <div class="why-note">Зачем: меньше лишних данных в открытом доступе — меньше поводов для таргетированных уловок.</div>
-          </div>
-          <div class="box">
-            <span class="box-badge">Бэкап</span>
-            <h3>Сохранность файлов</h3>
-            <p>Важные заметки, проекты и фото могут пропасть при сбое или случайном удалении — важно понимать, где хранятся данные (локально на устройстве или в облаке) и делать копии.</p>
-            <div class="why-note">Зачем: резервная копия спасает работу, даже если гаджет потерялся или сломался.</div>
-          </div>
-          <div class="box">
-            <span class="box-badge">Доступ</span>
-            <h3>Доступ к аккаунтам</h3>
-            <p>Почта, соцсети и учебные сервисы должны открываться только владельцу, а не тому, кто подобрал пароль.</p>
-            <div class="why-note">Зачем: защита входа закрывает путь к личной переписке и привязанным сервисам.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="threats">
-      <div class="wrap">
-        <span class="section-tag">02 Риски</span>
-        <h2>С чем чаще всего сталкиваются пользователи</h2>
-        <p class="sec-desc">Типовые ситуации, в которых легко ошибиться из-за спешки, привычки или отложенных обновлений.</p>
-
-        <div class="three-col">
-          <div class="box">
-            <span class="box-badge">Фишинг</span>
-            <h3>Фальшивые страницы, ссылки и кнопки</h3>
-            <p>Поддельные ссылки, рекламные приманки и ложные кнопки «Скачать» рядом с настоящими ведут на сайты-копии, чтобы украсть логин и пароль.</p>
-          </div>
-          <div class="box">
-            <span class="box-badge">Обновления</span>
-            <h3>Отложенные обновления</h3>
-            <p>Обновления системы и приложений закрывают найденные уязвимости. Если откладывать их месяцами, известные дыры в защите остаются открытыми.</p>
-          </div>
-          <div class="box">
-            <span class="box-badge">Частая ошибка</span>
-            <h3>Повтор паролей</h3>
-            <p>Если один и тот же пароль стоит везде, утечка с одного небольшого сайта открывает доступ к остальным.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="informatics">
-      <div class="wrap">
-        <span class="section-tag">03 Информатика</span>
-        <h2>Связь с информатикой: алгоритмы, коды и вероятности</h2>
-        <p class="sec-desc">Многие правила защиты опираются на базовые темы информатики и математики.</p>
-
-        <div class="three-col">
-          <div class="box">
-            <span class="box-badge">АЛГОРИТМЫ И КОДЫ</span>
-            <h3>Информатика и безопасность</h3>
-            <p>Кодирование символов, работа адресов в сети и простые алгоритмические проверки помогают понять, почему одинаковые на вид ссылки ведут в разные места.</p>
-          </div>
-          <div class="box">
-            <span class="box-badge">МАТЕМАТИКА И ШАНСЫ</span>
-            <h3>Вероятность и пространство вариантов</h3>
-            <p>Чем больше длина и разнообразие символов в пароле, тем больше возможных комбинаций нужно перебрать и тем ниже шанс случайного или автоматического подбора.</p>
-          </div>
-          <div class="box">
-            <span class="box-badge">ФОРМАТЫ И ВЛОЖЕНИЯ</span>
-            <h3>Сжатие, форматы и вложения</h3>
-            <p>Архивы и файлы разных форматов могут сжимать или скрывать содержимое внутри — поэтому незнакомые вложения и архивы стоит проверять до открытия.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="cases">
-      <div class="wrap">
-        <span class="section-tag">04 Разбор ошибок</span>
-        <h2>Какие бывают случаи и как от них защищаться</h2>
-        <p class="sec-desc">Типичные истории из сети, мессенджеров и домашних устройств, которые упрощают жизнь мошенникам.</p>
-
-        <div class="case-list">
-          <div class="case-card">
-            <div>
-              <h3>1. Поддельная ссылка на «бесплатный бонус» или «выигрыш»</h3>
-              <p class="case-situation">
-                В соцсетях или чатах присылают ссылку на сторонний адрес с обещанием бесплатной подписки, внутриигровой валюты или подарка, где просят войти через свой основной аккаунт.
-              </p>
-            </div>
-            <div class="dont-do">
-              <strong>Как не стоит делать:</strong> переходить по таким ссылкам и вводить на незнакомых страницах логин и пароль от основного аккаунта.
-            </div>
-          </div>
-
-          <div class="case-card">
-            <div>
-              <h3>2. Просьба прислать код из СМС или уведомления</h3>
-              <p class="case-situation">
-                В чате пишут от имени знакомого, курьера или «службы поддержки» и просят продиктовать цифры, которые только что пришли на телефон.
-              </p>
-            </div>
-            <div class="dont-do">
-              <strong>Как не стоит делать:</strong> передавать коды подтверждения кому бы то ни было — по ним злоумышленники часто входят в аккаунт или подтверждают смену доступа.
-            </div>
-          </div>
-
-          <div class="case-card">
-            <div>
-              <h3>3. Неожиданные файлы и ссылки в чатах и группах</h3>
-              <p class="case-situation">
-                В личной переписке или групповом чате внезапно прилетает странный файл, архив или ссылка с подписью «посмотри это» — даже от знакомого, чей аккаунт могли взломать.
-              </p>
-            </div>
-            <div class="dont-do">
-              <strong>Как не стоит делать:</strong> открывать неожиданные файлы и переходить по ссылкам без уточнения у отправителя другим способом.
-            </div>
-          </div>
-
-          <div class="case-card">
-            <div>
-              <h3>4. Роутер и умные устройства дома без контроля</h3>
-              <p class="case-situation">
-                Домашний роутер или умный гаджет остаётся со стандартным паролем администратора или давно не обновлялся, а подключённые к сети устройства никто не проверяет.
-              </p>
-            </div>
-            <div class="dont-do">
-              <strong>Как не стоит делать:</strong> оставлять стандартные пароли на роутере и камерах/колонках и игнорировать лишние устройства в домашней сети.
-            </div>
-          </div>
-        </div>
-
-        <div class="link-lab">
-          <h3>Мини-проверка: нажми на пример ссылки</h3>
-          <p class="lab-sub">Жизненные примеры подозрительных ссылок и спокойных ориентиров — чтобы привыкать замечать подвох без паники.</p>
-          <div class="link-buttons">
-            <button type="button" class="link-sample-btn" data-check="login">https://auth-check-city.example.com/confirm</button>
-            <button type="button" class="link-sample-btn" data-check="delivery">https://parcel-delay-pickup.example.net/track</button>
-            <button type="button" class="link-sample-btn" data-check="bonus">https://free-bonus-gift.example.org/claim</button>
-            <button type="button" class="link-sample-btn" data-check="profile">https://profile-update-limit.example.com/verify</button>
-            <button type="button" class="link-sample-btn" data-check="typo">https://secuirty-mail.example.com/login</button>
-            <button type="button" class="link-sample-btn" data-check="clean">https://myaccount.example.org/security</button>
-          </div>
-          <div class="link-explain" id="link-explain">
-            <div class="link-verdict" id="link-verdict">Нажми на любой пример выше, чтобы увидеть разбор адреса и сравнение с обычным уведомлением.</div>
-            <div class="link-norm" id="link-norm"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="scenarios">
-      <div class="wrap">
-        <span class="section-tag">05 Сценарии</span>
-        <h2>Как бы ты поступил в жизненной ситуации?</h2>
-        <p class="sec-desc">Разбери реальные жизненные ситуации и проверь свою цифровую бдительность.</p>
-
-        <div class="scenario-tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-scene="0">Кто-то вошёл в аккаунт</button>
-          <button type="button" class="tab-btn" data-scene="1">Подозрительная ссылка</button>
-          <button type="button" class="tab-btn" data-scene="2">Бесплатный Wi-Fi в кафе</button>
-        </div>
-
-        <div class="scenario-box">
-          <h3 id="scene-title"></h3>
-          <p id="scene-desc" style="color: var(--muted); margin-top: 6px;"></p>
-          <div class="scenario-options" id="scene-options"></div>
-          <div class="scenario-result" id="scene-result"></div>
-          <p class="next-step-hint">Что дальше: загляни в чек-лист ниже или открой памятку при взломе, если нужно быстро сверить шаги.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="rules">
-      <div class="wrap">
-        <span class="section-tag">06 Защита</span>
-        <h2>Что реально помогает на практике</h2>
-        <p class="sec-desc">Привычки, которые проще всего внедрить сразу в спокойном темпе.</p>
-
-        <ul class="rules-list">
-          <li><strong>Разные пароли для важных аккаунтов:</strong> хотя бы для почты, основного аккаунта и финансов пароль должен быть отдельным.</li>
-          <li><strong>Второй фактор входа (2FA):</strong> код из приложения или подтверждение на устройстве защищает, даже если пароль утек.</li>
-          <li><strong>Проверка адреса в строке браузера:</strong> перед вводом данных и нажатием на кнопки загрузки полезно посмотреть на реальный домен и не спешить с переходами по ссылкам из чатов.</li>
-          <li><strong>Аккуратность с вложениями, форматами и обновлениями:</strong> не открывать незнакомые файлы и архивы без проверки, вовремя ставить обновления и держать резервные копии важных данных.</li>
-          <li><strong>Коды из СМС никому не передавать:</strong> даже если пишут «из поддержки» или «по поводу доставки».</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="practice">
-      <div class="wrap">
-        <span class="section-tag">07 Интерактив</span>
-        <h2>Самопроверка и генератор фраз</h2>
-        <p class="sec-desc">Отметь привычки (они сохраняются в браузере) и проверь пароль или сгенерируй надёжный пример.</p>
-
-        <div class="two-col">
-          <div class="box">
-            <h3>Чек-лист привычек</h3>
-            <p class="sec-desc" style="margin-bottom: 12px; font-size: 0.95rem;">Зачем это нужно: короткая сверка помогает заметить слабые места за пару минут без давления.</p>
-            <div id="checklist">
-              <label class="check-item"><input type="checkbox"> Отдельный пароль для входа в почту</label>
-              <label class="check-item"><input type="checkbox"> Включён аутентификатор (2FA)</label>
-              <label class="check-item"><input type="checkbox"> На экране телефона стоит пароль или биометрия</label>
-              <label class="check-item"><input type="checkbox"> Важные файлы дублируются в резервной копии</label>
-              <label class="check-item"><input type="checkbox"> Обновления системы и программ устанавливаются без долгих откладываний</label>
-              <label class="check-item"><input type="checkbox"> Проверены пароли, а также доступ к домашнему роутеру и устройствам</label>
-            </div>
-            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-            <div class="check-actions">
-              <span class="progress-text" id="progress-text">Отмечено: 0 из 6 (0%)</span>
-              <button class="btn-small" id="reset-checklist" type="button">Сбросить</button>
-            </div>
-          </div>
-
-          <div class="box">
-            <h3>Быстрая проверка пароля</h3>
-            <p class="sec-desc" style="margin-bottom: 10px; font-size: 0.95rem;">Зачем это нужно: увидеть, насколько легко угадать шаблон, и подобрать понятную, но крепкую фразу.</p>
-            <div class="pass-row">
-              <input type="password" id="pass-input" placeholder="Например: Zimniy_Les_2026!">
-              <button class="btn-small" id="pass-eye" type="button">Показать</button>
-              <button class="btn-small" id="pass-gen" type="button">Фраза</button>
-              <button class="btn-small" id="pass-copy" type="button">Копировать</button>
-            </div>
-            <div class="pass-verdict" id="pass-verdict">Введите пароль для оценки</div>
-            <div class="pass-missing" id="pass-missing"></div>
-            <ul class="pass-tips">
-              <li>Чередуйте заглавные и строчные буквы, цифры и спецсимволы (например, !, @, #)</li>
-              <li>Используйте отдельный пароль для каждого важного сайта — при утечке одного остальные останутся в безопасности</li>
-              <li>Не пытайтесь запомнить всё сами — храните сложные пароли в надёжном менеджере паролей</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="wrap">
-        <span class="section-tag">08 Вопросы</span>
-        <h2>Частые вопросы (расширенный FAQ)</h2>
-
-        <details class="faq-item">
-          <summary>Зачем отдельный пароль для почты?</summary>
-          <p>К почте обычно привязаны остальные аккаунты. Если взломать почту, через кнопку «Забыли пароль» часто можно сбросить доступ к другим сервисам.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Помогает ли режим инкогнито от вирусов и взлома?</summary>
-          <p>Нет. Инкогнито лишь не сохраняет историю и часть данных локально на устройстве — от вирусов, фишинга и сетевых угроз он не защищает.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Что делать, если всё-таки перешёл по странной ссылке?</summary>
-          <p>Сразу закрыть вкладку, ничего там не вводить, сменить пароль от важного аккаунта с другого устройства и проверить устройство антивирусом.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Чем код из приложения 2FA лучше СМС?</summary>
-          <p>Коды из приложений-аутентификаторов не перехватываются через переадресацию СМС и работают даже без мобильной связи на самом устройстве.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Почему нельзя открывать любой файл или архив из чата, даже если прислал знакомый?</summary>
-          <p>Аккаунт знакомого могли взломать или файл мог оказаться опасным по содержанию и формату. Лучше сначала уточнить у отправителя другим способом, отправлял ли он файл.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>В чём разница между хранением файлов на устройстве и в облаке?</summary>
-          <p>Файлы на устройстве доступны офлайн, но могут пропасть при поломке или потере гаджета. Облако выручает при сбое устройства, но требует защиты аккаунта и аккуратных настроек доступа.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Зачем обновлять систему и приложения, если всё и так работает?</summary>
-          <p>Обновления часто закрывают уязвимости безопасности, которыми могут воспользоваться злоумышленники. Чем дольше откладывать обновление, тем дольше остаётся открытой известная проблема.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Зачем проверять домашний роутер и умные устройства?</summary>
-          <p>Роутер — точка входа для всей домашней сети. Смена стандартного пароля, актуальные обновления и контроль подключённых устройств снижают риски для всех гаджетов дома.</p>
-        </details>
-      </div>
-    </section>
-
-    <section id="sos">
-      <div class="wrap">
-        <span class="section-tag">09 Памятка</span>
-        <h2>Что делать, если аккаунт всё же взломали</h2>
-        <p class="sec-desc">Короткий порядок действий на случай, если понадобилась срочная помощь себе или близким.</p>
-
-        <div class="sos-grid">
-          <div class="sos-step">
-            <div class="sos-num">ШАГ 01</div>
-            <p>Смените пароль на самом аккаунте и на привязанной почте с доверенного устройства.</p>
-          </div>
-          <div class="sos-step">
-            <div class="sos-num">ШАГ 02</div>
-            <p>Завершите все активные сеансы в настройках безопасности, чтобы убрать посторонние входы.</p>
-          </div>
-          <div class="sos-step">
-            <div class="sos-num">ШАГ 03</div>
-            <p>Включите или проверьте двухфакторную аутентификацию и резервные коды.</p>
-          </div>
-          <div class="sos-step">
-            <div class="sos-num">ШАГ 04</div>
-            <p>Предупредите контакты, если от вашего имени рассылали ссылки или просьбы.</p>
-          </div>
-        </div>
-
-        <div class="sos-actions">
-          <button type="button" class="btn-small" id="print-page">Сохранить / распечатать памятку</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="quiz">
-      <div class="wrap">
-        <span class="section-tag">10 Итоговый тест</span>
-        <h2>Подробный тест на 9 вопросов с пояснениями</h2>
-        <p class="sec-desc">Проверь внимательность в разных ситуациях: после каждого ответа появится спокойное пояснение.</p>
-
-        <div class="quiz-card">
-          <div class="quiz-step" id="q-step">Вопрос 1 из 9</div>
-          <div class="quiz-q" id="q-text"></div>
-          <div class="quiz-choices" id="q-choices"></div>
-          <div class="quiz-feedback" id="q-feedback"></div>
-          <button class="next-btn" id="q-next" type="button">Дальше</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer id="bottom">
-    <div class="wrap">
-      <div>Кибербезопасность · 2026</div>
-      <a class="footer-top-link" href="#top">↑ Вернуться к началу страницы</a>
-    </div>
-  </footer>
-
-  <script>
-    const readProgress = document.getElementById("read-progress");
-    window.addEventListener("scroll", () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-      readProgress.style.width = pct + "%";
-    }, { passive: true });
-
-    const menuToggle = document.getElementById("menu-toggle");
-    const mainNav = document.getElementById("main-nav");
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mainNav.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-    mainNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    const snow = document.getElementById("snow");
-    const isMobileViewport = window.matchMedia("(max-width: 780px)").matches;
-    const flakeCount = isMobileViewport ? 10 : 28;
-    for (let i = 0; i < flakeCount; i++) {
-      const flake = document.createElement("span");
-      flake.className = "flake";
-      flake.textContent = Math.random() > 0.5 ? "❄" : "•";
-      flake.style.left = Math.random() * 100 + "%";
-      flake.style.fontSize = (10 + Math.random() * 9) + "px";
-      flake.style.animationDuration = (10 + Math.random() * 10) + "s";
-      flake.style.animationDelay = (-Math.random() * 12) + "s";
-      snow.appendChild(flake);
-    }
-
-    const garland = document.getElementById("garland");
-    const btnGarland = document.getElementById("toggle-garland");
-    const btnSnow = document.getElementById("toggle-snow");
-    const btnTheme = document.getElementById("toggle-theme");
-
-    function applyTheme(theme) {
-      const isDark = theme === "dark";
-      document.documentElement.dataset.theme = isDark ? "dark" : "light";
-      btnTheme.setAttribute("aria-pressed", String(isDark));
-      btnTheme.setAttribute("aria-label", `Тёмная тема: сейчас ${isDark ? "ON" : "OFF"}`);
-      localStorage.setItem("cyb_theme", isDark ? "dark" : "light");
-    }
-
-    function applyGarland(isOff) {
-      const isOn = !isOff;
-      garland.classList.toggle("off", isOff);
-      btnGarland.setAttribute("aria-pressed", String(isOn));
-      btnGarland.setAttribute("aria-label", `Переключатель гирлянды: сейчас ${isOn ? "ON" : "OFF"}`);
-      localStorage.setItem("cyb_garland_off", isOff ? "1" : "0");
-    }
-
-    function applySnow(isOff) {
-      const isOn = !isOff;
-      snow.classList.toggle("off", isOff);
-      btnSnow.setAttribute("aria-pressed", String(isOn));
-      btnSnow.setAttribute("aria-label", `Переключатель снега: сейчас ${isOn ? "ON" : "OFF"}`);
-      localStorage.setItem("cyb_snow_off", isOff ? "1" : "0");
-    }
-
-    applyTheme(localStorage.getItem("cyb_theme") || "dark");
-    applyGarland(localStorage.getItem("cyb_garland_off") === "1");
-    applySnow(localStorage.getItem("cyb_snow_off") === "1");
-
-    btnTheme.addEventListener("click", () => {
-      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-    });
-
-    btnGarland.addEventListener("click", () => {
-      applyGarland(!garland.classList.contains("off"));
-    });
-
-    btnSnow.addEventListener("click", () => {
-      applySnow(!snow.classList.contains("off"));
-    });
-
-    const linkVerdict = document.getElementById("link-verdict");
-    const linkNorm = document.getElementById("link-norm");
-    const linkDetails = {
-      login: {
-        color: "var(--warn)",
-        text: "Подозрительно («неудачная попытка входа»): пугают срочной отменой входа из другого города и ведут на посторонний адрес.",
-        norm: "Как выглядит нормально: спокойное уведомление в самом приложении или на известном основном домене без призыва срочно вводить пароль по ссылке из письма."
-      },
-      delivery: {
-        color: "var(--warn)",
-        text: "Подозрительно («просроченная посылка или доставка»): давят на тему задержки доставки и смены пункта выдачи.",
-        norm: "Как выглядит нормально: статус заказа проверяется в личном кабинете сервиса или официального приложения без сторонних коротких и незнакомых адресов."
-      },
-      bonus: {
-        color: "var(--warn)",
-        text: "Подозрительно («бесплатный бонус или подарок»): обещают быстрый подарок или подписку за переход и вход.",
-        norm: "Как выглядит нормально: акции и бонусы указаны на официальном сайте сервиса без требования срочно авторизоваться через чужую страницу."
-      },
-      profile: {
-        color: "var(--warn)",
-        text: "Подозрительно («обновление профиля или подтверждение данных»): пугают ограничением аккаунта, если не «подтвердить данные» прямо сейчас.",
-        norm: "Как выглядит нормально: настройки профиля открываются вручную через меню самого сервиса, а не по срочной ссылке из случайного сообщения."
-      },
-      typo: {
-        color: "var(--warn)",
-        text: "Подозрительно («подмена букв в названии»): в знакомом слове допущена опечатка вроде «secuirty», рассчитанная на быстрый взгляд.",
-        norm: "Как выглядит нормально: точное написание адреса без лишних букв, перестановок и посторонних доменов."
-      },
-      clean: {
-        color: "var(--accent)",
-        text: "Спокойный ориентир: понятный адрес раздела безопасности без спешки, угроз блокировки и обещаний халявы.",
-        norm: "Ориентир нормы: предсказуемый путь к настройкам аккаунта без давления по времени."
-      }
-    };
-
-    document.querySelectorAll(".link-sample-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".link-sample-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const info = linkDetails[btn.dataset.check];
-        if (!info) return;
-        linkVerdict.textContent = info.text;
-        linkVerdict.style.color = info.color;
-        linkNorm.textContent = info.norm;
-      });
-    });
-
-    const scenarios = [
-      {
-        title: "Тревожное письмо: «Обнаружен вход с нового устройства»",
-        desc: "Вам пришло письмо с кнопкой «Это был не я» — просят срочно нажать и подтвердить пароль.",
-        options: [
-          { text: "Кликнуть по кнопке в письме и ввести пароль, пока аккаунт не угнали", ok: false, why: "На это и расчёт: испугавшись, человек сам вводит пароль на фейковом сайте мошенников." },
-          { text: "Игнорировать ссылку, зайти в аккаунт через приложение и обновить пароль", ok: true, why: "Если заходить самостоятельно без ссылок из писем, перехватить ваши данные не получится." }
-        ]
-      },
-      {
-        title: "Пришло СМС: «Посылка не прошла таможню» или «Профиль будет заблокирован",
-        desc: "В сообщении есть ссылка, по которой просят срочно уточнить адрес или обновить данные.",
-        options: [
-          { text: "Открыть официальное приложение доставки или зайти в аккаунт вручную без ссылки из СМС", ok: true, why: "Проверка статуса напрямую через официальное приложение полностью убережёт от фишинговых сайтов." },
-          { text: "Сразу перейти по ссылке и вписать данные карты или пароль, чтобы заказ не отменили", ok: false, why: "Мошенники специально давят на срочность, чтобы вы на эмоциях ввели данные на их поддельном сайте." }
-        ]
-      },
-      {
-        title: "Бесплатный Wi-Fi в кафе без пароля и чужая флешка на столе",
-        desc: "Вам нужно срочно зайти в личный кабинет, а заодно очень хочется глянуть, что записано на флешке.",
-        options: [
-          { text: "Не втыкать чужую флешку в ноутбук, а для входа в кабинет раздать мобильный интернет с телефона", ok: true, why: "На чужом накопителе могут быть вирусы, а трафик в открытом Wi-Fi легко перехватить — свой интернет намного безопаснее." },
-          { text: "Подключиться к бесплатному Wi-Fi и воткнуть флешку — просто посмотреть, чья она", ok: false, why: "Неизвестная флешка может заразить систему при подключении, а открытая сеть без пароля не защищает ваши данные." }
-        ]
-      }
-    ];
-
-    const sceneTitle = document.getElementById("scene-title");
-    const sceneDesc = document.getElementById("scene-desc");
-    const sceneOptions = document.getElementById("scene-options");
-    const sceneResult = document.getElementById("scene-result");
-
-    function renderScenario(index) {
-      const s = scenarios[index];
-      sceneTitle.textContent = s.title;
-      sceneDesc.textContent = s.desc;
-      sceneOptions.innerHTML = "";
-      sceneResult.style.display = "none";
-
-      s.options.forEach((opt) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "choice-btn";
-        btn.textContent = opt.text;
-        btn.addEventListener("click", () => {
-          sceneResult.style.display = "block";
-          sceneResult.style.color = opt.ok ? "var(--accent)" : "var(--bad)";
-          sceneResult.textContent = (opt.ok ? "Спокойный и надёжный шаг: " : "Лучше выбрать другой вариант: ") + opt.why;
-        });
-        sceneOptions.appendChild(btn);
-      });
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        renderScenario(Number(tab.dataset.scene));
-      });
-    });
-
-    renderScenario(0);
-
-    const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
-    const progressText = document.getElementById("progress-text");
-    const progressFill = document.getElementById("progress-fill");
-    const resetChecklist = document.getElementById("reset-checklist");
-
-    function updateChecklist(save = true) {
-      const done = boxes.filter((x) => x.checked).length;
-      const pct = Math.round((done / boxes.length) * 100);
-      progressFill.style.width = pct + "%";
-      progressText.textContent = `Отмечено: ${done} из ${boxes.length} (${pct}%)`;
-      if (save) {
-        localStorage.setItem("cyb_checklist", JSON.stringify(boxes.map((x) => x.checked)));
-      }
-    }
-
-    try {
-      const saved = JSON.parse(localStorage.getItem("cyb_checklist") || "[]");
-      boxes.forEach((b, i) => { b.checked = Boolean(saved[i]); });
-    } catch (_) {}
-    updateChecklist(false);
-
-    boxes.forEach((b) => b.addEventListener("change", () => updateChecklist(true)));
-    resetChecklist.addEventListener("click", () => {
-      boxes.forEach((b) => { b.checked = false; });
-      updateChecklist(true);
-    });
-
-    const passInput = document.getElementById("pass-input");
-    const passEye = document.getElementById("pass-eye");
-    const passGen = document.getElementById("pass-gen");
-    const passCopy = document.getElementById("pass-copy");
-    const passVerdict = document.getElementById("pass-verdict");
-    const passMissing = document.getElementById("pass-missing");
-
-    const weakPatterns = ["12345", "123456", "qwerty", "password", "admin", "йцукен"];
-
-    function evaluatePassword() {
-      const v = passInput.value;
-      if (!v) {
-        passVerdict.textContent = "Введите пароль для оценки";
-        passVerdict.style.color = "var(--text)";
-        passMissing.textContent = "";
-        return;
-      }
-
-      const lower = v.toLowerCase();
-      const hasWeak = weakPatterns.some((w) => lower.includes(w));
-      const hasMinLen = v.length >= 8;
-      const hasGoodLen = v.length >= 12;
-      const hasMixedCase = /[A-ZА-ЯЁ]/.test(v) && /[a-zа-яё]/.test(v);
-      const hasDigit = /\d/.test(v);
-      const hasSpecial = /[^A-Za-zА-Яа-яЁё0-9]/.test(v);
-
-      const missing = [];
-      if (!hasGoodLen) missing.push(hasMinLen ? "длина от 12 символов" : "длина от 8–12 символов");
-      if (!hasMixedCase) missing.push("строчные и заглавные буквы");
-      if (!hasDigit) missing.push("цифры");
-      if (!hasSpecial) missing.push("спецсимволы");
-      passMissing.textContent = missing.length ? `Можно усилить: ${missing.join(", ")}.` : "Все базовые критерии длины и разнообразия выполнены.";
-
-      let points = 0;
-      if (hasMinLen) points++;
-      if (hasGoodLen) points++;
-      if (hasMixedCase) points++;
-      if (hasDigit) points++;
-      if (hasSpecial) points++;
-      if (hasWeak) points = Math.max(0, points - 2);
-
-      if (points <= 1) {
-        passVerdict.textContent = hasWeak
-          ? "Слабый вариант — комбинации вроде 12345 или qwerty проверяются первыми"
-          : "Слабый вариант — легко подобрать";
-        passVerdict.style.color = "var(--bad)";
-      } else if (points <= 3) {
-        passVerdict.textContent = "Средняя защита — добавьте ещё пару символов или спецзнаки (!, @, #) для надёжности";
-        passVerdict.style.color = "var(--warn)";
-      } else {
-        passVerdict.textContent = "Надёжный пароль — отличная длина и набор символов, такой ключ сложнее подобрать";
-        passVerdict.style.color = "var(--accent)";
-      }
-    }
-
-    passEye.addEventListener("click", () => {
-      const hidden = passInput.type === "password";
-      passInput.type = hidden ? "text" : "password";
-      passEye.textContent = hidden ? "Скрыть" : "Показать";
-    });
-
-    passGen.addEventListener("click", () => {
-      const words = ["Kompas", "Sever", "Signal", "Kamen", "Vetka", "Mayak", "Orbita", "Tropa"];
-      const w1 = words[Math.floor(Math.random() * words.length)];
-      const w2 = words[Math.floor(Math.random() * words.length)];
-      const num = Math.floor(10 + Math.random() * 89);
-      const signs = ["!", "#", "_", "?"];
-      const sign = signs[Math.floor(Math.random() * signs.length)];
-      passInput.type = "text";
-      passEye.textContent = "Скрыть";
-      passInput.value = `${w1}_${w2}_${num}${sign}`;
-      evaluatePassword();
-    });
-
-    passCopy.addEventListener("click", async () => {
-      if (!passInput.value) return;
-      try {
-        await navigator.clipboard.writeText(passInput.value);
-        passCopy.textContent = "Скопировано";
-        setTimeout(() => { passCopy.textContent = "Копировать"; }, 1400);
-      } catch (_) {}
-    });
-
-    passInput.addEventListener("input", evaluatePassword);
-
-    document.getElementById("print-page").addEventListener("click", () => window.print());
-
-    const questions = [
-      {
-        q: "1. В мессенджере знакомый (или «поддержка») просит код из СМС. Что сделать?",
-        options: [
-          "Не отправлять код — код подтверждения нужен только для входа в аккаунт",
-          "Отправить, если просят вежливо",
-          "Скинуть половину кода для проверки"
-        ],
-        ok: 0,
-        why: "Код из СМС часто приходит при попытке войти в ваш аккаунт с другого устройства или подтвердить смену доступа."
-      },
-      {
-        q: "2. Почему плохо ставить один пароль на все сайты?",
-        options: [
-          "Браузер не запоминает одинаковые пароли",
-          "Если утечёт база одного сайта, взломщик попробует тот же пароль на почте и в других сервисах",
-          "Это замедляет загрузку страниц"
-        ],
-        ok: 1,
-        why: "Злоумышленники часто проверяют утекшие пары логин/пароль на популярных сервисах."
-      },
-      {
-        q: "3. Пришло письмо о «срочной блокировке аккаунта» со ссылкой внутри. Как надёжнее поступить?",
-        options: [
-          "Перейти по ссылке и сразу ввести пароль, чтобы успеть",
-          "Открыть сайт сервиса вручную через закладки или поиск и проверить статус там",
-          "Переслать письмо всем друзьям"
-        ],
-        ok: 1,
-        why: "Вход через сохранённый адрес или официальный сайт помогает не попасть на поддельную страницу."
-      },
-      {
-        q: "4. Как с точки зрения математики и информатики повышается стойкость пароля к перебору?",
-        options: [
-          "За счёт длины и разнообразия символов, что увеличивает число возможных комбинаций",
-          "За счёт коротких цифр вроде 1234",
-          "За счёт записи даты рождения"
-        ],
-        ok: 0,
-        why: "Больше символов и вариантов — больше пространство комбинаций, которое сложнее перебрать."
-      },
-      {
-        q: "5. Зачем нужны регулярные обновления системы и приложений?",
-        options: [
-          "Только ради новых картинок в меню",
-          "Чтобы закрывать найденные уязвимости безопасности и снижать риск атак через известные дыры",
-          "Чтобы полностью удалить все личные файлы"
-        ],
-        ok: 1,
-        why: "Обновления исправляют ошибки и уязвимости, которые со временем становятся известны."
-      },
-      {
-        q: "6. В чём польза резервных копий и понимания, где хранятся файлы (локально или в облаке)?",
-        options: [
-          "Копия помогает восстановить важные данные при поломке устройства или случайном удалении",
-          "Копия отменяет необходимость защищать аккаунт паролем",
-          "В облаке файлы никогда не нужно контролировать"
-        ],
-        ok: 0,
-        why: "Резервная копия страхует от потери учебных работ, фото и документов при сбоях."
-      },
-      {
-        q: "7. В чате от знакомого прилетел неожиданный файл/архив без пояснений. Что лучше сделать?",
-        options: [
-          "Сразу запустить файл, раз отправитель в списке контактов",
-          "Уточнить у отправителя другим способом и не открывать подозрительное вложение без проверки",
-          "Разослать файл по всем группам"
-        ],
-        ok: 1,
-        why: "Аккаунт знакомого могли взломать, а файл или архив могут нести скрытую угрозу."
-      },
-      {
-        q: "8. На что смотреть при проверке ссылки и кнопок «Скачать» на странице?",
-        options: [
-          "Только на яркий цвет кнопки и обещание «бесплатно»",
-          "На реальный домен в адресе и на то, не маскируется ли ложная кнопка под настоящую",
-          "На то, сколько эмодзи стоит рядом со ссылкой"
-        ],
-        ok: 1,
-        why: "Злоумышленники часто используют похожие адреса и ложные кнопки рядом с настоящими."
-      },
-      {
-        q: "9. Что важно проверить для домашнего роутера и умных устройств?",
-        options: [
-          "Сменить стандартный пароль, следить за обновлениями и проверять подключённые устройства",
-          "Оставить заводской пароль, чтобы не забыть",
-          "Никогда не смотреть список устройств в сети"
-        ],
-        ok: 0,
-        why: "Роутер связывает домашние гаджеты с интернетом, поэтому базовый контроль сети важен для всей квартиры."
-      }
-    ];
-
-    let idx = 0;
-    let rightCount = 0;
-    let quizFinished = false;
-
-    const qStep = document.getElementById("q-step");
-    const qText = document.getElementById("q-text");
-    const qChoices = document.getElementById("q-choices");
-    const qFeedback = document.getElementById("q-feedback");
-    const qNext = document.getElementById("q-next");
-
-    function drawQuestion() {
-      quizFinished = false;
-      const item = questions[idx];
-      qStep.textContent = `Вопрос ${idx + 1} из ${questions.length}`;
-      qText.textContent = item.q;
-      qChoices.innerHTML = "";
-      qFeedback.textContent = "";
-      qNext.style.display = "none";
-      qNext.textContent = idx === questions.length - 1 ? "Итог" : "Дальше";
-
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "choice-btn";
-        btn.textContent = opt;
-
-        btn.addEventListener("click", () => {
-          const btns = qChoices.querySelectorAll("button");
-          btns.forEach((b, j) => {
-            b.disabled = true;
-            if (j === item.ok) b.classList.add("right");
-          });
-
-          if (i === item.ok) {
-            rightCount++;
-            qFeedback.style.color = "var(--accent)";
-            qFeedback.textContent = "Верно — " + item.why;
-          } else {
-            btn.classList.add("wrong");
-            qFeedback.style.color = "var(--bad)";
-            qFeedback.textContent = "Другой взгляд — " + item.why;
-          }
-
-          qNext.style.display = "inline-block";
-        });
-
-        qChoices.appendChild(btn);
-      });
-    }
-
-    function showQuizSummary() {
-      quizFinished = true;
-      qStep.textContent = "Готово";
-      qText.textContent = `Отвечено верно: ${rightCount} из ${questions.length}`;
-      qChoices.innerHTML = "";
-      qFeedback.style.color = "var(--text)";
-      qFeedback.textContent = rightCount === questions.length
-        ? "Все 9 вопросов разобраны — отличный результат."
-        : "Можно пройти тест заново или открыть «Информатику», «Вопросы» и «Привычки», чтобы спокойно освежить детали.";
-      qNext.textContent = "Пройти снова";
-      qNext.style.display = "inline-block";
-    }
-
-    qNext.addEventListener("click", () => {
-      if (quizFinished) {
-        idx = 0;
-        rightCount = 0;
-        drawQuestion();
-        return;
-      }
-
-      idx++;
-      if (idx < questions.length) {
-        drawQuestion();
-      } else {
-        showQuizSummary();
-      }
-    });
-
-    drawQuestion();
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="ru" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Учебная работа по кибербезопасности: разбор угроз, реальные случаи, антипримеры, привычки защиты, связь с информатикой и интерактивные проверки.">
-  <title>Кибербезопасность</title>
-  <style>
-    :root, [data-theme="light"] {
-      --bg: #f1f5f9;
-      --grid: rgba(37, 99, 235, 0.045);
-      --hdr: rgba(241, 245, 249, 0.96);
-      --panel: #ffffff;
-      --alt: #e8eef5;
-      --text: #0f172a;
-      --muted: #475569;
-      --line: rgba(37, 99, 235, 0.25);
-      --soft: rgba(15, 23, 42, 0.09);
-      --accent: #2563eb;
-      --accent2: #0284c7;
-      --accent-2: #0284c7;
-      --panel-solid: #ffffff;
-      --panel-alt: #e8eef5;
-      --line-soft: rgba(37, 99, 235, 0.15);
-      --accent-txt: #ffffff;
-      --accent-soft: rgba(37, 99, 235, 0.1);
-      --grad: linear-gradient(95deg, #0f172a 15%, #2563eb 60%, #0284c7 100%);
-      --warn: #d97706;
-      --bad: #dc2626;
-      --bad-bg: rgba(220, 38, 38, 0.07);
-      --bad-txt: #b91c1c;
-      --shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
-      --flake: rgba(37, 99, 235, 0.28);
-    }
-
-    [data-theme="dark"] {
-      --bg: #070b14;
-      --grid: rgba(56, 189, 248, 0.05);
-      --hdr: rgba(7, 11, 20, 0.96);
-      --panel: #0f172a;
-      --alt: #18233c;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --line: rgba(56, 189, 248, 0.28);
-      --soft: rgba(148, 163, 184, 0.15);
-      --accent: #38bdf8;
-      --accent2: #818cf8;
-      --accent-2: #818cf8;
-      --panel-solid: #0f172a;
-      --panel-alt: #18233c;
-      --line-soft: rgba(56, 189, 248, 0.16);
-      --accent-txt: #04101d;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --grad: linear-gradient(95deg, #ffffff 30%, #7dd3fc 70%, #818cf8 100%);
-      --warn: #fbbf24;
-      --bad: #f87171;
-      --bad-bg: rgba(248, 113, 113, 0.12);
-      --bad-txt: #fca5a5;
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      --flake: rgba(224, 242, 254, 0.42);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    section[id], .intro[id] { scroll-margin-top: 86px; }
-
-    body {
-      position: relative;
-      min-height: 100vh;
-      background-color: var(--bg);
-      color: var(--text);
-      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 34px 34px;
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 1rem;
-      line-height: 1.65;
-      overflow-x: hidden;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    .wrap { position: relative; z-index: 2; max-width: 1020px; margin: 0 auto; padding: 0 22px; }
-
-    .read-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      z-index: 60;
-      transition: width 0.12s linear;
-    }
-
-    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); flex-shrink: 0; }
-    .btn-theme { border-color: var(--line); background: var(--accent-soft); color: var(--accent); }
-
-    .garland {
-      position: relative;
-      z-index: 20;
-      width: 100%;
-      height: 58px;
-      background: var(--panel-solid);
-      border-bottom: 1px solid var(--line-soft);
-      overflow: hidden;
-    }
-
-    .garland-cord {
-      position: absolute;
-      top: 0;
-      left: -3%;
-      width: 106%;
-      height: 18px;
-      border-bottom: 2px solid #2d3748;
-      border-radius: 0 0 50% 50%;
-    }
-
-    .bulbs {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      list-style: none;
-      display: flex;
-      flex-direction: row;
-      justify-content: space-around;
-      align-items: flex-start;
-      padding: 15px 2% 0;
-      margin: 0;
-    }
-
-    .bulbs li {
-      position: relative;
-      width: 11px;
-      height: 22px;
-      margin-top: 2px;
-      border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
-      transform-origin: 50% -14px;
-      animation: softSwing 4.8s ease-in-out infinite alternate, calmGlow 3.2s ease-in-out infinite alternate;
-    }
-
-    .bulbs li::before {
-      content: "";
-      position: absolute;
-      top: -5px;
-      left: 2.5px;
-      width: 6px;
-      height: 6px;
-      background: #1e293b;
-      border-radius: 2px;
-    }
-
-    .bulbs li:nth-child(odd) {
-      margin-top: 6px;
-      animation-duration: 5.4s, 3.6s;
-    }
-
-    .bulbs li:nth-child(4n+1) {
-      background: radial-gradient(circle at 35% 30%, #ff9a9e, #ef4444 68%, #991b1b 100%);
-      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.55);
-    }
-
-    .bulbs li:nth-child(4n+2) {
-      background: radial-gradient(circle at 35% 30%, #fef08a, #eab308 68%, #854d0e 100%);
-      box-shadow: 0 2px 10px rgba(234, 179, 8, 0.55);
-      animation-delay: 0.4s, 0.5s;
-    }
-
-    .bulbs li:nth-child(4n+3) {
-      background: radial-gradient(circle at 35% 30%, #bbf7d0, #22c55e 68%, #166534 100%);
-      box-shadow: 0 2px 10px rgba(34, 197, 94, 0.55);
-      animation-delay: 0.8s, 1s;
-    }
-
-    .bulbs li:nth-child(4n) {
-      background: radial-gradient(circle at 35% 30%, #bae6fd, #3b82f6 68%, #1e40af 100%);
-      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.55);
-      animation-delay: 1.2s, 1.5s;
-    }
-
-    .garland.off .bulbs li {
-      opacity: 0.2;
-      box-shadow: none;
-      animation: none;
-      filter: grayscale(0.85);
-    }
-
-    @keyframes softSwing {
-      from { transform: rotate(-1.5deg); }
-      to   { transform: rotate(1.5deg); }
-    }
-
-    @keyframes calmGlow {
-      from { opacity: 0.65; filter: brightness(0.9); }
-      to   { opacity: 0.98; filter: brightness(1.08); }
-    }
-
-    .snow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .snow.off {
-      display: none;
-    }
-
-    .flake {
-      position: absolute;
-      top: -16px;
-      color: var(--flake);
-      user-select: none;
-      will-change: transform;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translate3d(18px, 105vh, 0);
-      }
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--hdr);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-    }
-
-    main, footer {
-      position: relative;
-      z-index: 2;
-    }
-
-    .nav-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px 16px;
-      padding: 10px 0;
-    }
-
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 1.06rem;
-      letter-spacing: 0.3px;
-      color: var(--text);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .menu-toggle {
-      display: none;
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: var(--panel-solid);
-      border: 1px solid var(--line);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      flex: 1 1 auto;
-      gap: 2px;
-      font-size: 0.88rem;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      padding: 4px 7px;
-      border-radius: 6px;
-      white-space: nowrap;
-      transition: color 0.2s, background 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .switches {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .effect-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 36px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--panel-solid);
-      border: 1px solid var(--line);
-      color: var(--text);
-      font-size: 0.88rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
@@ -2421,14 +305,14 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      width: 64px;
-      height: 24px;
+      width: 60px;
+      height: 22px;
       border-radius: 6px;
       background: var(--panel-alt);
       border: 1px solid var(--line-soft);
       padding: 2px;
       font-family: Consolas, "Courier New", monospace;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       letter-spacing: 0.3px;
       user-select: none;
       flex-shrink: 0;
@@ -2438,15 +322,15 @@
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 28px;
-      height: 18px;
+      width: 26px;
+      height: 16px;
       border-radius: 4px;
       background: var(--accent);
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .effect-toggle[aria-pressed="false"] .effect-thumb {
-      transform: translateX(32px);
+      transform: translateX(30px);
       background: var(--muted);
     }
 
@@ -2691,13 +575,17 @@
       padding: 18px;
       margin-bottom: 22px;
       box-shadow: var(--shadow);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
     }
 
     .base-visual {
       display: block;
       width: 100%;
-      max-height: 360px;
-      object-fit: cover;
+      max-width: 720px;
+      height: auto;
       border-radius: 10px;
     }
 
@@ -2985,34 +873,6 @@
       margin-bottom: 10px;
     }
 
-    .math-box {
-      margin-bottom: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--panel-alt);
-      border: 1px solid var(--line-soft);
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    .math-title {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--accent);
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .math-formula {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.92rem;
-      color: var(--text);
-      margin-bottom: 6px;
-      word-break: break-word;
-    }
-
     .pass-tips {
       font-size: 0.94rem;
       color: var(--muted);
@@ -3172,32 +1032,7 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 860px) {
-      .sos-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 780px) {
-      html {
-        font-size: 17px;
-        scroll-behavior: auto;
-      }
-
-      .bulbs li {
-        box-shadow: none;
-        width: 8px;
-        height: 14px;
-      }
-
-      .wrap {
-        padding: 0 18px;
-      }
-
-      header {
-        backdrop-filter: none;
-      }
-
+    @media (max-width: 980px) {
       .nav-row {
         display: block;
         padding: 10px 0;
@@ -3234,6 +1069,31 @@
         gap: 8px;
       }
 
+      .sos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 780px) {
+      html {
+        font-size: 17px;
+        scroll-behavior: auto;
+      }
+
+      .bulbs li {
+        box-shadow: none;
+        width: 8px;
+        height: 14px;
+      }
+
+      .wrap {
+        padding: 0 18px;
+      }
+
+      header {
+        backdrop-filter: none;
+      }
+
       .intro {
         padding: 40px 0 34px;
       }
@@ -3251,11 +1111,7 @@
       }
 
       .media-card {
-        padding: 14px;
-      }
-
-      .base-visual {
-        max-height: 240px;
+        padding: 12px;
       }
 
       .btn-primary,
@@ -3332,17 +1188,6 @@
       </nav>
 
       <div class="switches">
-        <button class="effect-toggle btn-theme" id="toggle-theme" type="button" aria-pressed="true" aria-label="Тёмная тема: сейчас ON">
-          <span>Тёмная тема</span>
-          <span class="effect-track" aria-hidden="true">
-            <span class="effect-thumb"></span>
-            <span class="effect-state">
-              <span class="effect-state-on">ON</span>
-              <span class="effect-state-off">OFF</span>
-            </span>
-          </span>
-        </button>
-
         <button class="effect-toggle garland-toggle" id="toggle-garland" type="button" aria-pressed="true" aria-label="Переключатель гирлянды: сейчас ON">
           <span>Гирлянда</span>
           <span class="effect-track" aria-hidden="true">
@@ -3395,7 +1240,40 @@
         <p class="sec-desc">Обычно безопасность делят на три простых направления, которые работают вместе.</p>
 
         <div class="media-card">
-          <img class="base-visual" src="shield.jpg" alt="Базовая защита">
+          <svg class="base-visual" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема базовой защиты: приватность, бэкап, доступ">
+            <defs>
+              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="50%" stop-color="#172554"/>
+                <stop offset="100%" stop-color="#0c4a6e"/>
+              </linearGradient>
+              <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="300" rx="14" fill="url(#bgGrad)"/>
+            <g stroke="rgba(125,211,252,0.12)" stroke-width="1">
+              <line x1="0" y1="75" x2="800" y2="75"/>
+              <line x1="0" y1="150" x2="800" y2="150"/>
+              <line x1="0" y1="225" x2="800" y2="225"/>
+              <line x1="160" y1="0" x2="160" y2="300"/>
+              <line x1="400" y1="0" x2="400" y2="300"/>
+              <line x1="640" y1="0" x2="640" y2="300"/>
+            </g>
+            <path d="M210 150 L330 150 M470 150 L590 150" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+            <rect x="65" y="96" width="150" height="108" rx="12" fill="rgba(15,23,42,0.8)" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="140" y="138" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">ПРИВАТНОСТЬ</text>
+            <text x="140" y="164" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13">Личные данные</text>
+            <text x="140" y="182" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">под контролем</text>
+            <path d="M400 54 L468 82 L468 148 C468 196 436 232 400 248 C364 232 332 196 332 148 L332 82 Z" fill="url(#shieldGrad)" opacity="0.95"/>
+            <path d="M400 72 L452 93 L452 146 C452 184 427 212 400 226 C373 212 348 184 348 146 L348 93 Z" fill="#0f172a"/>
+            <path d="M380 148 L395 164 L426 128" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="585" y="96" width="150" height="108" rx="12" fill="rgba(15,23,42,0.8)" stroke="#818cf8" stroke-width="1.5"/>
+            <text x="660" y="138" text-anchor="middle" fill="#818cf8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">ДОСТУП И БЭКАП</text>
+            <text x="660" y="164" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13">2FA + копии</text>
+            <text x="660" y="182" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">важных файлов</text>
+          </svg>
         </div>
 
         <div class="three-col">
@@ -3831,15 +1709,6 @@
     const garland = document.getElementById("garland");
     const btnGarland = document.getElementById("toggle-garland");
     const btnSnow = document.getElementById("toggle-snow");
-    const btnTheme = document.getElementById("toggle-theme");
-
-    function applyTheme(theme) {
-      const isDark = theme === "dark";
-      document.documentElement.dataset.theme = isDark ? "dark" : "light";
-      btnTheme.setAttribute("aria-pressed", String(isDark));
-      btnTheme.setAttribute("aria-label", `Тёмная тема: сейчас ${isDark ? "ON" : "OFF"}`);
-      localStorage.setItem("cyb_theme", isDark ? "dark" : "light");
-    }
 
     function applyGarland(isOff) {
       const isOn = !isOff;
@@ -3857,13 +1726,8 @@
       localStorage.setItem("cyb_snow_off", isOff ? "1" : "0");
     }
 
-    applyTheme(localStorage.getItem("cyb_theme") || "dark");
     applyGarland(localStorage.getItem("cyb_garland_off") === "1");
     applySnow(localStorage.getItem("cyb_snow_off") === "1");
-
-    btnTheme.addEventListener("click", () => {
-      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-    });
 
     btnGarland.addEventListener("click", () => {
       applyGarland(!garland.classList.contains("off"));
@@ -4016,45 +1880,11 @@
     const passCopy = document.getElementById("pass-copy");
     const passVerdict = document.getElementById("pass-verdict");
     const passMissing = document.getElementById("pass-missing");
-    const mathFormula = document.getElementById("math-formula");
-    const mathNote = document.getElementById("math-note");
 
     const weakPatterns = ["12345", "123456", "qwerty", "password", "admin", "йцукен"];
 
-    function formatLargeCount(num) {
-      if (!Number.isFinite(num)) return "очень много (свыше 10^308)";
-      if (num < 10000) return Math.round(num).toLocaleString("ru-RU");
-      const exp = Math.floor(Math.log10(num));
-      const mantissa = (num / Math.pow(10, exp)).toFixed(2);
-      return `≈ ${mantissa} × 10^${exp}`;
-    }
-
-    function updatePasswordMath(v) {
-      if (!v) {
-        mathFormula.textContent = "Комбинаций: N^L — введите пароль, чтобы увидеть расчёт";
-        mathNote.textContent = "Длина L и размер алфавита N умножают друг друга в степени: прибавка даже 3–4 символов заметно расширяет пространство перебора.";
-        return;
-      }
-
-      let alphabetSize = 0;
-      const parts = [];
-      if (/[a-z]/.test(v)) { alphabetSize += 26; parts.push("латиница строчн. (26)"); }
-      if (/[A-Z]/.test(v)) { alphabetSize += 26; parts.push("латиница заглавн. (26)"); }
-      if (/[а-яё]/.test(v)) { alphabetSize += 33; parts.push("кириллица строчн. (33)"); }
-      if (/[А-ЯЁ]/.test(v)) { alphabetSize += 33; parts.push("кириллица заглавн. (33)"); }
-      if (/\d/.test(v)) { alphabetSize += 10; parts.push("цифры (10)"); }
-      if (/[^A-Za-zА-Яа-яЁё0-9]/.test(v)) { alphabetSize += 24; parts.push("спецсимволы (~24)"); }
-      if (alphabetSize === 0) alphabetSize = 10;
-
-      const len = [...v].length;
-      const combos = Math.pow(alphabetSize, len);
-      mathFormula.textContent = `N = ${alphabetSize}, L = ${len} → ${alphabetSize}^${len} = ${formatLargeCount(combos)} комбинаций`;
-      mathNote.textContent = `Учтённые группы: ${parts.join(", ")}. При одинаковом наборе символов длинная фраза всегда даёт больше вариантов, чем короткий пароль.`;
-    }
-
     function evaluatePassword() {
       const v = passInput.value;
-      updatePasswordMath(v);
 
       if (!v) {
         passVerdict.textContent = "Введите пароль для оценки";
