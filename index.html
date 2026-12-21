@@ -31,6 +31,7 @@
       --bad-txt: #fca5a5;
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       --flake: rgba(224, 242, 254, 0.42);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,6 +52,121 @@
       -webkit-text-size-adjust: 100%;
     }
 
+    /* Плавное появление страницы при открытии */
+    body.page-ready .garland {
+      animation: softEnter 0.45s var(--ease-smooth) both;
+    }
+
+    body.page-ready header {
+      animation: softEnter 0.5s var(--ease-smooth) 0.05s both;
+    }
+
+    body.page-ready .intro .terminal-pill {
+      animation: softEnter 0.55s var(--ease-smooth) 0.1s both;
+    }
+
+    body.page-ready .intro h1 {
+      animation: softEnter 0.6s var(--ease-smooth) 0.16s both;
+    }
+
+    body.page-ready .intro p {
+      animation: softEnter 0.6s var(--ease-smooth) 0.22s both;
+    }
+
+    body.page-ready .intro .hero-links {
+      animation: softEnter 0.65s var(--ease-smooth) 0.28s both;
+    }
+
+    body.page-ready .intro .meta-note {
+      animation: softEnter 0.7s var(--ease-smooth) 0.34s both;
+    }
+
+    @keyframes softEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Мягкое проявление секций при прокрутке на ПК и телефоне */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.55s var(--ease-smooth), transform 0.55s var(--ease-smooth);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Плавное раскрытие панелей и ответов */
+    .soft-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.34s var(--ease-smooth), opacity 0.28s var(--ease-smooth), margin-top 0.34s var(--ease-smooth);
+    }
+
+    .soft-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .soft-panel > div {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* Плавное раскрытие вопросов FAQ */
+    .faq-item .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.32s var(--ease-smooth), opacity 0.26s var(--ease-smooth), margin-top 0.32s var(--ease-smooth);
+      margin-top: 0;
+    }
+
+    .faq-item.is-open .faq-answer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+    }
+
+    .faq-item .faq-answer > div {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 1.1rem;
+      color: var(--accent);
+      transition: transform 0.28s var(--ease-smooth), color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.is-open summary::after {
+      transform: rotate(45deg);
+    }
+
     .wrap { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 
     .read-progress {
@@ -61,7 +177,7 @@
       width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       z-index: 60;
-      transition: width 0.12s linear;
+      transition: width 0.14s var(--ease-smooth);
     }
 
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); flex-shrink: 0; }
@@ -237,7 +353,7 @@
 
     .menu-toggle {
       display: none;
-      min-height: 36px;
+      min-height: 38px;
       padding: 6px 12px;
       border-radius: 8px;
       background: var(--panel-solid);
@@ -260,15 +376,21 @@
     nav a {
       color: var(--muted);
       text-decoration: none;
-      padding: 4px 7px;
+      padding: 5px 8px;
       border-radius: 6px;
       white-space: nowrap;
       transition: color 0.2s, background 0.2s;
     }
 
-    nav a:hover {
+    nav a:hover,
+    nav a.active {
       color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    :is(a, button, summary, input, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .switches {
@@ -283,7 +405,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      min-height: 34px;
+      min-height: 36px;
       padding: 4px 9px;
       border-radius: 8px;
       background: var(--panel-solid);
@@ -293,7 +415,7 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s var(--ease-smooth);
     }
 
     .effect-toggle:hover {
@@ -326,7 +448,7 @@
       height: 16px;
       border-radius: 4px;
       background: var(--accent);
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.22s var(--ease-smooth), background 0.2s ease;
     }
 
     .effect-toggle[aria-pressed="false"] .effect-thumb {
@@ -356,7 +478,7 @@
     }
 
     .btn-small {
-      min-height: 36px;
+      min-height: 38px;
       background: var(--panel-solid);
       color: var(--text);
       border: 1px solid var(--line);
@@ -366,13 +488,17 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.16s var(--ease-smooth);
     }
 
     .btn-small:hover {
       border-color: var(--accent);
-      box-shadow: 0 0 12px rgba(45, 212, 191, 0.2);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
       transform: translateY(-1px);
+    }
+
+    .btn-small:active {
+      transform: scale(0.98);
     }
 
     .intro {
@@ -427,13 +553,13 @@
       font-weight: 700;
       font-size: 0.96rem;
       text-decoration: none;
-      box-shadow: 0 6px 20px rgba(45, 212, 191, 0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
+      transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 26px rgba(45, 212, 191, 0.38);
+      box-shadow: 0 8px 26px rgba(56, 189, 248, 0.34);
     }
 
     .btn-ghost {
@@ -446,7 +572,7 @@
       font-weight: 600;
       font-size: 0.96rem;
       text-decoration: none;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.2s, transform 0.2s var(--ease-smooth);
     }
 
     .btn-ghost:hover {
@@ -520,7 +646,7 @@
       border: 1px solid var(--line-soft);
       border-radius: 12px;
       padding: 20px;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: transform 0.24s var(--ease-smooth), border-color 0.22s, box-shadow 0.24s var(--ease-smooth);
     }
 
     .box:hover {
@@ -603,7 +729,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.24s var(--ease-smooth), border-color 0.22s;
     }
 
     .case-card:hover {
@@ -662,6 +788,7 @@
     }
 
     .link-sample-btn {
+      min-height: 44px;
       padding: 12px 13px;
       border-radius: 8px;
       background: var(--panel-alt);
@@ -672,13 +799,14 @@
       text-align: left;
       cursor: pointer;
       word-break: break-all;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, background 0.2s, transform 0.16s var(--ease-smooth);
     }
 
     .link-sample-btn:hover,
     .link-sample-btn.active {
       border-color: var(--accent);
       background: var(--accent-soft);
+      transform: translateY(-1px);
     }
 
     .link-explain {
@@ -689,6 +817,7 @@
       border: 1px solid var(--line-soft);
       font-size: 0.96rem;
       color: var(--muted);
+      transition: opacity 0.25s var(--ease-smooth);
     }
 
     .link-verdict {
@@ -709,6 +838,7 @@
     }
 
     .tab-btn {
+      min-height: 42px;
       padding: 10px 14px;
       border-radius: 8px;
       background: var(--panel-solid);
@@ -717,7 +847,7 @@
       font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s var(--ease-smooth);
     }
 
     .tab-btn.active, .tab-btn:hover {
@@ -733,19 +863,31 @@
       padding: 22px;
     }
 
+    .scenario-content {
+      transition: opacity 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+    }
+
+    .scenario-content.is-switching {
+      opacity: 0.35;
+      transform: translateY(4px);
+    }
+
     .scenario-options {
       display: grid;
       gap: 10px;
       margin-top: 14px;
     }
 
-    .scenario-result {
+    .scenario-result.is-open {
       margin-top: 14px;
+    }
+
+    .scenario-result-inner {
       padding: 13px 15px;
       border-radius: 8px;
       background: var(--panel-alt);
+      border: 1px solid var(--line-soft);
       font-size: 0.96rem;
-      display: none;
     }
 
     .next-step-hint {
@@ -768,7 +910,7 @@
       padding: 16px 18px;
       font-size: 0.98rem;
       color: var(--muted);
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.2s, transform 0.22s var(--ease-smooth);
     }
 
     .rules-list li:hover {
@@ -784,6 +926,7 @@
       display: flex;
       align-items: flex-start;
       gap: 11px;
+      min-height: 44px;
       padding: 12px 13px;
       background: var(--panel-alt);
       border: 1px solid var(--line-soft);
@@ -792,7 +935,7 @@
       cursor: pointer;
       font-size: 0.97rem;
       color: var(--muted);
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.2s;
     }
 
     .check-item:hover {
@@ -829,7 +972,7 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.25s ease;
+      transition: width 0.28s var(--ease-smooth);
     }
 
     .progress-text {
@@ -848,7 +991,8 @@
     .pass-row input {
       flex: 1 1 200px;
       min-width: 0;
-      padding: 11px 12px;
+      min-height: 40px;
+      padding: 10px 12px;
       background: var(--panel-alt);
       border: 1px solid var(--line-soft);
       border-radius: 8px;
@@ -885,10 +1029,10 @@
       border-radius: 10px;
       padding: 16px 18px;
       margin-bottom: 10px;
-      transition: border-color 0.2s;
+      transition: border-color 0.22s;
     }
 
-    .faq-item[open] {
+    .faq-item.is-open {
       border-color: var(--line);
     }
 
@@ -899,7 +1043,6 @@
     }
 
     .faq-item p {
-      margin-top: 10px;
       color: var(--muted);
       font-size: 0.97rem;
     }
@@ -916,6 +1059,12 @@
       border: 1px solid var(--line-soft);
       border-radius: 10px;
       padding: 16px;
+      transition: transform 0.22s var(--ease-smooth), border-color 0.2s;
+    }
+
+    .sos-step:hover {
+      transform: translateY(-2px);
+      border-color: var(--line);
     }
 
     .sos-num {
@@ -947,6 +1096,15 @@
       box-shadow: var(--shadow);
     }
 
+    .quiz-stage {
+      transition: opacity 0.24s var(--ease-smooth), transform 0.24s var(--ease-smooth);
+    }
+
+    .quiz-stage.is-switching {
+      opacity: 0.35;
+      transform: translateY(4px);
+    }
+
     .quiz-step {
       font-family: Consolas, "Courier New", monospace;
       font-size: 0.9rem;
@@ -966,6 +1124,7 @@
     }
 
     .choice-btn {
+      min-height: 44px;
       text-align: left;
       padding: 13px 16px;
       background: var(--panel-alt);
@@ -975,12 +1134,13 @@
       font-size: 0.98rem;
       line-height: 1.45;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, background 0.2s, transform 0.16s var(--ease-smooth);
     }
 
     .choice-btn:hover:not(:disabled) {
       border-color: var(--accent);
       background: var(--accent-soft);
+      transform: translateX(2px);
     }
 
     .choice-btn.right {
@@ -997,10 +1157,12 @@
       margin-top: 14px;
       font-size: 0.97rem;
       min-height: 22px;
+      transition: opacity 0.24s var(--ease-smooth);
     }
 
     .next-btn {
       margin-top: 14px;
+      min-height: 42px;
       padding: 11px 20px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: var(--accent-txt);
@@ -1010,6 +1172,11 @@
       font-weight: 700;
       cursor: pointer;
       display: none;
+      transition: transform 0.18s var(--ease-smooth), box-shadow 0.2s;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-1px);
     }
 
     footer {
@@ -1061,7 +1228,7 @@
       }
 
       nav a {
-        padding: 8px 10px;
+        padding: 9px 10px;
       }
 
       .switches {
@@ -1138,6 +1305,10 @@
         background: #ffffff !important;
         color: #000000 !important;
       }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+      }
       section, .intro {
         border: none !important;
         padding: 18px 0 !important;
@@ -1147,7 +1318,17 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
+        transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .soft-panel,
+      .faq-item .faq-answer {
+        grid-template-rows: 1fr !important;
+        opacity: 1 !important;
       }
     }
   </style>
@@ -1438,10 +1619,16 @@
         </div>
 
         <div class="scenario-box">
-          <h3 id="scene-title"></h3>
-          <p id="scene-desc" style="color: var(--muted); margin-top: 6px;"></p>
-          <div class="scenario-options" id="scene-options"></div>
-          <div class="scenario-result" id="scene-result"></div>
+          <div class="scenario-content" id="scenario-content">
+            <h3 id="scene-title"></h3>
+            <p id="scene-desc" style="color: var(--muted); margin-top: 6px;"></p>
+            <div class="scenario-options" id="scene-options"></div>
+            <div class="soft-panel scenario-result" id="scene-result">
+              <div>
+                <div class="scenario-result-inner" id="scene-result-text"></div>
+              </div>
+            </div>
+          </div>
           <p class="next-step-hint">Что дальше: загляни в чек-лист ниже или открой памятку при взломе, если нужно быстро сверить шаги.</p>
         </div>
       </div>
@@ -1575,42 +1762,42 @@
 
         <details class="faq-item">
           <summary>Зачем отдельный пароль для почты?</summary>
-          <p>К почте обычно привязаны остальные аккаунты. Если взломать почту, через кнопку «Забыли пароль» часто можно сбросить доступ к другим сервисам.</p>
+          <div class="faq-answer"><div><p>К почте обычно привязаны остальные аккаунты. Если взломать почту, через кнопку «Забыли пароль» часто можно сбросить доступ к другим сервисам.</p></div></div>
         </details>
 
         <details class="faq-item">
           <summary>Помогает ли режим инкогнито от вирусов и взлома?</summary>
-          <p>Нет. Инкогнито лишь не сохраняет историю и часть данных локально на устройстве — от вирусов, фишинга и сетевых угроз он не защищает.</p>
+          <div class="faq-answer"><div><p>Нет. Инкогнито лишь не сохраняет историю и часть данных локально на устройстве — от вирусов, фишинга и сетевых угроз он не защищает.</p></div></div>
         </details>
 
         <details class="faq-item">
           <summary>Что делать, если всё-таки перешёл по странной ссылке?</summary>
-          <p>Сразу закрыть вкладку, ничего там не вводить, сменить пароль от важного аккаунта с другого устройства и проверить устройство антивирусом.</p>
+          <div class="faq-answer"><div><p>Сразу закрыть вкладку, ничего там не вводить, сменить пароль от важного аккаунта с другого устройства и проверить устройство антивирусом.</p></div></div>
         </details>
 
         <details class="faq-item">
           <summary>Чем код из приложения 2FA лучше СМС?</summary>
-          <p>Коды из приложений-аутентификаторов не перехватываются через переадресацию СМС и работают даже без мобильной связи на самом устройстве.</p>
+          <div class="faq-answer"><div><p>Коды из приложений-аутентификаторов не перехватываются через переадресацию СМС и работают даже без мобильной связи на самом устройстве.</p></div></div>
         </details>
 
         <details class="faq-item">
           <summary>Почему нельзя открывать любой файл или архив из чата, даже если прислал знакомый?</summary>
-          <p>Аккаунт знакомого могли взломать или файл мог оказаться опасным по содержанию и формату. Лучше сначала уточнить у отправителя другим способом, отправлял ли он файл.</p>
+          <div class="faq-answer"><div><p>Аккаунт знакомого могли взломать или файл мог оказаться опасным по содержанию и формату. Лучше сначала уточнить у отправителя другим способом, отправлял ли он файл.</p></div></div>
         </details>
 
         <details class="faq-item">
           <summary>В чём разница между хранением файлов на устройстве и в облаке?</summary>
-          <p>Файлы на устройстве доступны офлайн, но могут пропасть при поломке или потере гаджета. Облако выручает при сбое устройства, но требует защиты аккаунта и аккуратных настроек доступа.</p>
+          <div class="faq-answer"><div><p>Файлы на устройстве доступны офлайн, но могут пропасть при поломке или потере гаджета. Облако выручает при сбое устройства, но требует защиты аккаунта и аккуратных настроек доступа.</p></div></div>
         </details>
 
         <details class="faq-item">
           <summary>Зачем обновлять систему и приложения, если всё и так работает?</summary>
-          <p>Обновления часто закрывают уязвимости безопасности, которыми могут воспользоваться злоумышленники. Чем дольше откладывать обновление, тем дольше остаётся открытой известная проблема.</p>
+          <div class="faq-answer"><div><p>Обновления часто закрывают уязвимости безопасности, которыми могут воспользоваться злоумышленники. Чем дольше откладывать обновление, тем дольше остаётся открытой известная проблема.</p></div></div>
         </details>
 
         <details class="faq-item">
           <summary>Зачем проверять домашний роутер и умные устройства?</summary>
-          <p>Роутер — точка входа для всей домашней сети. Смена стандартного пароля, актуальные обновления и контроль подключённых устройств снижают риски для всех гаджетов дома.</p>
+          <div class="faq-answer"><div><p>Роутер — точка входа для всей домашней сети. Смена стандартного пароля, актуальные обновления и контроль подключённых устройств снижают риски для всех гаджетов дома.</p></div></div>
         </details>
       </div>
     </section>
@@ -1653,11 +1840,13 @@
         <p class="sec-desc">Проверь внимательность в разных ситуациях: после каждого ответа появится спокойное пояснение.</p>
 
         <div class="quiz-card">
-          <div class="quiz-step" id="q-step">Вопрос 1 из 9</div>
-          <div class="quiz-q" id="q-text"></div>
-          <div class="quiz-choices" id="q-choices"></div>
-          <div class="quiz-feedback" id="q-feedback"></div>
-          <button class="next-btn" id="q-next" type="button">Дальше</button>
+          <div class="quiz-stage" id="quiz-stage">
+            <div class="quiz-step" id="q-step">Вопрос 1 из 9</div>
+            <div class="quiz-q" id="q-text"></div>
+            <div class="quiz-choices" id="q-choices"></div>
+            <div class="quiz-feedback" id="q-feedback"></div>
+            <button class="next-btn" id="q-next" type="button">Дальше</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1671,13 +1860,60 @@
   </footer>
 
   <script>
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Плавное появление страницы при открытии
+    requestAnimationFrame(() => {
+      document.body.classList.add("page-ready");
+    });
+
+    // Мягкое проявление секций при прокрутке на ПК и телефоне
+    const sectionsToReveal = [...document.querySelectorAll("section")];
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+      sectionsToReveal.forEach((sec) => sec.classList.add("reveal-on-scroll"));
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+
+      sectionsToReveal.forEach((sec) => revealObserver.observe(sec));
+    } else {
+      sectionsToReveal.forEach((sec) => sec.classList.add("is-visible"));
+    }
+
+    // Полоса прокрутки и подсветка активного пункта в меню
     const readProgress = document.getElementById("read-progress");
-    window.addEventListener("scroll", () => {
+    const navLinks = [...document.querySelectorAll('#main-nav a[href^="#"]')];
+    const trackedSections = navLinks
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    function syncScrollState() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       readProgress.style.width = pct + "%";
-    }, { passive: true });
 
+      const marker = window.scrollY + 130;
+      let currentId = "";
+      for (const sec of trackedSections) {
+        if (sec.offsetTop <= marker) {
+          currentId = sec.id;
+        }
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+      });
+    }
+
+    window.addEventListener("scroll", syncScrollState, { passive: true });
+    window.addEventListener("resize", syncScrollState, { passive: true });
+    syncScrollState();
+
+    // Мобильное меню
     const menuToggle = document.getElementById("menu-toggle");
     const mainNav = document.getElementById("main-nav");
     menuToggle.addEventListener("click", () => {
@@ -1691,6 +1927,7 @@
       });
     });
 
+    // Снег и гирлянда
     const snow = document.getElementById("snow");
     const isMobileViewport = window.matchMedia("(max-width: 780px)").matches;
     const flakeCount = isMobileViewport ? 10 : 28;
@@ -1736,6 +1973,37 @@
       applySnow(!snow.classList.contains("off"));
     });
 
+    // Плавное раскрытие/сворачивание FAQ
+    document.querySelectorAll(".faq-item").forEach((details) => {
+      const summary = details.querySelector("summary");
+      const answer = details.querySelector(".faq-answer");
+      if (!summary || !answer) return;
+
+      summary.addEventListener("click", (event) => {
+        event.preventDefault();
+        const isOpen = details.classList.contains("is-open");
+
+        if (isOpen) {
+          details.classList.remove("is-open");
+          if (prefersReducedMotion) {
+            details.open = false;
+          } else {
+            window.setTimeout(() => {
+              if (!details.classList.contains("is-open")) {
+                details.open = false;
+              }
+            }, 320);
+          }
+        } else {
+          details.open = true;
+          requestAnimationFrame(() => {
+            details.classList.add("is-open");
+          });
+        }
+      });
+    });
+
+    // Мини-проверка ссылок
     const linkVerdict = document.getElementById("link-verdict");
     const linkNorm = document.getElementById("link-norm");
     const linkDetails = {
@@ -1783,6 +2051,7 @@
       });
     });
 
+    // Сценарии с плавным переключением и плавным появлением разбора
     const scenarios = [
       {
         title: "Тревожное письмо: «Обнаружен вход с нового устройства»",
@@ -1810,42 +2079,66 @@
       }
     ];
 
+    const scenarioContent = document.getElementById("scenario-content");
     const sceneTitle = document.getElementById("scene-title");
     const sceneDesc = document.getElementById("scene-desc");
     const sceneOptions = document.getElementById("scene-options");
     const sceneResult = document.getElementById("scene-result");
+    const sceneResultText = document.getElementById("scene-result-text");
 
-    function renderScenario(index) {
-      const s = scenarios[index];
-      sceneTitle.textContent = s.title;
-      sceneDesc.textContent = s.desc;
-      sceneOptions.innerHTML = "";
-      sceneResult.style.display = "none";
+    function renderScenario(index, animateSwitch = false) {
+      const applyContent = () => {
+        const s = scenarios[index];
+        sceneTitle.textContent = s.title;
+        sceneDesc.textContent = s.desc;
+        sceneOptions.innerHTML = "";
+        sceneResult.classList.remove("is-open");
+        sceneResultText.textContent = "";
 
-      s.options.forEach((opt) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "choice-btn";
-        btn.textContent = opt.text;
-        btn.addEventListener("click", () => {
-          sceneResult.style.display = "block";
-          sceneResult.style.color = opt.ok ? "var(--accent)" : "var(--bad)";
-          sceneResult.textContent = (opt.ok ? "Спокойный и надёжный шаг: " : "Лучше выбрать другой вариант: ") + opt.why;
+        s.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = opt.text;
+          btn.addEventListener("click", () => {
+            sceneResultText.style.color = opt.ok ? "var(--accent)" : "var(--bad)";
+            sceneResultText.textContent = (opt.ok ? "Спокойный и надёжный шаг: " : "Лучше выбрать другой вариант: ") + opt.why;
+            requestAnimationFrame(() => {
+              sceneResult.classList.add("is-open");
+            });
+          });
+          sceneOptions.appendChild(btn);
         });
-        sceneOptions.appendChild(btn);
-      });
+      };
+
+      if (!animateSwitch || prefersReducedMotion) {
+        applyContent();
+        return;
+      }
+
+      scenarioContent.classList.add("is-switching");
+      window.setTimeout(() => {
+        applyContent();
+        scenarioContent.classList.remove("is-switching");
+      }, 130);
     }
 
     document.querySelectorAll(".tab-btn").forEach((tab) => {
       tab.addEventListener("click", () => {
+        const idxScene = Number(tab.dataset.scene);
         document.querySelectorAll(".tab-btn").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
-        renderScenario(Number(tab.dataset.scene));
+        localStorage.setItem("cyb_scene", String(idxScene));
+        renderScenario(idxScene, true);
       });
     });
 
-    renderScenario(0);
+    const savedScene = Number(localStorage.getItem("cyb_scene") || "0");
+    const initialScene = Number.isInteger(savedScene) && savedScene >= 0 && savedScene < scenarios.length ? savedScene : 0;
+    document.querySelectorAll(".tab-btn").forEach((t, i) => t.classList.toggle("active", i === initialScene));
+    renderScenario(initialScene, false);
 
+    // Чек-лист
     const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
     const progressText = document.getElementById("progress-text");
     const progressFill = document.getElementById("progress-fill");
@@ -1873,6 +2166,7 @@
       updateChecklist(true);
     });
 
+    // Проверка пароля
     const passInput = document.getElementById("pass-input");
     const passEye = document.getElementById("pass-eye");
     const passGen = document.getElementById("pass-gen");
@@ -1961,6 +2255,7 @@
 
     document.getElementById("print-page").addEventListener("click", () => window.print());
 
+    // Тест на 9 вопросов
     const questions = [
       {
         q: "1. В мессенджере знакомый (или «поддержка») просит код из СМС. Что сделать?",
@@ -2058,13 +2353,14 @@
     let rightCount = 0;
     let quizFinished = false;
 
+    const quizStage = document.getElementById("quiz-stage");
     const qStep = document.getElementById("q-step");
     const qText = document.getElementById("q-text");
     const qChoices = document.getElementById("q-choices");
     const qFeedback = document.getElementById("q-feedback");
     const qNext = document.getElementById("q-next");
 
-    function drawQuestion() {
+    function renderQuestionContent() {
       quizFinished = false;
       const item = questions[idx];
       qStep.textContent = `Вопрос ${idx + 1} из ${questions.length}`;
@@ -2104,7 +2400,7 @@
       });
     }
 
-    function showQuizSummary() {
+    function renderSummaryContent() {
       quizFinished = true;
       qStep.textContent = "Готово";
       qText.textContent = `Отвечено верно: ${rightCount} из ${questions.length}`;
@@ -2117,23 +2413,47 @@
       qNext.style.display = "inline-block";
     }
 
+    function drawQuestion(animate = false) {
+      if (!animate || prefersReducedMotion) {
+        renderQuestionContent();
+        return;
+      }
+      quizStage.classList.add("is-switching");
+      window.setTimeout(() => {
+        renderQuestionContent();
+        quizStage.classList.remove("is-switching");
+      }, 130);
+    }
+
+    function showQuizSummary() {
+      if (prefersReducedMotion) {
+        renderSummaryContent();
+        return;
+      }
+      quizStage.classList.add("is-switching");
+      window.setTimeout(() => {
+        renderSummaryContent();
+        quizStage.classList.remove("is-switching");
+      }, 130);
+    }
+
     qNext.addEventListener("click", () => {
       if (quizFinished) {
         idx = 0;
         rightCount = 0;
-        drawQuestion();
+        drawQuestion(true);
         return;
       }
 
       idx++;
       if (idx < questions.length) {
-        drawQuestion();
+        drawQuestion(true);
       } else {
         showQuizSummary();
       }
     });
 
-    drawQuestion();
+    drawQuestion(false);
   </script>
 </body>
 </html>
