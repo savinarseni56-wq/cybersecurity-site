@@ -32,6 +32,10 @@
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       --flake: rgba(224, 242, 254, 0.42);
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-calm: cubic-bezier(0.25, 0.8, 0.25, 1);
+      --dur-fast: 0.18s;
+      --dur-base: 0.26s;
+      --dur-panel: 0.32s;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -52,33 +56,33 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Плавное появление страницы при открытии */
+    /* Плавное появление страницы при открытии в едином ритме */
     body.page-ready .garland {
-      animation: softEnter 0.45s var(--ease-smooth) both;
+      animation: softEnter 0.45s var(--ease-calm) both;
     }
 
     body.page-ready header {
-      animation: softEnter 0.5s var(--ease-smooth) 0.05s both;
+      animation: softEnter 0.45s var(--ease-calm) 0.05s both;
     }
 
     body.page-ready .intro .terminal-pill {
-      animation: softEnter 0.55s var(--ease-smooth) 0.1s both;
+      animation: softEnter 0.5s var(--ease-calm) 0.1s both;
     }
 
     body.page-ready .intro h1 {
-      animation: softEnter 0.6s var(--ease-smooth) 0.16s both;
+      animation: softEnter 0.5s var(--ease-calm) 0.15s both;
     }
 
     body.page-ready .intro p {
-      animation: softEnter 0.6s var(--ease-smooth) 0.22s both;
+      animation: softEnter 0.5s var(--ease-calm) 0.2s both;
     }
 
     body.page-ready .intro .hero-links {
-      animation: softEnter 0.65s var(--ease-smooth) 0.28s both;
+      animation: softEnter 0.5s var(--ease-calm) 0.25s both;
     }
 
     body.page-ready .intro .meta-note {
-      animation: softEnter 0.7s var(--ease-smooth) 0.34s both;
+      animation: softEnter 0.5s var(--ease-calm) 0.3s both;
     }
 
     @keyframes softEnter {
@@ -96,7 +100,7 @@
     .reveal-on-scroll {
       opacity: 0;
       transform: translateY(12px);
-      transition: opacity 0.55s var(--ease-smooth), transform 0.55s var(--ease-smooth);
+      transition: opacity var(--dur-panel) var(--ease-calm), transform var(--dur-panel) var(--ease-calm);
     }
 
     .reveal-on-scroll.is-visible {
@@ -104,12 +108,12 @@
       transform: translateY(0);
     }
 
-    /* Плавное раскрытие панелей и ответов */
+    /* Плавное раскрытие панелей и ответов в единой скорости */
     .soft-panel {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 0.34s var(--ease-smooth), opacity 0.28s var(--ease-smooth), margin-top 0.34s var(--ease-smooth);
+      transition: grid-template-rows var(--dur-panel) var(--ease-calm), opacity var(--dur-base) var(--ease-calm), margin-top var(--dur-panel) var(--ease-calm);
     }
 
     .soft-panel.is-open {
@@ -127,7 +131,7 @@
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 0.32s var(--ease-smooth), opacity 0.26s var(--ease-smooth), margin-top 0.32s var(--ease-smooth);
+      transition: grid-template-rows var(--dur-panel) var(--ease-calm), opacity var(--dur-base) var(--ease-calm), margin-top var(--dur-panel) var(--ease-calm);
       margin-top: 0;
     }
 
@@ -148,6 +152,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      transition: color var(--dur-fast) var(--ease-calm);
     }
 
     .faq-item summary::-webkit-details-marker {
@@ -159,7 +164,7 @@
       font-family: Consolas, "Courier New", monospace;
       font-size: 1.1rem;
       color: var(--accent);
-      transition: transform 0.28s var(--ease-smooth), color 0.2s;
+      transition: transform var(--dur-base) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
       flex-shrink: 0;
     }
 
@@ -177,7 +182,7 @@
       width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       z-index: 60;
-      transition: width 0.14s var(--ease-smooth);
+      transition: width var(--dur-fast) var(--ease-calm);
     }
 
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); flex-shrink: 0; }
@@ -349,6 +354,7 @@
       color: var(--text);
       text-decoration: none;
       white-space: nowrap;
+      transition: color var(--dur-fast) var(--ease-calm);
     }
 
     .menu-toggle {
@@ -362,6 +368,7 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      transition: border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
     }
 
     nav {
@@ -379,7 +386,7 @@
       padding: 5px 8px;
       border-radius: 6px;
       white-space: nowrap;
-      transition: color 0.2s, background 0.2s;
+      transition: color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm);
     }
 
     nav a:hover,
@@ -415,7 +422,7 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s var(--ease-smooth);
+      transition: border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
     }
 
     .effect-toggle:hover {
@@ -448,7 +455,7 @@
       height: 16px;
       border-radius: 4px;
       background: var(--accent);
-      transition: transform 0.22s var(--ease-smooth), background 0.2s ease;
+      transition: transform var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm);
     }
 
     .effect-toggle[aria-pressed="false"] .effect-thumb {
@@ -488,7 +495,7 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.16s var(--ease-smooth);
+      transition: border-color var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
     }
 
     .btn-small:hover {
@@ -554,7 +561,7 @@
       font-size: 0.96rem;
       text-decoration: none;
       box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
-      transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
+      transition: transform var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm);
     }
 
     .btn-primary:hover {
@@ -572,7 +579,7 @@
       font-weight: 600;
       font-size: 0.96rem;
       text-decoration: none;
-      transition: border-color 0.2s, transform 0.2s var(--ease-smooth);
+      transition: border-color var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
     }
 
     .btn-ghost:hover {
@@ -646,7 +653,7 @@
       border: 1px solid var(--line-soft);
       border-radius: 12px;
       padding: 20px;
-      transition: transform 0.24s var(--ease-smooth), border-color 0.22s, box-shadow 0.24s var(--ease-smooth);
+      transition: transform var(--dur-base) var(--ease-calm), border-color var(--dur-base) var(--ease-calm), box-shadow var(--dur-base) var(--ease-calm);
     }
 
     .box:hover {
@@ -729,12 +736,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.24s var(--ease-smooth), border-color 0.22s;
+      transition: transform var(--dur-base) var(--ease-calm), border-color var(--dur-base) var(--ease-calm), box-shadow var(--dur-base) var(--ease-calm);
     }
 
     .case-card:hover {
       transform: translateY(-3px);
       border-color: var(--line);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
     }
 
     .case-card h3 {
@@ -799,7 +807,7 @@
       text-align: left;
       cursor: pointer;
       word-break: break-all;
-      transition: border-color 0.2s, background 0.2s, transform 0.16s var(--ease-smooth);
+      transition: border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
     }
 
     .link-sample-btn:hover,
@@ -817,7 +825,12 @@
       border: 1px solid var(--line-soft);
       font-size: 0.96rem;
       color: var(--muted);
-      transition: opacity 0.25s var(--ease-smooth);
+      transition: opacity var(--dur-base) var(--ease-calm), transform var(--dur-base) var(--ease-calm);
+    }
+
+    .link-explain.is-updating {
+      opacity: 0.45;
+      transform: translateY(3px);
     }
 
     .link-verdict {
@@ -847,7 +860,7 @@
       font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s var(--ease-smooth);
+      transition: color var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
     }
 
     .tab-btn.active, .tab-btn:hover {
@@ -864,7 +877,7 @@
     }
 
     .scenario-content {
-      transition: opacity 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+      transition: opacity var(--dur-base) var(--ease-calm), transform var(--dur-base) var(--ease-calm);
     }
 
     .scenario-content.is-switching {
@@ -910,7 +923,7 @@
       padding: 16px 18px;
       font-size: 0.98rem;
       color: var(--muted);
-      transition: border-color 0.2s, transform 0.22s var(--ease-smooth);
+      transition: border-color var(--dur-base) var(--ease-calm), transform var(--dur-base) var(--ease-calm);
     }
 
     .rules-list li:hover {
@@ -935,7 +948,7 @@
       cursor: pointer;
       font-size: 0.97rem;
       color: var(--muted);
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm);
     }
 
     .check-item:hover {
@@ -972,13 +985,44 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.28s var(--ease-smooth);
+      transition: width var(--dur-base) var(--ease-calm);
     }
 
     .progress-text {
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--accent);
+    }
+
+    .pass-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pass-mode-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--panel-alt);
+      border: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
+    }
+
+    .pass-mode-btn:hover,
+    .pass-mode-btn.active {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pass-mode-btn:active {
+      transform: scale(0.98);
     }
 
     .pass-row {
@@ -998,6 +1042,7 @@
       border-radius: 8px;
       color: var(--text);
       font-size: 1rem;
+      transition: border-color var(--dur-fast) var(--ease-calm);
     }
 
     .pass-row input:focus {
@@ -1009,6 +1054,7 @@
       font-size: 0.96rem;
       margin-bottom: 8px;
       font-weight: 600;
+      transition: color var(--dur-fast) var(--ease-calm);
     }
 
     .pass-missing {
@@ -1029,7 +1075,7 @@
       border-radius: 10px;
       padding: 16px 18px;
       margin-bottom: 10px;
-      transition: border-color 0.22s;
+      transition: border-color var(--dur-base) var(--ease-calm);
     }
 
     .faq-item.is-open {
@@ -1059,7 +1105,7 @@
       border: 1px solid var(--line-soft);
       border-radius: 10px;
       padding: 16px;
-      transition: transform 0.22s var(--ease-smooth), border-color 0.2s;
+      transition: transform var(--dur-base) var(--ease-calm), border-color var(--dur-base) var(--ease-calm);
     }
 
     .sos-step:hover {
@@ -1097,7 +1143,7 @@
     }
 
     .quiz-stage {
-      transition: opacity 0.24s var(--ease-smooth), transform 0.24s var(--ease-smooth);
+      transition: opacity var(--dur-base) var(--ease-calm), transform var(--dur-base) var(--ease-calm);
     }
 
     .quiz-stage.is-switching {
@@ -1134,7 +1180,7 @@
       font-size: 0.98rem;
       line-height: 1.45;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.16s var(--ease-smooth);
+      transition: border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
     }
 
     .choice-btn:hover:not(:disabled) {
@@ -1157,7 +1203,7 @@
       margin-top: 14px;
       font-size: 0.97rem;
       min-height: 22px;
-      transition: opacity 0.24s var(--ease-smooth);
+      transition: opacity var(--dur-base) var(--ease-calm);
     }
 
     .next-btn {
@@ -1172,7 +1218,7 @@
       font-weight: 700;
       cursor: pointer;
       display: none;
-      transition: transform 0.18s var(--ease-smooth), box-shadow 0.2s;
+      transition: transform var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm);
     }
 
     .next-btn:hover {
@@ -1193,6 +1239,7 @@
       color: var(--accent);
       text-decoration: none;
       font-weight: 600;
+      transition: opacity var(--dur-fast) var(--ease-calm);
     }
 
     .footer-top-link:hover {
@@ -1284,6 +1331,11 @@
       .btn-primary,
       .btn-ghost {
         width: 100%;
+        text-align: center;
+      }
+
+      .pass-mode-btn {
+        flex: 1 1 auto;
         text-align: center;
       }
 
@@ -1735,11 +1787,15 @@
 
           <div class="box">
             <h3>Быстрая проверка пароля</h3>
-            <p class="sec-desc" style="margin-bottom: 10px; font-size: 0.95rem;">Зачем это нужно: увидеть, насколько легко угадать шаблон, и подобрать понятную, но крепкую фразу.</p>
+            <p class="sec-desc" style="margin-bottom: 10px; font-size: 0.95rem;">Зачем это нужно: увидеть, насколько легко угадать шаблон, и подобрать понятную фразу или сложный пароль без похожих символов.</p>
+            <div class="pass-modes" role="group" aria-label="Режим генерации пароля">
+              <button type="button" class="pass-mode-btn active" data-gen-mode="phrase">Фраза</button>
+              <button type="button" class="pass-mode-btn" data-gen-mode="ambigfree">Сложный без похожих</button>
+            </div>
             <div class="pass-row">
               <input type="password" id="pass-input" placeholder="Например: Zimniy_Les_2026!">
               <button class="btn-small" id="pass-eye" type="button">Показать</button>
-              <button class="btn-small" id="pass-gen" type="button">Фраза</button>
+              <button class="btn-small" id="pass-gen" type="button">Создать</button>
               <button class="btn-small" id="pass-copy" type="button">Копировать</button>
             </div>
             <div class="pass-verdict" id="pass-verdict">Введите пароль для оценки</div>
@@ -1861,6 +1917,22 @@
 
   <script>
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const SWITCH_DELAY = 140;
+    const PANEL_DELAY = 320;
+
+    function readStorage(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (_) {}
+    }
 
     // Плавное появление страницы при открытии
     requestAnimationFrame(() => {
@@ -1951,7 +2023,7 @@
       garland.classList.toggle("off", isOff);
       btnGarland.setAttribute("aria-pressed", String(isOn));
       btnGarland.setAttribute("aria-label", `Переключатель гирлянды: сейчас ${isOn ? "ON" : "OFF"}`);
-      localStorage.setItem("cyb_garland_off", isOff ? "1" : "0");
+      writeStorage("cyb_garland_off", isOff ? "1" : "0");
     }
 
     function applySnow(isOff) {
@@ -1959,11 +2031,11 @@
       snow.classList.toggle("off", isOff);
       btnSnow.setAttribute("aria-pressed", String(isOn));
       btnSnow.setAttribute("aria-label", `Переключатель снега: сейчас ${isOn ? "ON" : "OFF"}`);
-      localStorage.setItem("cyb_snow_off", isOff ? "1" : "0");
+      writeStorage("cyb_snow_off", isOff ? "1" : "0");
     }
 
-    applyGarland(localStorage.getItem("cyb_garland_off") === "1");
-    applySnow(localStorage.getItem("cyb_snow_off") === "1");
+    applyGarland(readStorage("cyb_garland_off") === "1");
+    applySnow(readStorage("cyb_snow_off") === "1");
 
     btnGarland.addEventListener("click", () => {
       applyGarland(!garland.classList.contains("off"));
@@ -1973,7 +2045,8 @@
       applySnow(!snow.classList.contains("off"));
     });
 
-    // Плавное раскрытие/сворачивание FAQ
+    // Плавное раскрытие/сворачивание FAQ в единой скорости
+    const faqTimers = new WeakMap();
     document.querySelectorAll(".faq-item").forEach((details) => {
       const summary = details.querySelector("summary");
       const answer = details.querySelector(".faq-answer");
@@ -1981,6 +2054,12 @@
 
       summary.addEventListener("click", (event) => {
         event.preventDefault();
+        const prevTimer = faqTimers.get(details);
+        if (prevTimer) {
+          clearTimeout(prevTimer);
+          faqTimers.delete(details);
+        }
+
         const isOpen = details.classList.contains("is-open");
 
         if (isOpen) {
@@ -1988,22 +2067,27 @@
           if (prefersReducedMotion) {
             details.open = false;
           } else {
-            window.setTimeout(() => {
+            const timerId = window.setTimeout(() => {
               if (!details.classList.contains("is-open")) {
                 details.open = false;
               }
-            }, 320);
+              faqTimers.delete(details);
+            }, PANEL_DELAY);
+            faqTimers.set(details, timerId);
           }
         } else {
           details.open = true;
           requestAnimationFrame(() => {
-            details.classList.add("is-open");
+            if (details.open) {
+              details.classList.add("is-open");
+            }
           });
         }
       });
     });
 
-    // Мини-проверка ссылок
+    // Мини-проверка ссылок с единой плавностью обновления
+    const linkExplain = document.getElementById("link-explain");
     const linkVerdict = document.getElementById("link-verdict");
     const linkNorm = document.getElementById("link-norm");
     const linkDetails = {
@@ -2039,19 +2123,35 @@
       }
     };
 
+    let linkSwitchTimer = null;
     document.querySelectorAll(".link-sample-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".link-sample-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const info = linkDetails[btn.dataset.check];
         if (!info) return;
-        linkVerdict.textContent = info.text;
-        linkVerdict.style.color = info.color;
-        linkNorm.textContent = info.norm;
+
+        const applyLinkText = () => {
+          linkVerdict.textContent = info.text;
+          linkVerdict.style.color = info.color;
+          linkNorm.textContent = info.norm;
+        };
+
+        if (prefersReducedMotion) {
+          applyLinkText();
+          return;
+        }
+
+        clearTimeout(linkSwitchTimer);
+        linkExplain.classList.add("is-updating");
+        linkSwitchTimer = window.setTimeout(() => {
+          applyLinkText();
+          linkExplain.classList.remove("is-updating");
+        }, SWITCH_DELAY);
       });
     });
 
-    // Сценарии с плавным переключением и плавным появлением разбора
+    // Сценарии с единым ритмом переключения и раскрытия разбора
     const scenarios = [
       {
         title: "Тревожное письмо: «Обнаружен вход с нового устройства»",
@@ -2085,6 +2185,7 @@
     const sceneOptions = document.getElementById("scene-options");
     const sceneResult = document.getElementById("scene-result");
     const sceneResultText = document.getElementById("scene-result-text");
+    let sceneSwitchTimer = null;
 
     function renderScenario(index, animateSwitch = false) {
       const applyContent = () => {
@@ -2116,11 +2217,12 @@
         return;
       }
 
+      clearTimeout(sceneSwitchTimer);
       scenarioContent.classList.add("is-switching");
-      window.setTimeout(() => {
+      sceneSwitchTimer = window.setTimeout(() => {
         applyContent();
         scenarioContent.classList.remove("is-switching");
-      }, 130);
+      }, SWITCH_DELAY);
     }
 
     document.querySelectorAll(".tab-btn").forEach((tab) => {
@@ -2128,12 +2230,12 @@
         const idxScene = Number(tab.dataset.scene);
         document.querySelectorAll(".tab-btn").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
-        localStorage.setItem("cyb_scene", String(idxScene));
+        writeStorage("cyb_scene", String(idxScene));
         renderScenario(idxScene, true);
       });
     });
 
-    const savedScene = Number(localStorage.getItem("cyb_scene") || "0");
+    const savedScene = Number(readStorage("cyb_scene") || "0");
     const initialScene = Number.isInteger(savedScene) && savedScene >= 0 && savedScene < scenarios.length ? savedScene : 0;
     document.querySelectorAll(".tab-btn").forEach((t, i) => t.classList.toggle("active", i === initialScene));
     renderScenario(initialScene, false);
@@ -2150,12 +2252,12 @@
       progressFill.style.width = pct + "%";
       progressText.textContent = `Отмечено: ${done} из ${boxes.length} (${pct}%)`;
       if (save) {
-        localStorage.setItem("cyb_checklist", JSON.stringify(boxes.map((x) => x.checked)));
+        writeStorage("cyb_checklist", JSON.stringify(boxes.map((x) => x.checked)));
       }
     }
 
     try {
-      const saved = JSON.parse(localStorage.getItem("cyb_checklist") || "[]");
+      const saved = JSON.parse(readStorage("cyb_checklist") || "[]");
       boxes.forEach((b, i) => { b.checked = Boolean(saved[i]); });
     } catch (_) {}
     updateChecklist(false);
@@ -2166,15 +2268,78 @@
       updateChecklist(true);
     });
 
-    // Проверка пароля
+    // Генератор и проверка пароля (фраза / сложный без похожих символов)
     const passInput = document.getElementById("pass-input");
     const passEye = document.getElementById("pass-eye");
     const passGen = document.getElementById("pass-gen");
     const passCopy = document.getElementById("pass-copy");
     const passVerdict = document.getElementById("pass-verdict");
     const passMissing = document.getElementById("pass-missing");
+    const genModeBtns = [...document.querySelectorAll("[data-gen-mode]")];
 
     const weakPatterns = ["12345", "123456", "qwerty", "password", "admin", "йцукен"];
+    const phraseWords = ["Kompas", "Sever", "Signal", "Kamen", "Vetka", "Mayak", "Orbita", "Tropa", "Fonar", "Karta", "Reka", "Pochva"];
+    const safeUpper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const safeLower = "abcdefghijkmnpqrstuvwxyz";
+    const safeDigits = "346789";
+    const safeSigns = "!@#%?*_-";
+
+    let currentGenMode = readStorage("cyb_pass_mode") === "ambigfree" ? "ambigfree" : "phrase";
+    let copyResetTimer = null;
+
+    function setGenMode(mode) {
+      currentGenMode = mode === "ambigfree" ? "ambigfree" : "phrase";
+      writeStorage("cyb_pass_mode", currentGenMode);
+      genModeBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.genMode === currentGenMode);
+      });
+      passInput.placeholder = currentGenMode === "phrase"
+        ? "Например: Zimniy_Les_2026!"
+        : "Например: mK7#pR4x_vN9?qT3";
+    }
+
+    function randomInt(max) {
+      if (max <= 0) return 0;
+      if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return arr[0] % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    function pickFrom(str) {
+      return str[randomInt(str.length)];
+    }
+
+    function buildPhrasePassword() {
+      const idx1 = randomInt(phraseWords.length);
+      let idx2 = randomInt(phraseWords.length - 1);
+      if (idx2 >= idx1) idx2++;
+      const digits = `${pickFrom(safeDigits)}${pickFrom(safeDigits)}`;
+      const sign = pickFrom(safeSigns);
+      return `${phraseWords[idx1]}_${phraseWords[idx2]}_${digits}${sign}`;
+    }
+
+    function buildAmbigFreePassword(length = 16) {
+      const allSafe = safeUpper + safeLower + safeDigits + safeSigns;
+      const chars = [
+        pickFrom(safeUpper),
+        pickFrom(safeLower),
+        pickFrom(safeDigits),
+        pickFrom(safeSigns)
+      ];
+      while (chars.length < length) {
+        chars.push(pickFrom(allSafe));
+      }
+      for (let i = chars.length - 1; i > 0; i--) {
+        const j = randomInt(i + 1);
+        const tmp = chars[i];
+        chars[i] = chars[j];
+        chars[j] = tmp;
+      }
+      return chars.join("");
+    }
 
     function evaluatePassword() {
       const v = passInput.value;
@@ -2223,6 +2388,14 @@
       }
     }
 
+    genModeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setGenMode(btn.dataset.genMode);
+      });
+    });
+
+    setGenMode(currentGenMode);
+
     passEye.addEventListener("click", () => {
       const hidden = passInput.type === "password";
       passInput.type = hidden ? "text" : "password";
@@ -2230,24 +2403,25 @@
     });
 
     passGen.addEventListener("click", () => {
-      const words = ["Kompas", "Sever", "Signal", "Kamen", "Vetka", "Mayak", "Orbita", "Tropa"];
-      const w1 = words[Math.floor(Math.random() * words.length)];
-      const w2 = words[Math.floor(Math.random() * words.length)];
-      const num = Math.floor(10 + Math.random() * 89);
-      const signs = ["!", "#", "_", "?"];
-      const sign = signs[Math.floor(Math.random() * signs.length)];
       passInput.type = "text";
       passEye.textContent = "Скрыть";
-      passInput.value = `${w1}_${w2}_${num}${sign}`;
+      passInput.value = currentGenMode === "ambigfree"
+        ? buildAmbigFreePassword(16)
+        : buildPhrasePassword();
       evaluatePassword();
     });
 
     passCopy.addEventListener("click", async () => {
       if (!passInput.value) return;
       try {
-        await navigator.clipboard.writeText(passInput.value);
-        passCopy.textContent = "Скопировано";
-        setTimeout(() => { passCopy.textContent = "Копировать"; }, 1400);
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          await navigator.clipboard.writeText(passInput.value);
+          passCopy.textContent = "Скопировано";
+          clearTimeout(copyResetTimer);
+          copyResetTimer = window.setTimeout(() => {
+            passCopy.textContent = "Копировать";
+          }, 1400);
+        }
       } catch (_) {}
     });
 
@@ -2255,7 +2429,7 @@
 
     document.getElementById("print-page").addEventListener("click", () => window.print());
 
-    // Тест на 9 вопросов
+    // Тест на 9 вопросов в едином ритме переходов
     const questions = [
       {
         q: "1. В мессенджере знакомый (или «поддержка») просит код из СМС. Что сделать?",
@@ -2352,6 +2526,7 @@
     let idx = 0;
     let rightCount = 0;
     let quizFinished = false;
+    let quizSwitchTimer = null;
 
     const quizStage = document.getElementById("quiz-stage");
     const qStep = document.getElementById("q-step");
@@ -2418,11 +2593,12 @@
         renderQuestionContent();
         return;
       }
+      clearTimeout(quizSwitchTimer);
       quizStage.classList.add("is-switching");
-      window.setTimeout(() => {
+      quizSwitchTimer = window.setTimeout(() => {
         renderQuestionContent();
         quizStage.classList.remove("is-switching");
-      }, 130);
+      }, SWITCH_DELAY);
     }
 
     function showQuizSummary() {
@@ -2430,11 +2606,12 @@
         renderSummaryContent();
         return;
       }
+      clearTimeout(quizSwitchTimer);
       quizStage.classList.add("is-switching");
-      window.setTimeout(() => {
+      quizSwitchTimer = window.setTimeout(() => {
         renderSummaryContent();
         quizStage.classList.remove("is-switching");
-      }, 130);
+      }, SWITCH_DELAY);
     }
 
     qNext.addEventListener("click", () => {
