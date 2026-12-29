@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Учебная работа по кибербезопасности: разбор угроз, реальные случаи, антипримеры, привычки защиты, связь с информатикой и интерактивные проверки.">
+  <meta name="description" content="Учебная работа по кибербезопасности: разбор угроз, реальные случаи, антипримеры, привычки защиты, безопасность в дороге и интерактивные проверки.">
   <title>Кибербезопасность</title>
   <style>
     :root {
@@ -56,7 +56,6 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Плавное появление страницы при открытии в едином ритме */
     body.page-ready .garland {
       animation: softEnter 0.45s var(--ease-calm) both;
     }
@@ -96,7 +95,6 @@
       }
     }
 
-    /* Мягкое проявление секций при прокрутке на ПК и телефоне */
     .reveal-on-scroll {
       opacity: 0;
       transform: translateY(12px);
@@ -108,7 +106,6 @@
       transform: translateY(0);
     }
 
-    /* Плавное раскрытие панелей и ответов в единой скорости */
     .soft-panel {
       display: grid;
       grid-template-rows: 0fr;
@@ -126,7 +123,6 @@
       min-height: 0;
     }
 
-    /* Плавное раскрытие вопросов FAQ */
     .faq-item .faq-answer {
       display: grid;
       grid-template-rows: 0fr;
@@ -806,7 +802,8 @@
       font-size: 0.88rem;
       text-align: left;
       cursor: pointer;
-      word-break: break-all;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       transition: border-color var(--dur-fast) var(--ease-calm), background var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm);
     }
 
@@ -1328,6 +1325,14 @@
         padding: 12px;
       }
 
+      .box,
+      .case-card,
+      .link-lab,
+      .scenario-box,
+      .quiz-card {
+        padding: 16px;
+      }
+
       .btn-primary,
       .btn-ghost {
         width: 100%;
@@ -1346,6 +1351,44 @@
 
       .pass-row .btn-small {
         flex: 1 1 auto;
+      }
+
+      #travel .sec-desc {
+        font-size: 0.98rem;
+        line-height: 1.55;
+        margin-bottom: 18px;
+      }
+
+      #travel .three-col {
+        gap: 12px;
+      }
+
+      #travel .box {
+        padding: 16px;
+        border-radius: 10px;
+      }
+
+      #travel .box-badge {
+        margin-bottom: 8px;
+        font-size: 0.78rem;
+      }
+
+      #travel .box h3 {
+        font-size: 1.08rem;
+        line-height: 1.32;
+        margin-bottom: 6px;
+      }
+
+      #travel .box p {
+        font-size: 0.96rem;
+        line-height: 1.55;
+      }
+
+      #travel .why-note {
+        margin-top: 10px;
+        padding-top: 8px;
+        font-size: 0.9rem;
+        line-height: 1.48;
       }
     }
 
@@ -1408,7 +1451,7 @@
       <nav id="main-nav">
         <a href="#basics">Основы</a>
         <a href="#threats">Угрозы</a>
-        <a href="#informatics">Информатика</a>
+        <a href="#travel">В дороге</a>
         <a href="#cases">Случаи</a>
         <a href="#scenarios">Сценарии</a>
         <a href="#mobile">Телефон</a>
@@ -1557,27 +1600,32 @@
       </div>
     </section>
 
-    <section id="informatics">
+    <section id="travel">
       <div class="wrap">
-        <span class="section-tag">03 Информатика</span>
-        <h2>Связь с информатикой: алгоритмы, коды и вероятности</h2>
-        <p class="sec-desc">Многие правила защиты опираются на базовые темы информатики и математики.</p>
+        <span class="section-tag">03 В дороге и поездках</span>
+        <h2>Безопасность вне дома: связь, зарядка и заказы</h2>
+        <p class="sec-desc">В поездке или по пути домой легко потерять бдительность из-за спешки, разряженной батареи или непривычной обстановки.</p>
 
         <div class="three-col">
           <div class="box">
-            <span class="box-badge">АЛГОРИТМЫ И КОДЫ</span>
-            <h3>Информатика и безопасность</h3>
-            <p>Кодирование символов, работа адресов в сети и простые алгоритмические проверки помогают понять, почему одинаковые на вид ссылки ведут в разные места.</p>
+            <span class="box-badge">СЕТЬ И ЗАРЯДКА</span>
+            <h3>Открытый Wi-Fi и чужие разъёмы</h3>
+            <p>В публичных сетях не стоит заходить в важные аккаунты без лишней нужды, а подзаряжать телефон надёжнее от своего блока питания или пауэрбанка, а не от случайных USB-стоек.</p>
+            <div class="why-note">Приём: для входа в аккаунты в дороге включай мобильный интернет и держи свой зарядник.</div>
           </div>
+
           <div class="box">
-            <span class="box-badge">МАТЕМАТИКА И ШАНСЫ</span>
-            <h3>Вероятность и пространство вариантов</h3>
-            <p>Чем больше длина и разнообразие символов в пароле, тем больше возможных комбинаций нужно перебрать и тем ниже шанс случайного или автоматического подбора.</p>
+            <span class="box-badge">АККАУНТЫ И УСТРОЙСТВО</span>
+            <h3>Потеря телефона и вход в дороге</h3>
+            <p>В пути проще случайно оставить гаджет или открыть аккаунт в чужом месте. Заранее настроенный экран блокировки и резервные коды помогают быстрее вернуть контроль.</p>
+            <div class="why-note">Приём: проверь заранее, включён ли поиск устройства и где лежат коды восстановления.</div>
           </div>
+
           <div class="box">
-            <span class="box-badge">ФОРМАТЫ И ВЛОЖЕНИЯ</span>
-            <h3>Сжатие, форматы и вложения</h3>
-            <p>Архивы и файлы разных форматов могут сжимать или скрывать содержимое внутри — поэтому незнакомые вложения и архивы стоит проверять до открытия.</p>
+            <span class="box-badge">ПОЕЗДКИ И ДОСТАВКА</span>
+            <h3>Адреса бронирований и посылок</h3>
+            <p>В дороге часто приходят сообщения о доставке, билетах или заселении — в них легко нарваться на поддельный сайт или страницу «уточнения адреса».</p>
+            <div class="why-note">Приём: открывай заказ или бронь через официальное приложение, а не по случайной ссылке из сообщения.</div>
           </div>
         </div>
       </div>
@@ -1643,12 +1691,12 @@
           <h3>Мини-проверка: нажми на пример ссылки</h3>
           <p class="lab-sub">Потренируйся смотреть не на яркое обещание в тексте, а на сам адрес ссылки и то, как обычно устроены нормальные уведомления.</p>
           <div class="link-buttons">
-            <button type="button" class="link-sample-btn" data-check="login">https://sso-alert-check.example.com/reset</button>
-            <button type="button" class="link-sample-btn" data-check="delivery">https://courier-fee-pay.example.net/slot</button>
-            <button type="button" class="link-sample-btn" data-check="bonus">https://gift-drop-pass.example.org/win</button>
-            <button type="button" class="link-sample-btn" data-check="profile">https://account-lock-fix.example.com/step2</button>
-            <button type="button" class="link-sample-btn" data-check="typo">https://suppport-id.example.com/auth</button>
-            <button type="button" class="link-sample-btn" data-check="clean">https://id.example.org/settings/security</button>
+            <button type="button" class="link-sample-btn" data-check="login">https://auth-check-portal.info/session</button>
+            <button type="button" class="link-sample-btn" data-check="delivery">https://parcel-fee-track.ru/pay</button>
+            <button type="button" class="link-sample-btn" data-check="bonus">https://free-pass-drop.xyz/claim</button>
+            <button type="button" class="link-sample-btn" data-check="profile">https://account-verify-now.ru/step</button>
+            <button type="button" class="link-sample-btn" data-check="typo">https://mail-securty-help.ru/login</button>
+            <button type="button" class="link-sample-btn" data-check="clean">https://account.yandex.ru/security</button>
           </div>
           <div class="link-explain" id="link-explain">
             <div class="link-verdict" id="link-verdict">Нажми на любой пример выше, чтобы увидеть разбор адреса и сравнение с обычным уведомлением.</div>
@@ -1934,12 +1982,10 @@
       } catch (_) {}
     }
 
-    // Плавное появление страницы при открытии
     requestAnimationFrame(() => {
       document.body.classList.add("page-ready");
     });
 
-    // Мягкое проявление секций при прокрутке на ПК и телефоне
     const sectionsToReveal = [...document.querySelectorAll("section")];
     if (!prefersReducedMotion && "IntersectionObserver" in window) {
       sectionsToReveal.forEach((sec) => sec.classList.add("reveal-on-scroll"));
@@ -1957,7 +2003,6 @@
       sectionsToReveal.forEach((sec) => sec.classList.add("is-visible"));
     }
 
-    // Полоса прокрутки и подсветка активного пункта в меню
     const readProgress = document.getElementById("read-progress");
     const navLinks = [...document.querySelectorAll('#main-nav a[href^="#"]')];
     const trackedSections = navLinks
@@ -1985,7 +2030,6 @@
     window.addEventListener("resize", syncScrollState, { passive: true });
     syncScrollState();
 
-    // Мобильное меню
     const menuToggle = document.getElementById("menu-toggle");
     const mainNav = document.getElementById("main-nav");
     menuToggle.addEventListener("click", () => {
@@ -1999,7 +2043,6 @@
       });
     });
 
-    // Снег и гирлянда
     const snow = document.getElementById("snow");
     const isMobileViewport = window.matchMedia("(max-width: 780px)").matches;
     const flakeCount = isMobileViewport ? 10 : 28;
@@ -2045,7 +2088,6 @@
       applySnow(!snow.classList.contains("off"));
     });
 
-    // Плавное раскрытие/сворачивание FAQ в единой скорости
     const faqTimers = new WeakMap();
     document.querySelectorAll(".faq-item").forEach((details) => {
       const summary = details.querySelector("summary");
@@ -2086,40 +2128,39 @@
       });
     });
 
-    // Мини-проверка ссылок с единой плавностью обновления
     const linkExplain = document.getElementById("link-explain");
     const linkVerdict = document.getElementById("link-verdict");
     const linkNorm = document.getElementById("link-norm");
     const linkDetails = {
       login: {
         color: "var(--warn)",
-        text: "Сигнал тревоги: адрес похож на служебный «сброс входа» (sso-alert-check), но не совпадает с основным доменом аккаунта и торопит с вводом данных.",
-        norm: "Как безопаснее: зайти в настройки аккаунта вручную через знакомый сайт или приложение и проверить активные сеансы там."
+        text: "Сигнал тревоги: сторонний адрес с «проверкой сеанса» (auth-check-portal.info) маскируется под служебный вход и подталкивает ввести данные.",
+        norm: "Как безопаснее: открыть нужный сервис вручную через закладки или приложение и проверить активные входы там."
       },
       delivery: {
         color: "var(--warn)",
-        text: "Сигнал тревоги: приманка про «оплату или выбор доставки» по внешней ссылке — частый повод выманить данные карты или код подтверждения.",
-        norm: "Как безопаснее: открыть официальное приложение или сайт службы доставки самостоятельно и проверить статус заказа без переходов по чужой ссылке."
+        text: "Сигнал тревоги: приманка про «оплату доставки» по внешней ссылке (parcel-fee-track.ru) — частый способ выманить данные карты или код.",
+        norm: "Как безопаснее: зайти в официальное приложение или личный кабинет магазина/доставки самостоятельно."
       },
       bonus: {
         color: "var(--warn)",
-        text: "Сигнал тревоги: обещание «подарка или бесплатного доступа» за переход и вход через аккаунт часто ведёт на страницу сбора логинов и паролей.",
-        norm: "Как безопаснее: не вводить основной логин и пароль ради сомнительных «бесплатных» раздач из чатов и постов."
+        text: "Сигнал тревоги: обещание «бесплатного пропуска или награды» на домене .xyz (free-pass-drop.xyz) за вход через аккаунт часто ведёт на сбор паролей.",
+        norm: "Как безопаснее: не вводить основной логин и пароль ради сомнительных «бесплатных» акций из чатов и постов."
       },
       profile: {
         color: "var(--warn)",
-        text: "Сигнал тревоги: запугивание «блокировкой или ограничением профиля», если срочно не пройти шаг по присланной ссылке.",
-        norm: "Как безопаснее: настоящие ограничения или запросы обычно видны внутри самого сервиса при обычном входе."
+        text: "Сигнал тревоги: формулировка «срочно подтвердить/разблокировать аккаунт» по ссылке (account-verify-now.ru) давит на спешку.",
+        norm: "Как безопаснее: настоящие уведомления о безопасности обычно видны внутри самого аккаунта при обычном входе."
       },
       typo: {
         color: "var(--warn)",
-        text: "Сигнал тревоги: лишняя буква в слове («suppport») — расчёт на то, что в спешке человек не заметит опечатку в адресе.",
-        norm: "Как безопаснее: всегда сверять написание адреса по буквам перед тем, как вводить пароль или код."
+        text: "Сигнал тревоги: пропущенная буква в слове («securty» вместо «security») — расчёт на то, что в спешке человек не заметит опечатку.",
+        norm: "Как безопаснее: всегда сверять написание адреса по буквам перед вводом пароля или кода."
       },
       clean: {
         color: "var(--accent)",
-        text: "Спокойный пример: понятный путь к разделу безопасности (id.../settings/security) без спешки, угроз блокировки и обещаний «халявы».",
-        norm: "Ориентир нормы: ровный, предсказуемый адрес настроек без давления и лишних уловок."
+        text: "Спокойный пример: понятный раздел настроек безопасности (account.yandex.ru/security) без давления, угроз и обещаний «халявы».",
+        norm: "Ориентир нормы: предсказуемый адрес настроек самого сервиса, открытый без спешки и лишних уловок."
       }
     };
 
@@ -2151,7 +2192,6 @@
       });
     });
 
-    // Сценарии с единым ритмом переключения и раскрытия разбора
     const scenarios = [
       {
         title: "Тревожное письмо: «Обнаружен вход с нового устройства»",
@@ -2240,7 +2280,6 @@
     document.querySelectorAll(".tab-btn").forEach((t, i) => t.classList.toggle("active", i === initialScene));
     renderScenario(initialScene, false);
 
-    // Чек-лист
     const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
     const progressText = document.getElementById("progress-text");
     const progressFill = document.getElementById("progress-fill");
@@ -2268,7 +2307,6 @@
       updateChecklist(true);
     });
 
-    // Генератор и проверка пароля (фраза / сложный без похожих символов)
     const passInput = document.getElementById("pass-input");
     const passEye = document.getElementById("pass-eye");
     const passGen = document.getElementById("pass-gen");
@@ -2429,7 +2467,6 @@
 
     document.getElementById("print-page").addEventListener("click", () => window.print());
 
-    // Тест на 9 вопросов в едином ритме переходов
     const questions = [
       {
         q: "1. В мессенджере знакомый (или «поддержка») просит код из СМС. Что сделать?",
@@ -2462,7 +2499,7 @@
         why: "Вход через сохранённый адрес или официальный сайт помогает не попасть на поддельную страницу."
       },
       {
-        q: "4. Как с точки зрения математики и информатики повышается стойкость пароля к перебору?",
+        q: "4. Как повышается стойкость пароля к подбору?",
         options: [
           "За счёт длины и разнообразия символов, что увеличивает число возможных комбинаций",
           "За счёт коротких цифр вроде 1234",
@@ -2512,14 +2549,14 @@
         why: "Злоумышленники часто используют похожие адреса и ложные кнопки рядом с настоящими."
       },
       {
-        q: "9. Что важно проверить для домашнего роутера и умных устройств?",
+        q: "9. Как безопаснее зайти в важный аккаунт в дороге?",
         options: [
-          "Сменить стандартный пароль, следить за обновлениями и проверять подключённые устройства",
-          "Оставить заводской пароль, чтобы не забыть",
-          "Никогда не смотреть список устройств в сети"
+          "Через открытый Wi-Fi без пароля и по случайной ссылке из сообщения",
+          "Через мобильный интернет или официальное приложение, заранее проверив защиту устройства",
+          "Ввести пароль на чужом устройстве и не выходить из него"
         ],
-        ok: 0,
-        why: "Роутер связывает домашние гаджеты с интернетом, поэтому базовый контроль сети важен для всей квартиры."
+        ok: 1,
+        why: "Собственный канал связи, официальное приложение и защита устройства снижают риски в поездке."
       }
     ];
 
@@ -2583,7 +2620,7 @@
       qFeedback.style.color = "var(--text)";
       qFeedback.textContent = rightCount === questions.length
         ? "Все 9 вопросов разобраны — отличный результат."
-        : "Можно пройти тест заново или открыть «Информатику», «Вопросы» и «Привычки», чтобы спокойно освежить детали.";
+        : "Можно пройти тест заново или открыть разделы «В дороге», «Вопросы» и «Привычки», чтобы спокойно освежить детали.";
       qNext.textContent = "Пройти снова";
       qNext.style.display = "inline-block";
     }
